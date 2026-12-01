@@ -1,0 +1,34 @@
+{
+  "purpose": "虚构教学样段，单位米。三个已指定的开间、一个穿通入口和一个有剖面依据的盲龛。作为新建筑输入时替换全部尺寸、依据和槽名。",
+  "sections": [
+    {
+      "id": "street",
+      "start_xy_m": [0, 0],
+      "end_xy_m": [16, 0],
+      "z_m": [0, 8],
+      "thickness_m": 0.60,
+      "wall_slot": "CladdingTrial",
+      "reveal_slot": "ReturnTrial",
+      "openings": [
+        {
+          "id": "upper_three_bays", "kind": "window",
+          "spans_m": [[0.8, 3.7], [5.1, 8.0], [10.4, 14.6]],
+          "levels_m": [[4.5, 7.2]], "inset_m": 0.12,
+          "surface_slot": "UpperGlazingTrial",
+          "basis": "教学立面给定的六根窗边，第三跨加宽。"
+        },
+        {
+          "id": "public_entrance", "kind": "passage",
+          "spans_m": [[5.1, 8.0]], "levels_m": [[0, 3.4]],
+          "basis": "教学剖面要求能从街上穿过整道墙看见另建的门厅。"
+        },
+        {
+          "id": "display_niche", "kind": "recess",
+          "spans_m": [[10.4, 14.6]], "levels_m": [[0.7, 3.0]],
+          "inset_m": 0.35, "surface_slot": "NicheBackTrial",
+          "basis": "教学剖面给定 0.35 m 进深和实体背墙。"
+        }
+      ]
+    }
+  ]
+}

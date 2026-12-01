@@ -1,0 +1,21 @@
+{
+  "view_id": "forecourt-017",
+  "source": "杭州中心 PLand 017 原片。武林工程 Data/City/overrides/wulin/finish_photo_controls.json 的 017.candidate、initial_ground_controls_xyz_m、picked_native_uv 和 withheld_indices。使用原记录的两个留出点，其中远座石身份受遮挡。",
+  "size_px": [960, 640],
+  "camera": {
+    "xyz_m": [135.14885827176724, 183.66316666211566, 0.7046969693563385],
+    "heading_deg": 353.4042992148868,
+    "pitch_deg": 5.172349252832064,
+    "horizontal_fov_deg": 28.76812555731324
+  },
+  "controls": [
+    {"id":"seat_a","role":"fit","xyz_m":[135.3,194.0,0],"observed_px":[727,620]},
+    {"id":"seat_b","role":"fit","xyz_m":[132.1,197.3,0],"observed_px":[247,586]},
+    {"id":"seat_c","role":"fit","xyz_m":[132.7,199.6,0],"observed_px":[407,570]},
+    {"id":"far_seat","role":"check","xyz_m":[130.1,205.7,0],"observed_px":[148,535]},
+    {"id":"tree_base_a","role":"fit","xyz_m":[132.9,193.7,0],"observed_px":[290,620]},
+    {"id":"tree_base_b","role":"check","xyz_m":[129.8,203.7,0],"observed_px":[190,551]},
+    {"id":"helmet","role":"fit","xyz_m":[128.5,232.0,7.18],"observed_px":[437,251]},
+    {"id":"sculpture_foot","role":"fit","xyz_m":[130.96,230.88,0],"observed_px":[565,497]}
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "地面层氛围与昼夜光影导演"
+  short_description: "专攻 0–8 m 接地层反同质化氛围设计、玻璃通透与可见内景剪影、按建筑身份的 UE 5.9 Lumen 昼夜光影标定与 8 格实机验收"
+  default_prompt: "使用 $street-level-lookdev 接手已完成主体建模的地标/构筑物，专注打造差异化高级地面层氛围与契合建筑身份的昼夜光影层次，并通过统一 8 格三距双档拼图与零脏包验收。"

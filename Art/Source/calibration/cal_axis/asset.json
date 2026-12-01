@@ -1,0 +1,96 @@
+{
+  "asset_id": "cal_axis",
+  "kind": "calibration",
+  "title": "东西南北与高度校准件",
+  "status": "blockout",
+  "source": {
+    "blend_file": "cal_axis.blend",
+    "collection": "EXPORT_cal_axis",
+    "generator": "Tools/blender/make_calibration.py",
+    "parameters": {
+      "height_m": 4.0
+    }
+  },
+  "provenance": [
+    {
+      "type": "procedural",
+      "source": "Docs/CONVENTIONS.md §2.6",
+      "license": "项目自制",
+      "date": "2026-11-23",
+      "notes": "按规定尺寸生成的校准几何体。"
+    }
+  ],
+  "dimensions_m": {
+    "east": 1.0,
+    "north": 2.0,
+    "up": 4.0,
+    "basis": "inferred",
+    "evidence": "校准件按指定数值构造，尺寸来自生成器参数。"
+  },
+  "origin": {
+    "rule": "southwest_base_corner",
+    "notes": "原点位于接头西南底角。正东、正北、正上箭头的轴线均离相邻外表面 0.08 m。"
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "CalBody",
+      "ue_material": "/Game/USC/Assets/calibration/cal_axis/CalBody",
+      "rgba": [
+        0.22,
+        0.22,
+        0.22,
+        1.0
+      ]
+    },
+    {
+      "slot": 1,
+      "name": "CalEast",
+      "ue_material": "/Game/USC/Assets/calibration/cal_axis/CalEast",
+      "rgba": [
+        0.8,
+        0.035,
+        0.025,
+        1.0
+      ]
+    },
+    {
+      "slot": 2,
+      "name": "CalNorth",
+      "ue_material": "/Game/USC/Assets/calibration/cal_axis/CalNorth",
+      "rgba": [
+        0.035,
+        0.65,
+        0.1,
+        1.0
+      ]
+    },
+    {
+      "slot": 3,
+      "name": "CalUp",
+      "ue_material": "/Game/USC/Assets/calibration/cal_axis/CalUp",
+      "rgba": [
+        0.035,
+        0.15,
+        0.85,
+        1.0
+      ]
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/calibration/cal_axis/cal_axis.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/calibration/cal_axis",
+    "asset_name": "SM_CalAxis",
+    "nanite": false
+  },
+  "entity_ids": [
+    "prop.val.cal-axis"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "unreal-mcp": { "type": "http", "url": "http://127.0.0.1:8010/mcp" },
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender==2.3.1"],
+      "env": { "DISABLE_TELEMETRY": "true" }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[mcp_servers.unreal-mcp]
+url = "http://127.0.0.1:8010/mcp"
+
+[mcp_servers.unreal-mcp.tools.call_tool]
+approval_mode = "approve"
+
+[mcp_servers.blender]
+command = "uvx"
+args = ["mcp-for-blender==2.3.1"]
+env = { DISABLE_TELEMETRY = "true" }

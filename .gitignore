@@ -1,0 +1,30 @@
+# Unreal 生成物
+Game/Binaries/
+Game/Intermediate/
+Game/Saved/
+Game/DerivedDataCache/
+Game/.vs/
+Game/*.sln
+Game/*.slnx
+Game/Plugins/*/Binaries/
+Game/Plugins/*/Intermediate/
+Game/Content/Developers/
+
+# 可重建的导出与构建产物
+Art/Exports/
+Data/City/build/
+
+# Blender 备份、Python
+*.blend1
+*.blend2
+.venv/
+__pycache__/
+
+# 本机与 IDE
+.claude/settings.local.json
+.vs/
+.idea/
+*.DotSettings.user
+
+# .agents/skills 的目录联接，由 Tools/setup_links.ps1 建立
+.claude/skills

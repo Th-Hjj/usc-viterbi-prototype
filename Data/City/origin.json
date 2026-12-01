@@ -1,0 +1,24 @@
+{
+  "crs": "EPSG:26945",
+  "easting_m": 1973344.436,
+  "northing_m": 557753.681,
+  "up_m": 0.0,
+  "up_datum": "eQuad 广场中央草坪处的地面；尚无实测高程",
+  "chosen_near": "USC Epstein Family Engineering Plaza (eQuad) 中央草坪的形心",
+  "reference": {
+    "source": "OpenStreetMap",
+    "extract": "Data/City/raw/osm/equad_2026-11-30/extract.osm.json",
+    "osm_way": 1061519462,
+    "osm_way_version": 1,
+    "tags": {
+      "landuse": "grass"
+    },
+    "lonlat_wgs84": [
+      -118.2885959,
+      34.0203044
+    ],
+    "basis": "map",
+    "note": "取该草坪面各顶点经纬度的平均值"
+  },
+  "frozen_on": "2026-11-30"
+}

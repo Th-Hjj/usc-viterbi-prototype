@@ -1,0 +1,263 @@
+{
+  "scope": "USC Epstein Family Engineering Plaza (eQuad) north and east perimeter buildings (Biegler Hall of Engineering, Vivian Hall of Engineering) and east/northeast sightline neighbors (Hedco Neurosciences Building, Rapp Engineering Research Building, Loker Hall)",
+  "retrieved_on": "2026-11-30",
+  "source_crs": "none",
+  "processing": "Public photos were downloaded outside the repository under E:\\USCViterbiData\\refs\\equad\\buildings\\ and visually inspected individually; architectural measurements were cross-checked across USC structural drawings, LA County LARIAC LiDAR attributes, USC Facilities CAD plans, Wikidata, and OpenStreetMap. Daylight hex colors were sampled from sunlit regions of verified photos.",
+  "local_reference_dirs": {
+    "bld.equad.biegler-hall": "E:\\USCViterbiData\\refs\\equad\\buildings\\biegler_hall\\",
+    "bld.equad.vivian-hall": "E:\\USCViterbiData\\refs\\equad\\buildings\\vivian_hall\\"
+  },
+  "sources": [
+    {
+      "id": "lariac_2020",
+      "provider": "Los Angeles County GIS / LARIAC Countywide Building Outlines (2020)",
+      "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Countywide_Building_Outlines_(2020)/FeatureServer/0",
+      "retrieved_on": "2026-11-30",
+      "license": "Public Domain / LA County Open Data",
+      "source_crs": "none",
+      "notes": "LiDAR building heights (feet) queried by WGS-84 centroid: Biegler Hall BLD_ID 474236829979 (HEIGHT=55.55 ft = 16.93 m, ELEV=235.66 ft, LARIAC2 Unchanged), Vivian Hall BLD_ID 474287829794 (HEIGHT=124.31 ft = 37.89 m, ELEV=306.39 ft, LARIAC2 Unchanged), Hedco Neurosciences BLD_ID 474438830040 (HEIGHT=86.26 ft = 26.29 m), Loker Hall BLD_ID 202000140127 (HEIGHT=57.56 ft = 17.54 m; LARIAC2 474471829628 was 67.57 ft = 20.60 m). Rapp Hall polygon 474898829528 merges adjacent taller buildings and was excluded for height."
+    },
+    {
+      "id": "usc_ce_04_01",
+      "provider": "USC Viterbi Department of Civil and Environmental Engineering (Strong Motion Research Group, Report CE 04-01 Appendix A1)",
+      "url": "https://bpb-us-w1.wpmucdn.com/sites.usc.edu/dist/f/100/files/2026/02/CE_04_01_App-A1-A5.pdf",
+      "retrieved_on": "2026-11-30",
+      "license": "Academic research publication (USC); cited as architectural reference only",
+      "source_crs": "none",
+      "notes": "Authoritative 1966 design structural plans and elevations for Vivian Hall of Engineering (Figs. A1.1.1-A1.1.7): 8 stories + partial basement, ground breezeway clearance 25'-0\" (7.62 m) with 9 columns, typical story height 12'-6\" (3.81 m), roof low point 100'-0\" (30.48 m), penthouse roof 122'-0\" (37.19 m), tower floor 50' x 139.5', ground podium 99'-10\" x 245'-10\". Also shows Biegler Hall east exterior stair balconies in Fig. A1.1.2."
+    },
+    {
+      "id": "usc_fpm_equad_cad",
+      "provider": "USC Facilities Planning and Management (FPM Events)",
+      "url": "https://fpm.usc.edu/wp-content/uploads/2024/01/PK7-NA-FMS-AG-Events-Epstein-Family-Plaza.pdf",
+      "retrieved_on": "2026-11-30",
+      "license": "USC institutional public document; reference only",
+      "source_crs": "none",
+      "notes": "Scale 3/128\"=1'-0\" site plan of Epstein Family Plaza showing 23 BHE footprint, freestanding SW ventilation pylon, 24 VHE north/south ground wings and open breezeway column grid."
+    },
+    {
+      "id": "usc_fpm_vhe_breezeway",
+      "provider": "USC Facilities Planning and Management (FPM Events)",
+      "url": "https://fpm.usc.edu/wp-content/uploads/2021/10/VHE-Courtyard-and-Breezeway.pdf",
+      "retrieved_on": "2026-11-30",
+      "license": "USC institutional public document; reference only",
+      "source_crs": "none",
+      "notes": "Ground-floor plan of Vivian Hall of Engineering breezeway showing steps on Watt Way and eQuad sides, ceiling grid, and north/south double-door lobby entrances."
+    },
+    {
+      "id": "usc_viterbi_history",
+      "provider": "USC Viterbi School of Engineering",
+      "url": "https://viterbischool.usc.edu/history/",
+      "retrieved_on": "2026-11-30",
+      "license": "USC institutional web page; factual reference",
+      "source_crs": "none",
+      "notes": "Confirms Biegler Hall (originally Engineering Building, 28,000 sq ft) completed 1939-1940 as USC's first dedicated engineering building."
+    },
+    {
+      "id": "wikidata_bhe_vhe",
+      "provider": "Wikidata",
+      "url": "https://www.wikidata.org/wiki/Q135669168",
+      "retrieved_on": "2026-11-30",
+      "license": "CC0 1.0",
+      "source_crs": "none",
+      "notes": "Q135669168 (Biegler Hall of Engineering: built 1939, architect The Parkinsons, 920 Downey Way) and Q135672306 (Vivian Hall of Engineering: architect William Pereira, 3651 Watt Way)."
+    },
+    {
+      "id": "wikimedia_bhe_2021",
+      "provider": "Wikimedia Commons (User:EEJCC)",
+      "url": "https://commons.wikimedia.org/wiki/File:Biegler_Hall,_USC_Viterbi_School_of_Engineering.jpg",
+      "retrieved_on": "2026-11-30",
+      "license": "CC BY-SA 4.0",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\biegler_hall\\01_biegler_west_plaza_day_2021.jpg",
+      "notes": "2021-07-01 daylight photo of Biegler Hall west soldier-course brick sign wall, open balconies, and ventilation pylon."
+    },
+    {
+      "id": "flickr_uscviterbi_31532949695",
+      "provider": "Flickr / USC Viterbi School of Engineering (Photo: Noe Montes)",
+      "url": "https://www.flickr.com/photos/uscviterbi/31532949695/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public Flickr photo, visual reference only, not redistributed or used as texture)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\biegler_hall\\02_biegler_west_frontal_day_2016.jpg",
+      "notes": "Uploaded 2016-12-09. Frontal daylight view of Biegler Hall west facade and ventilation pylon."
+    },
+    {
+      "id": "flickr_usc_15168105829",
+      "provider": "Flickr / University of Southern California (Photo: Gus Ruelas)",
+      "url": "https://www.flickr.com/photos/universityofsoutherncalifornia/15168105829/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public USC photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\biegler_hall\\03_biegler_west_south_plaza_day_2014.jpg",
+      "notes": "Taken 2014-09-23. Wide daylight view across Epstein Family Plaza fountain showing Biegler Hall west/south facades, rooftop penthouse, and Vivian Hall behind."
+    },
+    {
+      "id": "flickr_uscviterbi_31532950115",
+      "provider": "Flickr / USC Viterbi School of Engineering (Photo: Noe Montes)",
+      "url": "https://www.flickr.com/photos/uscviterbi/31532950115/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public Flickr photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\biegler_hall\\04_biegler_sw_corner_pylon_day_2016.jpg",
+      "notes": "Uploaded 2016-12-09. Southwest corner of Biegler Hall showing recessed balconies behind brick blade wall and south face of ventilation pylon."
+    },
+    {
+      "id": "flickr_uscviterbi_5550181945",
+      "provider": "Flickr / USC Viterbi School of Engineering",
+      "url": "https://www.flickr.com/photos/uscviterbi/5550181945/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public Flickr photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\biegler_hall\\05_biegler_south_facade_entrance_day_2011.jpg",
+      "notes": "Taken 2011-02-23. Direct eQuad-facing south facade and BIEGLER HALL south entrance showing smooth cream pilasters and warm tan stucco spandrels."
+    },
+    {
+      "id": "flickr_redskins5926_1723469747",
+      "provider": "Flickr / Dhrupad Bezboruah",
+      "url": "https://www.flickr.com/photos/redskins5926/1723469747/",
+      "retrieved_on": "2026-11-30",
+      "license": "CC BY-NC 2.0",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\biegler_hall\\06_biegler_north_downey_full_2006.jpg",
+      "notes": "Taken 2006-04-18. Full 9-bay north facade along Downey Way (pre-2012 centennial banner on west wall; north facade architecture unchanged)."
+    },
+    {
+      "id": "flickr_usc_7304033196",
+      "provider": "Flickr / University of Southern California",
+      "url": "https://www.flickr.com/photos/universityofsoutherncalifornia/7304033196/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public USC photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\biegler_hall\\07_biegler_north_entrance_detail_2008.jpg",
+      "notes": "Taken 2008-09-17. Detail of 920 Downey Way north entrance: fluted piers, ENGINEERING stone plaque, chevron grille, Roman brick spandrels, steel sash windows."
+    },
+    {
+      "id": "flickr_uscviterbi_25234027406",
+      "provider": "Flickr / USC Viterbi School of Engineering",
+      "url": "https://www.flickr.com/photos/uscviterbi/25234027406/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public Flickr photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\biegler_hall\\08_biegler_west_south_twilight_2014.jpg",
+      "notes": "Taken 2014-07-27 (Epstein_Family_Plaza_039). Twilight lighting of both Biegler Hall and Vivian Hall (also saved as vivian_hall\\03_vivian_west_equad_twilight_2014.jpg), plus lit Rapp Hall visible through Vivian Hall breezeway."
+    },
+    {
+      "id": "flickr_uscviterbi_25260300645",
+      "provider": "Flickr / USC Viterbi School of Engineering",
+      "url": "https://www.flickr.com/photos/uscviterbi/25260300645/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public Flickr photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\biegler_hall\\09_biegler_west_frontal_twilight_2014.jpg",
+      "notes": "Taken 2014-07-27 (Epstein_Family_Plaza_051). Twilight close-up of Biegler Hall west lightwell uplighting, wall sconces, and pylon base uplights."
+    },
+    {
+      "id": "flickr_uscviterbi_31161406360",
+      "provider": "Flickr / USC Viterbi School of Engineering (Photo: Noe Montes)",
+      "url": "https://www.flickr.com/photos/uscviterbi/31161406360/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public Flickr photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\vivian_hall\\01_vivian_west_equad_axial_day_2016.jpg",
+      "notes": "Uploaded 2016-12-09. Axial west view of Vivian Hall from Epstein Family Plaza showing 20x7 precast screen, open breezeway, sky-beam, and Rapp Hall beyond."
+    },
+    {
+      "id": "flickr_uscviterbi_31122586760",
+      "provider": "Flickr / USC Viterbi School of Engineering (Photo: Noe Montes)",
+      "url": "https://www.flickr.com/photos/uscviterbi/31122586760/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public Flickr photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\vivian_hall\\02_vivian_west_equad_oblique_day_2016.jpg",
+      "notes": "Uploaded 2016-12-07. NW oblique showing Vivian Hall west facade, breezeway columns, roof louvers, and spatial scale next to Biegler Hall."
+    },
+    {
+      "id": "flickr_39303931_3996678963",
+      "provider": "Flickr / 39303931@N05 (historic USC postcard scan)",
+      "url": "https://www.flickr.com/photos/39303931@N05/3996678963/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public Flickr photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\vivian_hall\\04_vivian_west_historic_clear_c1970.jpg",
+      "notes": "Uploaded 2009-10-10; depicts c.1968-1972 unobstructed west elevation of Vivian Hall from Olin Hall showing exact 20x7 grid, breezeway, brick podium wings, and sky-beam."
+    },
+    {
+      "id": "flickr_tomchatt_51907193457",
+      "provider": "Flickr / Tom Chatt",
+      "url": "https://www.flickr.com/photos/tomchatt/51907193457/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public Flickr photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\vivian_hall\\05_vivian_east_wattway_frontal_2022.jpg",
+      "notes": "Taken 2022-02-18. Crisp modern frontal east (Watt Way) elevation of Vivian Hall showing 20x7 grid, breezeway lintel signage, ceiling downlights, steps, and roof beam."
+    },
+    {
+      "id": "wikimedia_vhe_2022",
+      "provider": "Wikimedia Commons (User:EEJCC)",
+      "url": "https://commons.wikimedia.org/wiki/File:Vivian_Hall,_USC.jpg",
+      "retrieved_on": "2026-11-30",
+      "license": "CC BY-SA 4.0",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\vivian_hall\\06_vivian_se_wattway_oblique_2022.jpg",
+      "notes": "Taken 2022-04-17. SE oblique from Watt Way showing south brick lab wing, south twin brick towers with cylindrical exhaust flues, and east brise-soleil."
+    },
+    {
+      "id": "flickr_usc_7304359350",
+      "provider": "Flickr / University of Southern California",
+      "url": "https://www.flickr.com/photos/universityofsoutherncalifornia/7304359350/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public USC photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\vivian_hall\\07_vivian_east_breezeway_oblique_2008.jpg",
+      "notes": "Taken 2006-01-25. NE oblique showing 3x3 breezeway column grid and raking sunlight across precast screen."
+    },
+    {
+      "id": "flickr_usc_7304360972",
+      "provider": "Flickr / University of Southern California",
+      "url": "https://www.flickr.com/photos/universityofsoutherncalifornia/7304360972/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public USC photo, visual reference only)",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\vivian_hall\\08_vivian_south_towers_flues_detail_2008.jpg",
+      "notes": "Taken 2005-12-06. Close-up of south end twin brick towers, terracotta cylindrical exhaust flues with white caps, and 2-bay recessed curved-head windows."
+    },
+    {
+      "id": "flickr_chenjack_1384958888",
+      "provider": "Flickr / chenjack",
+      "url": "https://www.flickr.com/photos/chenjack/1384958888/",
+      "retrieved_on": "2026-11-30",
+      "license": "CC BY-NC-ND 2.0",
+      "source_crs": "none",
+      "local_file": "E:\\USCViterbiData\\refs\\equad\\buildings\\vivian_hall\\09_vivian_precast_screen_detail_2007.jpg",
+      "notes": "Taken 2007-09-11. Close-up detail of flared curved-head precast concrete brise-soleil modules; also shows Hedco Neurosciences Building crenellated red brick corner tower in lower-left background."
+    },
+    {
+      "id": "wikimedia_hnb_2019",
+      "provider": "Wikimedia Commons (User:Tukka / Steven Lek)",
+      "url": "https://commons.wikimedia.org/wiki/File:Hedco_Neurosciences_Building_USC_Los_Angeles_2019.jpg",
+      "retrieved_on": "2026-11-30",
+      "license": "CC BY-SA 4.0",
+      "source_crs": "none",
+      "notes": "Taken 2019-06-19. Used to verify Hedco Neurosciences Building (HNB) ribbed terracotta brick corner towers and ribbon windows for NE visibility assessment."
+    },
+    {
+      "id": "flickr_tomchatt_51908483114",
+      "provider": "Flickr / Tom Chatt",
+      "url": "https://www.flickr.com/photos/tomchatt/51908483114/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public Flickr photo, visual reference only)",
+      "source_crs": "none",
+      "notes": "Taken 2022-02-18. Additional exterior check of Hedco Neurosciences Building (HNB) 5-story brick facade and crenellated corner tower."
+    },
+    {
+      "id": "flickr_usc_7304231622",
+      "provider": "Flickr / University of Southern California",
+      "url": "https://www.flickr.com/photos/universityofsoutherncalifornia/7304231622/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved (public USC photo, visual reference only)",
+      "source_crs": "none",
+      "notes": "Taken 2008-08-24. Exterior check of Loker Hydrocarbon Research Institute (LHI) for SE visibility assessment."
+    }
+  ]
+}

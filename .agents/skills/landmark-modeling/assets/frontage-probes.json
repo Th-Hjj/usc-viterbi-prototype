@@ -1,0 +1,14 @@
+{
+  "clearances": [
+    {"id":"door_body","centre_m":[6.55,0.3,1.65],"size_m":[2.8,0.8,3.2],"heading_deg":0}
+  ],
+  "rays": [
+    {"id":"looking_through_door","from_m":[6.5,-0.5,1.5],"to_m":[6.5,1.5,1.5],"expect":[]},
+    {"id":"upper_window","from_m":[6,-0.5,5],"to_m":[6,0.5,5],
+     "expect":[{"object":"street.UpperGlazingTrial","distance_m":[0.615,0.625]}]},
+    {"id":"back_of_niche","from_m":[12,-0.5,1.5],"to_m":[12,0.5,1.5],
+     "expect":[{"object":"street.NicheBackTrial","distance_m":[0.845,0.855]}]},
+    {"id":"solid_beside_opening","from_m":[4.5,-0.5,1.5],"to_m":[4.5,0.5,1.5],
+     "expect":[{"object":"street.CladdingTrial","distance_m":[0.495,0.505]}]}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "",
+	"Description": "",
+	"Modules": [
+		{
+			"Name": "USCViterbi",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{ "Name": "ModelingToolsEditorMode", "Enabled": true, "TargetAllowList": ["Editor"] },
+		{ "Name": "AllToolsets", "Enabled": true, "TargetAllowList": ["Editor"] },
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true },
+		{ "Name": "PCGPrimitives", "Enabled": true },
+		{ "Name": "Niagara", "Enabled": true },
+		{ "Name": "DynamicWind", "Enabled": true },
+		{ "Name": "ProceduralVegetationEditor", "Enabled": true }
+	]
+}

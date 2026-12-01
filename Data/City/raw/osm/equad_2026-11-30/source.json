@@ -1,0 +1,24 @@
+{
+  "provider": "OpenStreetMap contributors, via Overpass API",
+  "url": "https://overpass-api.de/api/interpreter",
+  "retrieved_on": "2026-11-30",
+  "osm_base_timestamp": "2026-12-01T06:03:26Z",
+  "license": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "source_crs": "EPSG:4326",
+  "bbox_south_west_north_east": [
+    34.0185,
+    -118.292,
+    34.0225,
+    -118.2865
+  ],
+  "files": {
+    "extract.osm.json": "7ba5657d3ae8450313e478e5fd7ecc660e9e3ab359194ef481d81196a2c2caad"
+  },
+  "unique_elements": {
+    "node": 6106,
+    "way": 1262,
+    "relation": 22
+  },
+  "processing": "none; response body stored byte for byte"
+}

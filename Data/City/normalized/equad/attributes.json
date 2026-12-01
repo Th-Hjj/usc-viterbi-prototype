@@ -1,0 +1,161 @@
+{
+  "_comment": "USC Viterbi eQuad 规范化属性层：已核实建筑高度、立面主色、广场分区几何与灯具坐标。basis 遵守 Docs/CONVENTIONS.md §4。",
+  "quad_frame": {
+    "origin_xy": [0.0, 0.0],
+    "u_ese": [0.8819, -0.4715],
+    "v_nne": [0.4715, 0.8819],
+    "heading_u_deg": 118.13,
+    "heading_v_deg": 28.13,
+    "basis": "map",
+    "evidence": "由 area.equad.grass-001 北边界 [-20.246, 19.359] -> [9.440, 3.489] 实算，与周边 5 栋教学楼轴网一致。"
+  },
+  "levels_m": {
+    "carriageway": -0.08,
+    "plaza_and_sidewalk": 0.0,
+    "water": 0.06
+  },
+  "surface": {
+    "kerb_reveal_m": {"value": 0.08, "basis": "photo", "evidence": "校园步行街与周边服务车道矮路缘高差约 8 cm。"}
+  },
+  "building_defaults": {
+    "meters_per_level": 4.0,
+    "fallback_height_m": 16.0
+  },
+  "buildings": {
+    "bld.equad.biegler-hall": {
+      "height_m": 16.93,
+      "parapet_m": 15.4,
+      "levels": 4,
+      "facade_style": "punched",
+      "wall_hex": "#DEDAD0",
+      "basis": "map",
+      "evidence": "LA County LARIAC6 (2020) LiDAR BLD_ID 474236829979 实测 55.55 ft (16.93 m)；主女儿墙约 15.4 m，屋顶局部机房至 16.93 m。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.biegler-hall.md"
+    },
+    "bld.equad.vivian-hall": {
+      "height_m": 37.89,
+      "podium_m": 7.62,
+      "tower_top_m": 34.3,
+      "cores_top_m": 37.89,
+      "levels": 8,
+      "facade_style": "punched",
+      "wall_hex": "#E5DFD0",
+      "basis": "map",
+      "evidence": "LA County LARIAC6 BLD_ID 474287829794 实测 124.31 ft (37.89 m)，并与 USC CE 04-01 1966 年 Pereira 结构图（底层架空 25 ft = 7.62 m，7 层格栅至 34.3 m，砖塔至 37.19 m，烟囱至 37.89 m）逐层吻合。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.vivian-hall.md"
+    },
+    "bld.equad.neely-petroleum": {
+      "height_m": 16.92,
+      "parapet_m": 14.2,
+      "levels": 3,
+      "facade_style": "punched",
+      "wall_hex": "#D4D0C6",
+      "basis": "map",
+      "evidence": "LA County LARIAC6 BLD_ID 474208829793 实测 55.52 ft (16.92 m)。OSM 合并了西北侧 1982 HEDCO (红砖) 与东南侧 1958 Neely PCE (米白混凝土+东南砖塔)。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.neely-petroleum.md"
+    },
+    "bld.equad.olin-hall": {
+      "height_m": 22.59,
+      "low_wing_m": 5.90,
+      "levels": 5,
+      "facade_style": "punched",
+      "wall_hex": "#E5DFD0",
+      "basis": "map",
+      "evidence": "LA County LARIAC6 实测 5 层东西主翼 BLD_ID 202000140327 高 74.10 ft (22.59 m)，东南/西北 1 层红砖报告厅翼楼 BLD_ID 473927829950 高 19.36 ft (5.90 m)。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.olin-hall.md"
+    },
+    "bld.equad.tutor-hall": {
+      "height_m": 28.81,
+      "levels": 5,
+      "facade_style": "punched",
+      "wall_hex": "#B56A4E",
+      "basis": "map",
+      "evidence": "LA County LARIAC6 实测 94.52 ft (28.81 m)，5 层红砖配砂岩条带，从 eQuad 西部越过 Olin 1 层报告厅可见。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.tutor-hall.md"
+    },
+    "bld.equad.seeley-mudd-building": {
+      "height_m": 51.1,
+      "facade_style": "punched",
+      "wall_hex": "#DDD6C8",
+      "basis": "map",
+      "evidence": "OSM/LARIAC 实测 51.1 m，位于 Downey Way 北侧，喷泉向 NNW 望极显眼。",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md"
+    },
+    "bld.equad.hedco-neurosciences": {
+      "height_m": 26.29,
+      "levels": 5,
+      "facade_style": "punched",
+      "wall_hex": "#B0654C",
+      "basis": "map",
+      "evidence": "LA County LARIAC6 实测 26.29 m，红褐色砖塔露于 Biegler 与 Vivian 东北树后。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.vivian-hall.md"
+    },
+    "bld.equad.rapp-hall": {
+      "height_m": 10.0,
+      "levels": 2,
+      "facade_style": "punched",
+      "wall_hex": "#A85D46",
+      "basis": "photo",
+      "evidence": "2 层红砖建筑，透过 Vivian Hall 7.62 m 底层柱廊直接可见（不能用 LARIAC 合并误值）。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.vivian-hall.md"
+    },
+    "bld.equad.loker-hall": {
+      "height_m": 17.5,
+      "facade_style": "punched",
+      "wall_hex": "#B56A50",
+      "basis": "map",
+      "evidence": "LA County LARIAC6 (2020) 实测 17.5 m。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.vivian-hall.md"
+    },
+    "bld.equad.seaver-science-center": {
+      "height_m": 33.72,
+      "levels": 7,
+      "facade_style": "punched",
+      "wall_hex": "#D8D2C5",
+      "basis": "map",
+      "evidence": "LA County LARIAC6 实测 110.63 ft (33.72 m)，7 层高耸于 HEDCO/PCE 之后。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.tutor-hall.md"
+    },
+    "bld.equad.seaver-science-library": {
+      "height_m": 15.0,
+      "levels": 3,
+      "facade_style": "punched",
+      "wall_hex": "#C8B8A6",
+      "basis": "photo",
+      "evidence": "纠错：OSM 错误继承了 SSC 的 33.7 m，DPR-523 普查表与 2022 实拍确认 SSL 仅 3 层（约 14-16 m）。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.tutor-hall.md"
+    }
+  },
+  "extra_structures": {
+    "biegler_vent_pylon": {
+      "center_xy": [-19.9, 33.4],
+      "size_uv_m": [3.5, 3.8],
+      "height_m": 9.28,
+      "wall_hex": "#DDDAD2",
+      "basis": "map",
+      "evidence": "OSM 漏绘；LA County LARIAC6 2020 独立登记 BLD_ID=202000140246，占地 13.4 m2，实测高 30.45 ft (9.28 m)。",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.tutor-hall.md"
+    }
+  },
+  "plaza": {
+    "fountain": {
+      "center_xy": [-40.5, 23.0],
+      "outer_size_m": 10.4,
+      "curb_width_m": 0.30,
+      "curb_height_m": 0.20,
+      "water_z_m": 0.06,
+      "basis": "photo",
+      "evidence": "由 Esri Zoom-20 航拍与 equad_fountain_01.jpg / equad_overview_01.jpg 量测，对齐 118.13/28.13 度广场轴网。"
+    },
+    "nw_terrace_uv": [-73.5, -33.2, 14.5, 37.5],
+    "brick_plaza_uv": [-73.5, 22.0, -16.5, 14.5],
+    "plaza_lamps_uv": [
+      [-64.0, 29.0], [-48.0, 29.0], [-36.0, 29.0],
+      [-64.0, 16.5], [-49.0, 15.5], [-34.5, 15.0],
+      [-60.0, 2.0], [-56.0, -11.0], [-40.0, -12.0],
+      [-26.0, 12.5], [-12.0, 12.5], [2.0, 12.5], [16.0, 12.5],
+      [-26.0, -12.5], [-12.0, -12.5], [2.0, -12.5], [16.0, -12.5],
+      [18.5, 0.5]
+    ]
+  }
+}

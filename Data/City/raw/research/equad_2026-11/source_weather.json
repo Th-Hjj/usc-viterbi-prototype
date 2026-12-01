@@ -1,0 +1,190 @@
+{
+  "topic": "USC Viterbi eQuad Los Angeles weather art direction, climate normals, and reference photography",
+  "retrieved_on": "2026-11-30",
+  "source_crs": "none",
+  "site_reference": {
+    "name": "USC Epstein Family Engineering Plaza (eQuad)",
+    "wgs84_lon_lat": [-118.289, 34.0205],
+    "notes": "Site coordinates from Data/City/origin.json and Tools/unreal/weather_presets.json; reference photos and climate tables contain no map geometry."
+  },
+  "local_reference_root": "E:/USCViterbiData/refs/equad/weather",
+  "climate_sources": [
+    {
+      "name": "NOAA NCEI 1991-2020 U.S. Climate Normals — Los Angeles Downtown (USC Campus / Dodger Stadium, station KCQT), via Wikipedia Template:Los_Angeles_weatherbox",
+      "url": "https://en.wikipedia.org/wiki/Template:Los_Angeles_weatherbox",
+      "retrieved_on": "2026-11-30",
+      "license": "Public domain (NOAA data) / CC BY-SA 4.0 (Wikipedia compilation)",
+      "key_figures": {
+        "annual_precipitation_in": 14.25,
+        "annual_precipitation_days": 34.1,
+        "feb_precipitation_in": 3.64,
+        "feb_precipitation_days": 6.3,
+        "jan_precipitation_in": 3.29,
+        "dec_precipitation_in": 2.48,
+        "oct_precipitation_in": 0.58,
+        "annual_percent_sunshine": 73,
+        "feb_percent_sunshine": 72,
+        "oct_percent_sunshine": 73
+      }
+    },
+    {
+      "name": "China Meteorological Administration 1991-2020 Normals — Hangzhou, via Wikipedia Hangzhou climate table",
+      "url": "https://en.wikipedia.org/wiki/Hangzhou",
+      "retrieved_on": "2026-11-30",
+      "license": "CC BY-SA 4.0",
+      "key_figures": {
+        "annual_relative_humidity_pct_range": "70-79",
+        "feb_percent_sunshine": 31,
+        "oct_percent_sunshine": 40,
+        "jun_precipitation_mm": 258.2,
+        "oct_precipitation_mm": 74.1
+      }
+    }
+  ],
+  "reference_photos": [
+    {
+      "local_file": "01_usc_biegler_hall_clear_afternoon.jpg",
+      "preset_role": "clear_afternoon",
+      "provider": "Wikimedia Commons",
+      "title": "File:Biegler Hall, USC Viterbi School of Engineering.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Biegler_Hall,_USC_Viterbi_School_of_Engineering.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Biegler_Hall%2C_USC_Viterbi_School_of_Engineering.jpg",
+      "author": "EEJCC",
+      "license": "CC BY-SA 4.0",
+      "date_original": "2021-07-01 15:56:54",
+      "dimensions_px": [1280, 1024],
+      "bytes": 485229,
+      "sha256": "12279cfbdfd5a96fafd3161955a86022c5e9a9ca243a7f8cfa17af786712729d",
+      "visual_verification": "Verified via read_file: eQuad north building (Biegler Hall) with Epstein Family Engineering Plaza sign under deep cobalt LA afternoon sky, razor-sharp shadows, warm terracotta brick."
+    },
+    {
+      "local_file": "02_usc_vivian_hall_clear_day.jpg",
+      "preset_role": "clear_afternoon",
+      "provider": "Wikimedia Commons",
+      "title": "File:Vivian Hall, USC.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Vivian_Hall,_USC.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Vivian_Hall%2C_USC.jpg",
+      "author": "EEJCC",
+      "license": "CC BY-SA 4.0",
+      "date_original": "2022-04-17",
+      "dimensions_px": [1280, 960],
+      "bytes": 424744,
+      "sha256": "4bd7c3ccd516222f4b31664ede1b37707500000c1725b3a0f0e40777fba907da",
+      "visual_verification": "Verified via read_file: eQuad east building (Vivian Hall) in crisp clear LA sun with light thin high clouds, sharp shadows on concrete, and USC dark-bronze acorn streetlamps."
+    },
+    {
+      "local_file": "03_usc_campus_golden_afternoon.jpg",
+      "preset_role": "golden_hour",
+      "provider": "Flickr (via Openverse)",
+      "title": "University of Southern California Campus",
+      "page_url": "https://www.flickr.com/photos/14265068@N00/16301409966",
+      "image_url": "https://live.staticflickr.com/7465/16301409966_94f8c118ef_b.jpg",
+      "author": "Dave Hamster",
+      "license": "CC BY 2.0",
+      "dimensions_px": [1024, 680],
+      "bytes": 268928,
+      "sha256": "cd633262072c2a0b7e6c1967b2198ff4185c8f8303cbf4826b305616ce868250",
+      "visual_verification": "Verified via read_file: USC brick promenade in late-afternoon low golden sunlight showing warm amber direct sun vs deep cool cobalt sky-filled shadow contrast."
+    },
+    {
+      "local_file": "04_la_sunset_coral_clouds.jpg",
+      "preset_role": "golden_hour",
+      "provider": "Wikimedia Commons",
+      "title": "File:2016 11 12 la-sunset 12.jpg",
+      "page_url": "https://commons.wikimedia.org/wiki/File:2016_11_12_la-sunset_12.jpg",
+      "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/2016_11_12_la-sunset_12.jpg",
+      "author": "dsearls",
+      "license": "CC BY 2.0",
+      "date_original": "2016-11-12 16:49:44",
+      "dimensions_px": [1280, 853],
+      "bytes": 205597,
+      "sha256": "2863c6788c7a2b5d5203c3fcd607072a76db1879c9a172650461346f7c2d91c4",
+      "visual_verification": "Verified via read_file: Unfiltered November Los Angeles sunset showing molten gold horizon illuminating high-altitude altocumulus/cirrus undersides in warm coral and peach."
+    },
+    {
+      "local_file": "05_la_cotton_candy_sunset_glass.jpg",
+      "preset_role": "dusk",
+      "provider": "Flickr (via Openverse)",
+      "title": "Sunset on Sunset",
+      "page_url": "https://www.flickr.com/photos/69345640@N00/5383047969",
+      "image_url": "https://live.staticflickr.com/5164/5383047969_5b97b95203_b.jpg",
+      "author": "Sunset Noir",
+      "license": "CC BY-NC-ND 2.0",
+      "dimensions_px": [1024, 680],
+      "bytes": 251986,
+      "sha256": "6153e0ef504b291bf69e56015200f04afd11ae6fcd8fea17bbffea700638ea3b",
+      "visual_verification": "Verified via read_file: Iconic Los Angeles cotton-candy sunset (gold -> coral -> magenta-pink) reflected across a glass curtain wall alongside glowing warm interior office rooms."
+    },
+    {
+      "local_file": "06_la_twilight_belt_of_venus.jpg",
+      "preset_role": "dusk",
+      "provider": "Flickr (via Openverse)",
+      "title": "Los Angeles from Griffith Observatory",
+      "page_url": "https://www.flickr.com/photos/7313621@N03/12455886675",
+      "image_url": "https://live.staticflickr.com/7448/12455886675_cab311e595_b.jpg",
+      "author": "Sarmu",
+      "license": "CC BY-NC-SA 2.0",
+      "dimensions_px": [1024, 640],
+      "bytes": 329419,
+      "sha256": "6b8d0d0fe3bf79df3260c8fa0f3e3c38dc6f6dd75de38bbd933c3afde7920ab3",
+      "visual_verification": "Verified via read_file: Cloudless Los Angeles twilight looking south across Downtown LA toward University Park, showing rose-pink/lavender Belt of Venus horizon fading to indigo upper sky."
+    },
+    {
+      "local_file": "07_la_dusk_dtla_skyglow.jpg",
+      "preset_role": "night",
+      "provider": "Flickr (via Openverse)",
+      "title": "City Glow",
+      "page_url": "https://www.flickr.com/photos/30399777@N02/8573327533",
+      "image_url": "https://live.staticflickr.com/8521/8573327533_76625e1596_b.jpg",
+      "author": "BrianHawkins",
+      "license": "CC BY-NC 2.0",
+      "dimensions_px": [1024, 683],
+      "bytes": 290819,
+      "sha256": "f8024ea97d752cc9416761d70953abe308d95876d8bd6c5d9aa96eadd9e7b3af",
+      "visual_verification": "Verified via read_file: Downtown Los Angeles (3.5 km NE of eQuad) at dusk/early night showing warm amber-rose urban skyglow illuminating low coastal clouds against cobalt-violet sky."
+    },
+    {
+      "local_file": "08_usc_campus_clear_night.jpg",
+      "preset_role": "night",
+      "provider": "Flickr (via Openverse)",
+      "title": "Start out on the lighted paths first",
+      "page_url": "https://www.flickr.com/photos/92605333@N00/14035441873",
+      "image_url": "https://live.staticflickr.com/2928/14035441873_084b459a25_b.jpg",
+      "author": "hjl",
+      "license": "CC BY-NC 2.0",
+      "dimensions_px": [682, 1023],
+      "bytes": 127604,
+      "sha256": "7eb722a7bc7b55000efdd30df92530ec62f92dc8c7a57f31271f73ee4911b821",
+      "visual_verification": "Verified via read_file: USC University Park campus (VKC globe tower & reflecting pool) on a clear night showing deep dark sky, 2700-3000K campus acorn globe lamps, and crisp golden water streaks."
+    },
+    {
+      "local_file": "09_usc_campus_rainy_night.jpg",
+      "preset_role": "rain_night",
+      "provider": "Flickr (via Openverse)",
+      "title": "Light a path",
+      "page_url": "https://www.flickr.com/photos/92605333@N00/16073762830",
+      "image_url": "https://live.staticflickr.com/7582/16073762830_ac5a09ae1f_b.jpg",
+      "author": "hjl",
+      "license": "CC BY-NC 2.0",
+      "dimensions_px": [682, 1023],
+      "bytes": 200208,
+      "sha256": "ac9ecda2ebab70a8454836c08002c0b65c2af15fedcaa23ac83879e161bb75ef",
+      "visual_verification": "Verified via read_file: Authentic USC campus in the rain at night looking toward VKC tower; shows warm-taupe LA urban cloud skyglow, soft warm mist halos around campus acorn lamps, and gleaming wet walkway reflections."
+    },
+    {
+      "local_file": "10_la_rainy_night_sidewalk_reflections.jpg",
+      "preset_role": "rain_night",
+      "provider": "Flickr (via Openverse)",
+      "title": "Rainy Night in Downtown Los Angeles",
+      "page_url": "https://www.flickr.com/photos/34325628@N05/39079739770",
+      "image_url": "https://live.staticflickr.com/4795/39079739770_0bfb670fd8_b.jpg",
+      "author": "ChrisGoldNY",
+      "license": "CC BY-NC 2.0",
+      "dimensions_px": [1024, 768],
+      "bytes": 273029,
+      "sha256": "f895ff4875f2398cedb74da301d0fcdd010a94b83f0a91804c2a6010b8ece63b",
+      "visual_verification": "Verified via read_file: Downtown LA rainy night wet concrete sidewalk (3 km from USC) illustrating wet slab roughness drop, recessed joint gloss, and mirror-like puddle light reflections."
+    }
+  ],
+  "processing": "Images downloaded at web preview resolution (1024-1280 px) strictly for visual lookdev reference outside the Git repository; no images modified or committed."
+}

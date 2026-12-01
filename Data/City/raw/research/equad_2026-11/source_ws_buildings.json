@@ -1,0 +1,141 @@
+{
+  "scope": "West & South/Southwest buildings bordering USC Epstein Family Engineering Plaza (eQuad): bld.equad.neely-petroleum (PCE + HED), bld.equad.olin-hall (OHE), bld.equad.tutor-hall (RTH), plus visibility & audit notes on SSC, SSL, and OSM discrepancies",
+  "retrieved_on": "2026-11-30",
+  "source_crs": "none",
+  "notes": "Research markdown specs only cite external URLs and local photo paths under E:\\USCViterbiData\\refs\\equad\\buildings\\; no images are stored inside the repository. GIS height/footprint cross-checks reference WGS-84 / EPSG:26945 data projected to the frozen project origin (Data/City/origin.json).",
+  "files": [
+    "bld.equad.neely-petroleum.md",
+    "bld.equad.olin-hall.md",
+    "bld.equad.tutor-hall.md"
+  ],
+  "sources": [
+    {
+      "id": "usc_maps_concept3d",
+      "provider": "University of Southern California (Official Campus Map via Concept3D, Map ID 1928)",
+      "url": "https://maps.usc.edu/?id=1928",
+      "api_url": "https://api.concept3d.com/locations/?map=1928",
+      "retrieved_on": "2026-11-30",
+      "license": "USC official public campus map (reference use only; photos copyrighted by USC)",
+      "source_crs": "EPSG:4326",
+      "processing": "Queried official building pins, codes (PCE, HED, OHE, RTH, SSC, SSL, BHE, VHE), descriptions, and Olin Hall media photo (38__Olin-Hall-of-Engineering_GR37928.JPG); projected pins to local EPSG:26945."
+    },
+    {
+      "id": "lacounty_lariac6_2020",
+      "provider": "Los Angeles County GIS Data Portal (LARIAC6 Countywide Building Outlines 2020)",
+      "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Countywide_Building_Outlines_(2020)/FeatureServer/0",
+      "retrieved_on": "2026-11-30",
+      "license": "LA County Open Data / Public Domain (public GIS service)",
+      "source_crs": "EPSG:4326",
+      "processing": "Queried building polygons, BLD_IDs, and LiDAR heights around eQuad bbox; projected centroids/extents to EPSG:26945 to verify OHE 5-story (22.59 m) vs SE 1-story auditorium (5.90 m), PCE+HED (16.92 m), RTH (28.81 m), SSC/SSL merged (33.72 m), BHE (16.93 m), and unmapped Biegler west vent tower (9.28 m)."
+    },
+    {
+      "id": "lacity_usc_feir_historic_report",
+      "provider": "City of Los Angeles Department of City Planning — USC Specific Plan FEIR Appendix C-1 (Historic Resources Group / Architectural Resources Group DPR-523 Forms)",
+      "url": "https://planning.lacity.gov/eir/USC/FEIR/files/USC%20Appendix%20C-1%20Supplemental%20Historic%20Resources%20Report.pdf",
+      "retrieved_on": "2026-11-30",
+      "license": "California / City of Los Angeles public planning document (reference use; ARG survey photos 2005–2008)",
+      "source_crs": "none",
+      "processing": "Extracted DPR-523A/B architectural descriptions, construction dates, architects, floor counts, and cropped the 2005 ARG south-facade survey photo of Neely Petroleum Engineering (p. 148) into E:\\USCViterbiData\\refs\\equad\\buildings\\neely_petroleum\\pce_hed_04_lacity_dpr_2005_south_pce.jpg."
+    },
+    {
+      "id": "historicplacesla_surveyla",
+      "provider": "City of Los Angeles Office of Historic Resources — HistoricPlacesLA (SurveyLA / LA HCM #1054 & USC Historic District)",
+      "url": "https://historicplacesla.lacity.org/resources/ad51d466-1c4e-48b9-bd0a-40df73af48f8",
+      "additional_urls": [
+        "https://historicplacesla.lacity.org/resources/2e44ff42-f9f1-11ea-9ada-000d3a59ef9a",
+        "https://historicplacesla.lacity.org/files/76b5fb4f-b979-11e9-95b3-94659cf754d0"
+      ],
+      "retrieved_on": "2026-11-30",
+      "license": "City of Los Angeles public historic survey archive (reference use)",
+      "source_crs": "none",
+      "processing": "Verified Olin Hall LA HCM No. 1054 designation, William Pereira 1963 attribution, USC Historic District contributor/non-contributor lists (PCE #22 vs HED #60, RTH #64), and downloaded SurveyLA photo ohe_04_surveyla_hcm1054_a.jpg."
+    },
+    {
+      "id": "wikimedia_commons",
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/Category:University_of_Southern_California_campus",
+      "additional_urls": [
+        "https://commons.wikimedia.org/wiki/File:USC_Campaign_1783.jpg",
+        "https://commons.wikimedia.org/wiki/File:Thumbnail_IMG_3813.jpg"
+      ],
+      "retrieved_on": "2026-11-30",
+      "license": "CC BY-SA 3.0 (USC_Campaign_1783.jpg, USC Viterbi); CC BY-SA 4.0 (Thumbnail_IMG_3813.jpg, 1namesake1)",
+      "source_crs": "none",
+      "processing": "Downloaded and visually verified Olin Hall photos ohe_01_commons_campaign1783.jpg and ohe_02_commons_img3813.jpg."
+    },
+    {
+      "id": "usc_viterbi_websites",
+      "provider": "USC Viterbi School of Engineering & Department Websites (viterbischool.usc.edu, chems.usc.edu, cs.usc.edu, ame.usc.edu, ise.usc.edu, viterbiadmission.usc.edu)",
+      "url": "https://viterbischool.usc.edu/",
+      "additional_urls": [
+        "https://chems.usc.edu/wp-content/uploads/2017/04/31532949485_f04c6c10b0_o.jpg",
+        "https://chems.usc.edu/wp-content/uploads/2017/02/31161406360_4305bb2d7b_o.jpg",
+        "https://viterbiadmission.usc.edu/wp-content/uploads/2023/08/USC_VSE_ViterbiExteriorsandArchitecture-_20221019_0113-1.jpg",
+        "https://viterbiadmission.usc.edu/wp-content/uploads/2024/08/USC_VSE_ViterbiExteriorsandArchitecture-_20221019_0032.jpg",
+        "https://www.cs.usc.edu/wp-content/uploads/2017/03/30944708941_91045005e6_k.jpg",
+        "https://ise.usc.edu/wp-content/uploads/2017/03/Olin-Hall-original-stock-image.jpg",
+        "https://ame.usc.edu/wp-content/uploads/2023/07/ohe_patio.jpg",
+        "https://viterbiadmission.usc.edu/wp-content/uploads/2016/09/LY3J3896.jpg",
+        "https://ise.usc.edu/wp-content/uploads/2017/03/31060660555_c8ee41794c_o.jpg",
+        "https://chems.usc.edu/wp-content/uploads/2017/02/RTH-exterior-1500x750.jpg"
+      ],
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved © University of Southern California (reference only; not used as textures or committed to repo)",
+      "source_crs": "none",
+      "processing": "Downloaded and visually verified exterior photos into E:\\USCViterbiData\\refs\\equad\\buildings\\."
+    },
+    {
+      "id": "flickr_openverse",
+      "provider": "Flickr (USC Official Photostream, USC Viterbi Photostream, Openverse CC, and public photographers)",
+      "url": "https://www.flickr.com/photos/universityofsoutherncalifornia/albums/72157629973509134",
+      "additional_urls": [
+        "https://www.flickr.com/photos/15874107@N02/1723468603",
+        "https://www.flickr.com/photos/universityofsoutherncalifornia/7304137488/",
+        "https://www.flickr.com/photos/universityofsoutherncalifornia/7304140590/",
+        "https://www.flickr.com/photos/universityofsoutherncalifornia/7304140084/",
+        "https://www.flickr.com/photos/simarch/6199589693/",
+        "https://www.flickr.com/photos/uscviterbi/31161405510/"
+      ],
+      "retrieved_on": "2026-11-30",
+      "license": "CC BY-NC 2.0 (1723468603 by redskins5926); All Rights Reserved © USC / USCViterbiSchool / Simon Chiu (reference only; not committed to repo or used as textures)",
+      "source_crs": "none",
+      "processing": "Downloaded and visually verified PCE+HED Bloom Walk & eQuad photos (pce_hed_06, 07, 08, 10), Olin Hall blue-hour dusk photo (ohe_13_flickr_simarch_dusk_east.jpg), and Ronald Tutor Hall Bloom Walk warm-lit entrance photo (rth_20_viterbi_flickr_bloomwalk_entry.jpg)."
+    },
+    {
+      "id": "acmartin_rth",
+      "provider": "AC Martin (Architect of Record for Ronald Tutor Hall)",
+      "url": "https://www.acmartin.com/portfolio/ronald-tutor-hall-usc",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved © AC Martin (reference only)",
+      "source_crs": "none",
+      "processing": "Extracted architectural specifications (5 stories + 1 basement, 103,000 GSF) and downloaded/verified exterior photos rth_10_acmartin_01.jpg, rth_11_acmartin_02.jpg, rth_14_acmartin_05.jpg."
+    },
+    {
+      "id": "tutorperini_rth",
+      "provider": "Tutor Perini Building Corp. (General Contractor for Ronald Tutor Hall)",
+      "url": "https://www.tutorperini.com/projects/education/usc-ronald-tutor-hall/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved © Tutor Perini (reference only)",
+      "source_crs": "none",
+      "processing": "Extracted construction details (2005 completion, 116,000 GSF, integral sandstone architectural cast-in-place concrete) and downloaded/verified exterior photos rth_16_tutorperini_17b.jpg through rth_19_tutorperini_02b.jpg."
+    },
+    {
+      "id": "laconservancy_usc_modern",
+      "provider": "Los Angeles Conservancy",
+      "url": "https://www.laconservancy.org/learn/historic-places/university-of-southern-california-modern-buildings/",
+      "retrieved_on": "2026-11-30",
+      "license": "All Rights Reserved © Los Angeles Conservancy (reference only)",
+      "source_crs": "none",
+      "processing": "Cross-checked William Pereira 1963 Olin Hall pinwheel quadrangle architecture."
+    },
+    {
+      "id": "esri_world_imagery",
+      "provider": "Esri World Imagery (ArcGIS Online Public MapServer)",
+      "url": "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "retrieved_on": "2026-11-30",
+      "license": "Esri / Maxar Imagery (visual reference only; temporary scratch inspection, not committed to repo)",
+      "source_crs": "EPSG:4326",
+      "processing": "Visual aerial inspection of rooftop materials, mechanical penthouses, Olin Hall red-brown 1-story roofs, and the open plaza between OHE, BHE, and HED/PCE."
+    }
+  ]
+}

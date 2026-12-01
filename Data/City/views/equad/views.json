@@ -1,0 +1,72 @@
+{
+  "_comment": "USC eQuad 同机位对比登记机位（Docs/CONVENTIONS.md §4，Docs/PROJECT.md §6 要求至少 5 个）。坐标为项目本地坐标（东+x，北+y，上+z，米），heading_deg 为正北 0 顺时针罗盘角，UE Yaw = heading_deg - 90。",
+  "district": "equad",
+  "views": [
+    {
+      "id": "view.equad.hero-fountain-east",
+      "title": "主宣传机位：红砖喷泉望 Biegler 与 Vivian",
+      "xyz": [-51.5, 16.5, 1.5],
+      "heading_deg": 68.0,
+      "pitch_deg": 4.0,
+      "focal_length_mm": 35.0,
+      "ref_photo": "E:/USCViterbiData/refs/equad/plaza/equad_overview_01.jpg",
+      "basis": "photo",
+      "notes": "对照 equad_overview_01.jpg：前景红砖与红伞餐桌、中景阶梯跌水喷泉、左侧 Biegler 标志砖墙与百叶塔、右侧 Vivian 8 层格栅立面。"
+    },
+    {
+      "id": "view.equad.west-axis-overview",
+      "title": "广场西端中轴全景（西望东）",
+      "xyz": [-57.0, 31.5, 1.6],
+      "heading_deg": 116.0,
+      "pitch_deg": 2.0,
+      "focal_length_mm": 28.0,
+      "ref_photo": "E:/USCViterbiData/refs/equad/plaza/equad_overview_02.jpg",
+      "basis": "photo",
+      "notes": "对照 equad_overview_02.jpg：全广场轴向透视，覆盖红砖广场、喷泉、Biegler(左)、Vivian(中)、HEDCO/PCE(右)。"
+    },
+    {
+      "id": "view.equad.fountain-closeup-nnw",
+      "title": "喷泉近景望西北露台与 SGM",
+      "xyz": [-36.5, 13.0, 1.5],
+      "heading_deg": 335.0,
+      "pitch_deg": 2.0,
+      "focal_length_mm": 35.0,
+      "ref_photo": "E:/USCViterbiData/refs/equad/plaza/equad_fountain_01.jpg",
+      "basis": "photo",
+      "notes": "对照 equad_fountain_01.jpg：叠水喷泉方台、西北红伞露台、Biegler 百叶塔与远处 SGM 背景。"
+    },
+    {
+      "id": "view.equad.central-lawn-vivian",
+      "title": "中央草坪中轴正望 Vivian Hall",
+      "xyz": [-22.0, 12.5, 1.6],
+      "heading_deg": 118.0,
+      "pitch_deg": 5.0,
+      "focal_length_mm": 32.0,
+      "ref_photo": "E:/USCViterbiData/refs/equad/plaza/equad_lawn_vivian_01.jpg",
+      "basis": "photo",
+      "notes": "对照 equad_lawn_vivian_01.jpg：中央草坪平整度、双侧步道、Vivian 20x7 格栅立面与 7.62 m 底层架空柱廊通透度。"
+    },
+    {
+      "id": "view.equad.nw-terrace-dusk",
+      "title": "西北露台黄昏望 Biegler 标志砖墙与草坪",
+      "xyz": [-35.5, 43.0, 1.6],
+      "heading_deg": 122.0,
+      "pitch_deg": 4.0,
+      "focal_length_mm": 28.0,
+      "ref_photo": "E:/USCViterbiData/refs/equad/plaza/equad_dusk_plaza_01.jpg",
+      "basis": "photo",
+      "notes": "对照 equad_dusk_plaza_01.jpg：混凝土-红砖拼缝、Biegler 标志砖墙洗光、橡果灯柱暖光与 Vivian 柱廊。"
+    },
+    {
+      "id": "view.equad.olin-ramp-west",
+      "title": "喷泉西望 Olin Hall 东立面与引桥",
+      "xyz": [-56.0, 26.5, 1.6],
+      "heading_deg": 282.0,
+      "pitch_deg": 6.0,
+      "focal_length_mm": 24.0,
+      "ref_photo": "E:/USCViterbiData/refs/equad/plaza/equad_olin_east_01.jpg",
+      "basis": "photo",
+      "notes": "对照 equad_olin_east_01.jpg：Olin Hall 5 层东翼与 1 层报告厅翼楼、ADA 引桥及背后 Ronald Tutor Hall 露头。"
+    }
+  ]
+}

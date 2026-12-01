@@ -1,0 +1,189 @@
+{
+  "title": "USC Epstein Family Engineering Plaza (eQuad) layout and visual reference research",
+  "retrieved_on": "2026-11-30",
+  "source_crs": "none",
+  "local_photo_dir": "E:\\USCViterbiData\\refs\\equad\\plaza\\",
+  "note": "Primary synthesis is descriptive and photo-based (source_crs: none). Where official campus map pins or overhead imagery were cross-checked for building identity and approximate footprint alignment, their native WGS-84 / Web Mercator coordinates were cross-referenced against Data/City/build/equad/local.json without modifying OSM source data. All downloaded photos are stored outside the Git repository under E:\\USCViterbiData\\refs\\equad\\plaza\\ and used strictly as visual reference (never directly as textures).",
+  "providers": [
+    {
+      "name": "USC Interactive Campus Map (Concept3D Map ID 1928)",
+      "url": "https://maps.usc.edu/",
+      "api_url": "https://api.concept3d.com/locations?map=1928",
+      "retrieved_on": "2026-11-30",
+      "license": "USC institutional map data; consulted for official building names, three-letter codes (BHE, VHE, OHE, PCE, HED, RTH, SSC, SSL, SGM, HNB), addresses, and plaza description.",
+      "source_crs_note": "WGS-84 lat/lng pins consulted as secondary cross-check only."
+    },
+    {
+      "name": "Esri World Imagery (ArcGIS Online)",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+      "retrieved_on": "2026-11-30",
+      "license": "Esri / Maxar / Earthstar Geographics public tile preview; consulted visually (Zoom 19-20) to verify the NW plaza terrace gap, fountain location/dimensions, and HED/PCE split. No Esri tiles are committed to the repo.",
+      "source_crs_note": "Web Mercator (EPSG:3857) tiles overlaid visually against local.json for measurement only."
+    },
+    {
+      "name": "USC Viterbi School of Engineering & Department Websites (WordPress public media)",
+      "urls": [
+        "https://viterbischool.usc.edu/",
+        "https://viterbiadmission.usc.edu/",
+        "https://chems.usc.edu/",
+        "https://ame.usc.edu/"
+      ],
+      "retrieved_on": "2026-11-30",
+      "license": "Copyright University of Southern California / USC Viterbi School of Engineering; public institutional photography used solely as non-redistributed offline visual reference.",
+      "processing": "Downloaded verbatim to E:\\USCViterbiData\\refs\\equad\\plaza\\ and individually visually inspected."
+    },
+    {
+      "name": "USC Viterbi School of Engineering Official Flickr Photostream",
+      "url": "https://www.flickr.com/photos/uscviterbi/",
+      "retrieved_on": "2026-11-30",
+      "license": "USC Viterbi public institutional Flickr photography (Photographers: Noe Montes, Gus Ruelas, Dylan Cavaz); used solely as offline visual reference.",
+      "processing": "Downloaded verbatim to E:\\USCViterbiData\\refs\\equad\\plaza\\ and individually visually inspected."
+    },
+    {
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/wiki/File:Biegler_Hall,_USC_Viterbi_School_of_Engineering.jpg",
+      "retrieved_on": "2026-11-30",
+      "license": "CC BY-SA 4.0 (Author: EEJCC)",
+      "processing": "Downloaded verbatim to E:\\USCViterbiData\\refs\\equad\\plaza\\equad_biegler_west_01.jpg."
+    },
+    {
+      "name": "Wikipedia & Historical Marker Database (HMDB)",
+      "urls": [
+        "https://en.wikipedia.org/wiki/Statue_of_Neil_Armstrong_(Los_Angeles)",
+        "https://www.hmdb.org/m.asp?m=234066"
+      ],
+      "retrieved_on": "2026-11-30",
+      "license": "Wikipedia CC BY-SA 4.0; HMDB factual marker metadata consulted to verify Neil Armstrong statue sculptor (Jon Hair, Aug 2013) and Epstein Family Plaza location."
+    }
+  ],
+  "reference_photos": [
+    {
+      "filename": "equad_overview_01.jpg",
+      "url": "https://viterbiadmission.usc.edu/wp-content/uploads/2015/08/15168105829_050f563f3a_o-2.jpg",
+      "flickr_source": "https://www.flickr.com/photos/universityofsoutherncalifornia/15168105829/",
+      "credit": "Photo by Gus Ruelas / USC",
+      "dimensions_px": [1920, 1080],
+      "license": "USC institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_overview_02.jpg",
+      "url": "https://viterbischool.usc.edu/wp-content/uploads/2017/06/GR42877-2.jpg",
+      "credit": "Photo by Gus Ruelas / USC Viterbi",
+      "dimensions_px": [1200, 800],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_overview_03.jpg",
+      "url": "https://viterbiadmission.usc.edu/wp-content/uploads/2024/01/30945062011_fd928d0127_o.jpg",
+      "flickr_source": "https://www.flickr.com/photos/uscviterbi/30945062011/",
+      "credit": "Photo by Noe Montes / USC Viterbi",
+      "dimensions_px": [1920, 1280],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_axis_east_01.jpg",
+      "url": "https://chems.usc.edu/wp-content/uploads/2017/02/31161406360_4305bb2d7b_o.jpg",
+      "credit": "Photo by Noe Montes / USC Viterbi",
+      "dimensions_px": [1200, 600],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_fountain_01.jpg",
+      "url": "https://chems.usc.edu/wp-content/uploads/2017/02/Epstein-Engineering-Plaza-fountain-1500x750.jpg",
+      "credit": "USC Viterbi School of Engineering",
+      "dimensions_px": [1200, 600],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_lawn_vivian_01.jpg",
+      "url": "https://live.staticflickr.com/5551/31059455545_2ec61e77d6_b.jpg",
+      "flickr_source": "https://www.flickr.com/photos/uscviterbi/31059455545/",
+      "credit": "Photo by Noe Montes / USC Viterbi",
+      "dimensions_px": [1024, 683],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_nw_terrace_01.jpg",
+      "url": "https://chems.usc.edu/wp-content/uploads/2017/02/31532949695_d7aa0bc8ba_o.jpg",
+      "flickr_source": "https://www.flickr.com/photos/uscviterbi/31532949695/",
+      "credit": "Photo by Noe Montes / USC Viterbi",
+      "dimensions_px": [1200, 600],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_plaza_planters_01.jpg",
+      "url": "https://viterbiadmission.usc.edu/wp-content/uploads/2017/02/equad.jpg",
+      "credit": "USC Viterbi School of Engineering",
+      "dimensions_px": [1500, 750],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_dusk_plaza_01.jpg",
+      "url": "https://live.staticflickr.com/1579/25234027406_890970462c_b.jpg",
+      "flickr_source": "https://www.flickr.com/photos/uscviterbi/25234027406/",
+      "credit": "USC Viterbi School of Engineering",
+      "dimensions_px": [1024, 683],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_dusk_biegler_02.jpg",
+      "url": "https://chems.usc.edu/wp-content/uploads/2017/02/24964702780_5469813ab6_o-1.jpg",
+      "flickr_source": "https://www.flickr.com/photos/uscviterbi/24964702780/",
+      "credit": "USC Viterbi School of Engineering",
+      "dimensions_px": [1200, 800],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_biegler_west_01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Biegler_Hall%2C_USC_Viterbi_School_of_Engineering.jpg",
+      "credit": "EEJCC via Wikimedia Commons",
+      "dimensions_px": [3332, 2665],
+      "license": "CC BY-SA 4.0",
+      "verified": true
+    },
+    {
+      "filename": "equad_olin_east_01.jpg",
+      "url": "https://ame.usc.edu/wp-content/uploads/2017/03/30944708941_91045005e6_k.jpg",
+      "credit": "Photo by Noe Montes / USC Viterbi",
+      "dimensions_px": [1200, 800],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_vivian_pilotis_01.jpg",
+      "url": "https://live.staticflickr.com/5329/30945508931_fac0222d00_b.jpg",
+      "flickr_source": "https://www.flickr.com/photos/uscviterbi/30945508931/",
+      "credit": "Photo by Noe Montes / USC Viterbi",
+      "dimensions_px": [683, 1024],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_hedco_graduates_01.jpg",
+      "url": "https://chems.usc.edu/wp-content/uploads/2017/04/31532949485_f04c6c10b0_o.jpg",
+      "credit": "Photo by Noe Montes / USC Viterbi",
+      "dimensions_px": [1200, 600],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    },
+    {
+      "filename": "equad_armstrong_statue_01.jpg",
+      "url": "https://live.staticflickr.com/1908/45031708292_d6b8ecab7a_b.jpg",
+      "flickr_source": "https://www.flickr.com/photos/uscviterbi/45031708292/",
+      "credit": "Photo by Dylan Cavaz / USC Viterbi",
+      "dimensions_px": [683, 1024],
+      "license": "USC Viterbi institutional photo; offline reference only",
+      "verified": true
+    }
+  ]
+}

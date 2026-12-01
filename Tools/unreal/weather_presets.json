@@ -1,0 +1,594 @@
+{
+  "_comment": "USC eQuad 的五档洛杉矶光照与天气预设（按键 1-5）。前四档（午后晴天、金色时刻、棉花糖黄昏、南加晴夜）由天文星历按 site 与 celestial_anchor 实时计算日月方位；第 5 档 rain_night 为洛杉矶冬雨夜（use_ephemeris=false，主光作为 62° 软阴雨云顶漫射，激活 Substrate 双层积水、3x3 Voronoi 涟漪与玻璃雨痕）。夜间自发光缩放遵守公式 NightEmissiveScale = clamp(2^((EV-6.4)*0.85), 0.30, 1.0)。",
+  "_art_direction": "基准日期取 2027-02-20（太平洋标准时 PST，UTC-8，与 C++ 默认时区一致）：2 月是洛杉矶降雨高峰月（3.64 in / 6.3 降雨日），同时雨后高通透空气高发 LA 经典粉色棉花糖日落，且当日满月（~100%）黄昏自正东升起、20:30 越过 Vivian Hall；日落 WSW 阳光（253°-259°）正好穿过 Olin Hall 与 HEDCO/Neely 之间的开阔通道斜扫广场与喷泉。详细依据与参考图见 Data/City/raw/research/equad_2026-11/weather_art_direction.md。",
+  "site": {
+    "name": "USC Epstein Family Engineering Plaza",
+    "latitude_deg": 34.0205,
+    "longitude_deg": -118.289,
+    "timezone_offset_hours": -8.0,
+    "timezone_note": "2027-02-20 处于太平洋标准时 PST（UTC-8）；若切换至 3 月中旬至 11 月初的夏令时日期须改为 -7"
+  },
+  "default": "clear_afternoon",
+  "presets": {
+    "clear_afternoon": {
+      "title": "加州晴朗午后",
+      "celestial_anchor": {
+        "use_ephemeris": true,
+        "year": 2027,
+        "month": 2,
+        "day": 20,
+        "local_hour": 14.25,
+        "moon_visibility": 1.0
+      },
+      "key_light": {
+        "from_azimuth_deg": 220.0,
+        "elevation_deg": 35.9,
+        "lux": 105000,
+        "color": [
+          1.0,
+          0.975,
+          0.935
+        ],
+        "volumetric_scattering": 0.08,
+        "direct": true,
+        "atmosphere_sun_light": true,
+        "source_angle_deg": 0.53
+      },
+      "sky_light_intensity": 0.90,
+      "lower_hemisphere_color": [
+        0.062,
+        0.050,
+        0.040
+      ],
+      "atmosphere": {
+        "mie_scattering_scale": 0.0034,
+        "rayleigh_scattering_scale": 0.0355,
+        "sky_luminance_factor": [
+          0.92,
+          0.98,
+          1.12
+        ]
+      },
+      "fog": {
+        "density": 0.0022,
+        "height_falloff": 0.22,
+        "start_distance_cm": 7500.0,
+        "max_opacity": 0.45,
+        "volumetric": true,
+        "extinction_scale": 0.10,
+        "albedo": [
+          1.0,
+          0.96,
+          0.90
+        ],
+        "inscattering": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clouds": true,
+      "exposure_ev100": 13.3,
+      "grade": {
+        "bloom_intensity": 0.38,
+        "lens_flare_intensity": 0.0,
+        "white_temp": 6500,
+        "color_saturation": [
+          1.06,
+          1.06,
+          1.06,
+          1.0
+        ],
+        "color_contrast": [
+          1.06,
+          1.06,
+          1.06,
+          1.0
+        ],
+        "color_gain_shadows": [
+          0.97,
+          0.99,
+          1.04,
+          1.0
+        ],
+        "color_gain_highlights": [
+          1.04,
+          1.0,
+          0.95,
+          1.0
+        ],
+        "color_saturation_shadows": [
+          0.92,
+          0.92,
+          0.92,
+          1.0
+        ],
+        "film_toe": 0.48,
+        "local_exposure_shadow_contrast_scale": 0.62,
+        "local_exposure_highlight_contrast_scale": 0.78,
+        "vignette_intensity": 0.26,
+        "film_grain_intensity": 0.06,
+        "scene_fringe_intensity": 0.08
+      },
+      "wetness": 0.0,
+      "rain_intensity": 0.0,
+      "rain_streak_density": 0.0,
+      "night_lights": 0.0,
+      "night_emissive_scale": 1.0,
+      "wind": {
+        "from_azimuth_deg": 255.0,
+        "speed_mps": 3.2,
+        "gust_amplitude": 0.4
+      },
+      "street_light_lumens": 0,
+      "street_light_haze": 0.0,
+      "plaza_light_lumens": 0,
+      "canopy_fill_lumens": 0,
+      "fountain_light_lumens": 0
+    },
+    "golden_hour": {
+      "title": "洛杉矶金色时刻",
+      "celestial_anchor": {
+        "use_ephemeris": true,
+        "year": 2027,
+        "month": 2,
+        "day": 20,
+        "local_hour": 16.67,
+        "moon_visibility": 1.0
+      },
+      "key_light": {
+        "from_azimuth_deg": 248.2,
+        "elevation_deg": 11.2,
+        "lux": 95000,
+        "color": [
+          1.0,
+          0.95,
+          0.88
+        ],
+        "volumetric_scattering": 0.16,
+        "direct": true,
+        "atmosphere_sun_light": true,
+        "source_angle_deg": 0.65
+      },
+      "sky_light_intensity": 0.92,
+      "lower_hemisphere_color": [
+        0.072,
+        0.052,
+        0.036
+      ],
+      "atmosphere": {
+        "mie_scattering_scale": 0.0075,
+        "rayleigh_scattering_scale": 0.0365,
+        "sky_luminance_factor": [
+          1.04,
+          0.97,
+          1.06
+        ]
+      },
+      "fog": {
+        "density": 0.0034,
+        "height_falloff": 0.18,
+        "start_distance_cm": 4500.0,
+        "max_opacity": 0.55,
+        "volumetric": true,
+        "extinction_scale": 0.16,
+        "albedo": [
+          1.0,
+          0.92,
+          0.86
+        ],
+        "inscattering": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "clouds": true,
+      "exposure_ev100": 12.1,
+      "grade": {
+        "bloom_intensity": 0.58,
+        "lens_flare_intensity": 0.0,
+        "white_temp": 6700,
+        "color_saturation": [
+          1.10,
+          1.10,
+          1.10,
+          1.0
+        ],
+        "color_contrast": [
+          1.06,
+          1.06,
+          1.06,
+          1.0
+        ],
+        "color_gain_shadows": [
+          0.96,
+          0.98,
+          1.05,
+          1.0
+        ],
+        "color_gain_highlights": [
+          1.07,
+          0.99,
+          0.90,
+          1.0
+        ],
+        "color_saturation_shadows": [
+          0.90,
+          0.90,
+          0.90,
+          1.0
+        ],
+        "film_toe": 0.48,
+        "local_exposure_shadow_contrast_scale": 0.60,
+        "local_exposure_highlight_contrast_scale": 0.76,
+        "vignette_intensity": 0.32,
+        "film_grain_intensity": 0.08,
+        "scene_fringe_intensity": 0.10
+      },
+      "wetness": 0.0,
+      "rain_intensity": 0.0,
+      "rain_streak_density": 0.0,
+      "night_lights": 0.0,
+      "night_emissive_scale": 1.0,
+      "wind": {
+        "from_azimuth_deg": 255.0,
+        "speed_mps": 2.6,
+        "gust_amplitude": 0.35
+      },
+      "street_light_lumens": 0,
+      "street_light_haze": 0.0,
+      "plaza_light_lumens": 0,
+      "canopy_fill_lumens": 0,
+      "fountain_light_lumens": 0
+    },
+    "dusk": {
+      "title": "洛杉矶蓝调黄昏",
+      "celestial_anchor": {
+        "use_ephemeris": true,
+        "year": 2027,
+        "month": 2,
+        "day": 20,
+        "local_hour": 17.80,
+        "moon_visibility": 1.0
+      },
+      "key_light": {
+        "from_azimuth_deg": 258.5,
+        "elevation_deg": -2.1,
+        "lux": 100000,
+        "color": [
+          1.0,
+          0.95,
+          0.90
+        ],
+        "volumetric_scattering": 0.0,
+        "direct": false,
+        "atmosphere_sun_light": true,
+        "source_angle_deg": 0.8
+      },
+      "sky_light_intensity": 0.98,
+      "lower_hemisphere_color": [
+        0.065,
+        0.052,
+        0.044
+      ],
+      "atmosphere": {
+        "mie_scattering_scale": 0.0068,
+        "rayleigh_scattering_scale": 0.0360,
+        "sky_luminance_factor": [
+          1.04,
+          0.96,
+          1.08
+        ]
+      },
+      "fog": {
+        "density": 0.0048,
+        "height_falloff": 0.15,
+        "start_distance_cm": 3500.0,
+        "max_opacity": 0.58,
+        "volumetric": true,
+        "extinction_scale": 0.16,
+        "albedo": [
+          1.0,
+          0.90,
+          0.92
+        ],
+        "inscattering": [
+          0.16,
+          0.13,
+          0.20
+        ]
+      },
+      "clouds": true,
+      "exposure_ev100": 7.1,
+      "grade": {
+        "bloom_intensity": 0.68,
+        "lens_flare_intensity": 0.0,
+        "white_temp": 6500,
+        "color_saturation": [
+          1.10,
+          1.10,
+          1.10,
+          1.0
+        ],
+        "color_contrast": [
+          1.05,
+          1.05,
+          1.05,
+          1.0
+        ],
+        "color_gain_shadows": [
+          0.98,
+          0.97,
+          1.05,
+          1.0
+        ],
+        "color_gain_highlights": [
+          1.06,
+          0.98,
+          0.94,
+          1.0
+        ],
+        "color_saturation_shadows": [
+          0.88,
+          0.88,
+          0.88,
+          1.0
+        ],
+        "film_toe": 0.46,
+        "local_exposure_shadow_contrast_scale": 0.60,
+        "local_exposure_highlight_contrast_scale": 0.74,
+        "vignette_intensity": 0.34,
+        "film_grain_intensity": 0.10,
+        "scene_fringe_intensity": 0.12
+      },
+      "wetness": 0.0,
+      "rain_intensity": 0.0,
+      "rain_streak_density": 0.0,
+      "night_lights": 1.0,
+      "night_emissive_scale": 1.0,
+      "wind": {
+        "from_azimuth_deg": 260.0,
+        "speed_mps": 1.8,
+        "gust_amplitude": 0.3
+      },
+      "street_light_lumens": 14000,
+      "street_light_haze": 0.40,
+      "plaza_light_lumens": 12000,
+      "canopy_fill_lumens": 4500,
+      "fountain_light_lumens": 9500
+    },
+    "night": {
+      "title": "南加晴夜",
+      "celestial_anchor": {
+        "use_ephemeris": true,
+        "year": 2027,
+        "month": 2,
+        "day": 20,
+        "local_hour": 20.5,
+        "moon_visibility": 1.0
+      },
+      "key_light": {
+        "from_azimuth_deg": 281.9,
+        "elevation_deg": -35.4,
+        "lux": 100000,
+        "color": [
+          1.0,
+          0.985,
+          0.96
+        ],
+        "volumetric_scattering": 0.0,
+        "direct": false,
+        "atmosphere_sun_light": true,
+        "source_angle_deg": 0.8
+      },
+      "sky_light_intensity": 0.85,
+      "lower_hemisphere_color": [
+        0.048,
+        0.038,
+        0.026
+      ],
+      "atmosphere": {
+        "mie_scattering_scale": 0.0038,
+        "rayleigh_scattering_scale": 0.0355,
+        "sky_luminance_factor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "fog": {
+        "density": 0.0045,
+        "height_falloff": 0.15,
+        "start_distance_cm": 3000.0,
+        "max_opacity": 0.55,
+        "volumetric": true,
+        "extinction_scale": 0.18,
+        "albedo": [
+          0.98,
+          0.93,
+          0.88
+        ],
+        "inscattering": [
+          0.085,
+          0.072,
+          0.082
+        ]
+      },
+      "clouds": false,
+      "exposure_ev100": 5.2,
+      "grade": {
+        "bloom_intensity": 0.65,
+        "lens_flare_intensity": 0.0,
+        "white_temp": 6050,
+        "color_saturation": [
+          1.02,
+          1.02,
+          1.02,
+          1.0
+        ],
+        "color_contrast": [
+          1.06,
+          1.06,
+          1.06,
+          1.0
+        ],
+        "color_gain_shadows": [
+          0.97,
+          0.99,
+          1.04,
+          1.0
+        ],
+        "color_gain_highlights": [
+          1.05,
+          0.99,
+          0.92,
+          1.0
+        ],
+        "color_saturation_shadows": [
+          0.88,
+          0.88,
+          0.88,
+          1.0
+        ],
+        "film_toe": 0.46,
+        "local_exposure_shadow_contrast_scale": 0.60,
+        "local_exposure_highlight_contrast_scale": 0.74,
+        "vignette_intensity": 0.36,
+        "film_grain_intensity": 0.12,
+        "scene_fringe_intensity": 0.12
+      },
+      "wetness": 0.0,
+      "rain_intensity": 0.0,
+      "rain_streak_density": 0.0,
+      "night_lights": 1.0,
+      "night_emissive_scale": 0.49,
+      "wind": {
+        "from_azimuth_deg": 45.0,
+        "speed_mps": 1.2,
+        "gust_amplitude": 0.25
+      },
+      "street_light_lumens": 16500,
+      "street_light_haze": 0.45,
+      "plaza_light_lumens": 16000,
+      "canopy_fill_lumens": 5500,
+      "fountain_light_lumens": 11500
+    },
+    "rain_night": {
+      "title": "洛杉矶冬雨夜",
+      "celestial_anchor": {
+        "use_ephemeris": false,
+        "year": 2027,
+        "month": 2,
+        "day": 20,
+        "local_hour": 21.5,
+        "moon_visibility": 0.0
+      },
+      "key_light": {
+        "from_azimuth_deg": 200.0,
+        "elevation_deg": 62.0,
+        "lux": 0.55,
+        "color": [
+          0.90,
+          0.85,
+          0.78
+        ],
+        "volumetric_scattering": 0.12,
+        "direct": true,
+        "atmosphere_sun_light": false,
+        "source_angle_deg": 24.0
+      },
+      "sky_light_intensity": 1.0,
+      "lower_hemisphere_color": [
+        0.068,
+        0.052,
+        0.036
+      ],
+      "atmosphere": {
+        "mie_scattering_scale": 0.0045,
+        "rayleigh_scattering_scale": 0.0331,
+        "sky_luminance_factor": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "fog": {
+        "density": 0.0095,
+        "height_falloff": 0.048,
+        "start_distance_cm": 600.0,
+        "max_opacity": 0.82,
+        "volumetric": true,
+        "extinction_scale": 0.34,
+        "albedo": [
+          0.96,
+          0.92,
+          0.88
+        ],
+        "inscattering": [
+          0.52,
+          0.44,
+          0.36
+        ]
+      },
+      "clouds": false,
+      "exposure_ev100": 4.4,
+      "grade": {
+        "bloom_intensity": 0.74,
+        "lens_flare_intensity": 0.0,
+        "white_temp": 5900,
+        "color_saturation": [
+          1.04,
+          1.04,
+          1.04,
+          1.0
+        ],
+        "color_contrast": [
+          1.07,
+          1.07,
+          1.07,
+          1.0
+        ],
+        "color_gain_shadows": [
+          0.96,
+          0.98,
+          1.03,
+          1.0
+        ],
+        "color_gain_highlights": [
+          1.06,
+          0.99,
+          0.91,
+          1.0
+        ],
+        "color_saturation_shadows": [
+          0.88,
+          0.88,
+          0.88,
+          1.0
+        ],
+        "film_toe": 0.46,
+        "local_exposure_shadow_contrast_scale": 0.58,
+        "local_exposure_highlight_contrast_scale": 0.72,
+        "vignette_intensity": 0.38,
+        "film_grain_intensity": 0.13,
+        "scene_fringe_intensity": 0.12
+      },
+      "wetness": 0.95,
+      "rain_intensity": 0.55,
+      "rain_streak_density": 0.65,
+      "night_lights": 1.0,
+      "night_emissive_scale": 0.31,
+      "wind": {
+        "from_azimuth_deg": 175.0,
+        "speed_mps": 5.5,
+        "gust_amplitude": 1.0
+      },
+      "street_light_lumens": 19000,
+      "street_light_haze": 0.85,
+      "plaza_light_lumens": 22000,
+      "canopy_fill_lumens": 6500,
+      "fountain_light_lumens": 14000
+    }
+  }
+}

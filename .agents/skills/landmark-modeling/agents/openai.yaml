@@ -1,0 +1,4 @@
+interface:
+  display_name: "地标主体建模与基础材质"
+  short_description: "负责地标建筑与城市构筑物的轮廓比例、道路退界净空、模数对齐、开洞骨架、基础材质与 FBX 离线导出"
+  default_prompt: "使用 $landmark-modeling 为该地标/构筑物完成退界净空、主体结构建模、首层开洞进深骨架与独立 Blender 插件导出，为下游 street-level-lookdev 做好零穿模硬壳准备。"

@@ -1,0 +1,7 @@
+{"type":"FeatureCollection","source_extract":"equad_2026-11-30","features":[
+{"type":"Feature","properties":{"id":"stop.equad.vermont-36th.p1","name":"Vermont & 36th","class":"bus_stop","basis":"map","source_refs":["osm:node/6512287151@v4"]},"geometry":{"type":"Point","coordinates":[-118.291707,34.0218003]}},
+{"type":"Feature","properties":{"id":"stop.equad.vermont-36th.p2","name":"Vermont & 36th","class":"bus_stop","basis":"map","source_refs":["osm:node/6512287152@v5"]},"geometry":{"type":"Point","coordinates":[-118.2914169,34.0222934]}},
+{"type":"Feature","properties":{"id":"stop.equad.vermont-37th-pl.p1","name":"Vermont & 37th Place","class":"bus_stop","basis":"map","source_refs":["osm:node/9733692420@v2"]},"geometry":{"type":"Point","coordinates":[-118.291435,34.0200807]}},
+{"type":"Feature","properties":{"id":"stop.equad.vermont-exposition.p1","name":"Vermont & Exposition","class":"bus_stop","basis":"map","source_refs":["osm:node/6512295675@v3"]},"geometry":{"type":"Point","coordinates":[-118.291696,34.018666]}},
+{"type":"Feature","properties":{"id":"stop.equad.vermont-exposition.p2","name":"Vermont & Exposition","class":"bus_stop","basis":"map","source_refs":["osm:node/6512295676@v3"]},"geometry":{"type":"Point","coordinates":[-118.291408,34.0188661]}}
+]}
