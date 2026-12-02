@@ -1,0 +1,179 @@
+{
+  "asset_id": "lm_rapp_hall",
+  "kind": "landmark",
+  "title": "Robert Glenn Rapp Engineering Research Building (RRB, P2 Horizon)",
+  "status": "wip",
+  "source": {
+    "blend_file": "lm_rapp_hall.blend",
+    "collection": "EXPORT_lm_rapp_hall",
+    "generator": "Tools/blender/make_building.py",
+    "parameters": {
+      "anchor": [
+        98.804,
+        -32.224
+      ],
+      "heading_deg": 117.775,
+      "parts": [
+        {
+          "id": "rapp_hall_main",
+          "z_m": [
+            0.0,
+            10.0
+          ],
+          "levels": 2,
+          "bays_west": 9,
+          "bay_width_m": 3.6,
+          "floor_height_m": 4.6
+        }
+      ]
+    },
+    "mesh_statistics": {
+      "triangles": 10678,
+      "triangles_per_slot": {
+        "RappBrick": 4068,
+        "RappBuffTrim": 1092,
+        "RappPlinthConcrete": 108,
+        "RappWindowFrame": 5124,
+        "RappRoofCoping": 108,
+        "RappRoofMembrane": 36,
+        "RappWindowGlass": 142
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "map",
+      "source": "OpenStreetMap way/442277358 (2 levels, centroid (98.804, -32.224), heading 117.775 deg); height calibrated to 10.0 m (2 stories; deliberately rejecting merged LARIAC6 BLD_ID 474898829528 value)",
+      "license": "ODbL / Public Domain",
+      "date": "2026-12-02",
+      "notes": "2 层红砖工程实验楼（1957-1958 Smith, Powell & Morgridge），总高 10.00 m；严格贴合 OSM 15 顶点轮廓，东侧与 Stabler Hall 贴齐不越界，全落地边界避让人行道 0.45 m 净空。"
+    },
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.vivian-hall.md (§8) + E:/USCViterbiData/refs/equad/buildings/vivian_hall/{01,03}_vivian_west_*.jpg + E:/USCViterbiData/refs/equad/plaza/equad_lawn_vivian_01.jpg",
+      "license": "CC BY-SA 4.0 / USC Public Press",
+      "date": "2026-12-02",
+      "notes": "透过 Vivian Hall 7.62 m 底层开敞穿堂正对可见西立面：2 层暖红陶砖墙（#A85D46）、浅米白混凝土檐口与层间腰线（#DED8CA）、规整成对深凹暗框竖长窗（配统一 RoomWidth=3.60 m / RoomHeight=4.60 m UV0 供夜间暖窗透光）及居中悬挑雨棚。"
+    }
+  ],
+  "dimensions_m": {
+    "east": 47.53,
+    "north": 34.78,
+    "up": 10.0,
+    "basis": "photo",
+    "evidence": "2 层总高 10.00 m 由透过 Vivian Hall 穿堂的白天/黄昏实景照（01/03/equad_lawn_vivian_01）及 OSM way/442277358 (levels=2) 标定。"
+  },
+  "origin": {
+    "rule": "footprint_centroid_ground",
+    "notes": "原点位于 bld.equad.rapp-hall OSM 多边形形心 (98.804, -32.224) 落地 z=0；+X 朝东偏南 Stabler Hall (117.775°)，-X 朝西偏北 Watt Way 与 Vivian Hall 底层穿堂主视面，+Y 朝北偏东，-Y 朝南偏西。"
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "RappBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_rapp_hall/RappBrick",
+      "rgba": [
+        0.39,
+        0.115,
+        0.065,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "RappBuffTrim",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_rapp_hall/RappBuffTrim",
+      "rgba": [
+        0.73,
+        0.69,
+        0.59,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "RappPlinthConcrete",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_rapp_hall/RappPlinthConcrete",
+      "rgba": [
+        0.58,
+        0.55,
+        0.49,
+        1.0
+      ],
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "RappWindowFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_rapp_hall/RappWindowFrame",
+      "rgba": [
+        0.055,
+        0.05,
+        0.045,
+        1.0
+      ],
+      "roughness": 0.4,
+      "metallic": 0.45
+    },
+    {
+      "slot": 4,
+      "name": "RappRoofCoping",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_rapp_hall/RappRoofCoping",
+      "rgba": [
+        0.07,
+        0.065,
+        0.06,
+        1.0
+      ],
+      "roughness": 0.45,
+      "metallic": 0.5
+    },
+    {
+      "slot": 5,
+      "name": "RappRoofMembrane",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_rapp_hall/RappRoofMembrane",
+      "rgba": [
+        0.22,
+        0.21,
+        0.2,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0
+    },
+    {
+      "slot": 6,
+      "name": "RappWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_rapp_hall/RappWindowGlass",
+      "rgba": [
+        0.04,
+        0.055,
+        0.075,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/landmarks/lm_rapp_hall/lm_rapp_hall.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/landmarks/lm_rapp_hall",
+    "asset_name": "SM_LM_RappHall",
+    "nanite": true
+  },
+  "entity_ids": [
+    "bld.equad.rapp-hall"
+  ]
+}

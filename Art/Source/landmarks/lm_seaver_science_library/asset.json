@@ -1,0 +1,184 @@
+{
+  "asset_id": "lm_seaver_science_library",
+  "kind": "landmark",
+  "title": "Seaver Science Library (SSL, William Pereira 1970)",
+  "status": "wip",
+  "source": {
+    "blend_file": "lm_seaver_science_library.blend",
+    "collection": "EXPORT_lm_seaver_science_library",
+    "generator": "Tools/blender/make_building.py",
+    "parameters": {
+      "anchor": [
+        -14.235,
+        -79.925
+      ],
+      "heading_deg": 117.967,
+      "room_grid_m": {
+        "room_width": 3.4,
+        "room_height": 4.1
+      },
+      "parts": [
+        {
+          "id": "seaver_science_library_main",
+          "z_m": [
+            0.0,
+            13.05
+          ],
+          "brick_piers_m": 13.15,
+          "peak_m": 15.0,
+          "levels": 3,
+          "floor_height_m": 4.1
+        }
+      ]
+    },
+    "mesh_statistics": {
+      "triangles": 8922,
+      "triangles_per_slot": {
+        "SSLRedBrick": 192,
+        "SSLPrecastConcrete": 4332,
+        "SSLSpandrelDark": 300,
+        "SSLDarkFrame": 3288,
+        "SSLWindowGlass": 138,
+        "SSLPenthouseLouver": 516,
+        "SSLRoofMembrane": 156
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "map",
+      "source": "OpenStreetMap way/442277361@v5 (40.86 m x 36.06 m stepped cruciform footprint, 1194.31 m2); height corrected from erroneous OSM 33.7 m (merged SSC/SSL LARIAC polygon) to 15.0 m (3 stories)",
+      "license": "ODbL / Public Record",
+      "date": "2026-12-02",
+      "notes": "Centroid (-14.235, -79.925), aligned to USC campus grid heading 117.967 deg. West shared junction inset 4-20 cm inside OSM boundary v34-v00 so ground-slice overlap with SSC is 0.0000 m2."
+    },
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.tutor-hall.md §A.2 + City of LA DPR-523 pp. 54, 170-172 + verified 2022 photo pce_hed_05_viterbi_2022_pce_east_tower.jpg",
+      "license": "USC Viterbi Public Press / Public Record",
+      "date": "2026-12-02",
+      "notes": "William L. Pereira & Associates (1969-1970) sister building to SSC: 3-story stepped cruciform library featuring 4 robust warm red-terracotta brick corner blocks with cream concrete coping, 3 stories of deeply projecting cream-white precast concrete waffle-slab eaves with rhythmic underside coffers, continuous recessed dark-frame ribbon windows, and a low setback rooftop louvered mechanical screen box reaching 15.00 m."
+    }
+  ],
+  "dimensions_m": {
+    "east": 40.65,
+    "north": 36.05,
+    "up": 15.0,
+    "basis": "photo",
+    "evidence": "OSM way/442277361 cruciform footprint with 3-story height 15.00 m verified by DPR-523 pp. 54, 170 and 2022 photo pce_hed_05_viterbi_2022_pce_east_tower.jpg (correcting OSM's mistaken 33.7 m SSC carry-over)."
+  },
+  "origin": {
+    "rule": "footprint_centroid_ground",
+    "notes": "Origin at OSM polygon centroid (-14.235, -79.925) flush at z=0.00 m; +X points ESE (117.967 deg) toward Watt Way; +Y points NNE (27.967 deg) toward Bloom Walk, Neely PCE / Vivian Hall passage, and eQuad."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "SSLRedBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_library/SSLRedBrick",
+      "rgba": [
+        0.33,
+        0.088,
+        0.046,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "SSLPrecastConcrete",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_library/SSLPrecastConcrete",
+      "rgba": [
+        0.74,
+        0.695,
+        0.605,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "SSLSpandrelDark",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_library/SSLSpandrelDark",
+      "rgba": [
+        0.085,
+        0.078,
+        0.072,
+        1.0
+      ],
+      "roughness": 0.58,
+      "metallic": 0.15
+    },
+    {
+      "slot": 3,
+      "name": "SSLDarkFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_library/SSLDarkFrame",
+      "rgba": [
+        0.048,
+        0.045,
+        0.042,
+        1.0
+      ],
+      "roughness": 0.4,
+      "metallic": 0.48
+    },
+    {
+      "slot": 4,
+      "name": "SSLWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_library/SSLWindowGlass",
+      "rgba": [
+        0.042,
+        0.062,
+        0.068,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    },
+    {
+      "slot": 5,
+      "name": "SSLPenthouseLouver",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_library/SSLPenthouseLouver",
+      "rgba": [
+        0.48,
+        0.46,
+        0.42,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.55
+    },
+    {
+      "slot": 6,
+      "name": "SSLRoofMembrane",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_library/SSLRoofMembrane",
+      "rgba": [
+        0.42,
+        0.41,
+        0.38,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/landmarks/lm_seaver_science_library/lm_seaver_science_library.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/landmarks/lm_seaver_science_library",
+    "asset_name": "SM_LM_SeaverScienceLibrary",
+    "nanite": true,
+    "split_translucency": []
+  },
+  "entity_ids": [
+    "bld.equad.seaver-science-library"
+  ]
+}

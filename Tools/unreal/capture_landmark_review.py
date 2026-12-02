@@ -13,16 +13,17 @@ Usage inside Unreal MCP `execute_python`:
     cap = runpy.run_path(r"E:\\USCViterbi\\Tools\\unreal\\capture_landmark_review.py")
     res = await cap["capture_sheets"](
         call_tool,
-        asset_id="lm_zhejiang_grand_hotel",
-        title="lm_zhejiang_grand_hotel (浙江大酒店) — Rework Verification",
-        slug="zhejiang-grand-hotel",
+        asset_id="lm_biegler_hall",
+        title="lm_biegler_hall (Biegler Hall of Engineering) — LookDev Verification",
+        slug="biegler-hall",
         cameras=[
-            {"label": "1. Player 1.6m Ground Sweep", "xyz": (-90.0, -30.0, 1.7), "target_xyz": (-72.0, -18.0, 4.5)},
+            {"label": "1. NW Terrace 1.6m Sweep", "xyz": (-35.5, 43.0, 1.6), "target_xyz": (-16.0, 32.0, 6.0)},
             # ... 4, 6, or 8 views (supports `xyz` + `target_xyz` OR `xyz` + `heading_deg` + `pitch_deg`)
         ],
     )
 
 Or pass `cameras_json=r"E:\\USCViterbi\\...\\cameras.json"` instead of inline `cameras`.
+Passing `call_tool=None` attempts an in-editor `toolset_registry` fallback if available.
 """
 
 import argparse
@@ -53,8 +54,47 @@ LUMEN_FAST_CONVERGE_CVARS = (
     ("r.LumenScene.SurfaceCache.CardCaptureFactor", "4", "64"),
 )
 SETTLE_SECONDS = 0.6
-FIRST_VIEW_WARMUP = {"clear_afternoon": 16, "rain_night": 28, "dusk": 28, "twilight": 28}
-NEXT_VIEW_WARMUP = {"clear_afternoon": 10, "rain_night": 18, "dusk": 18, "twilight": 18}
+FIRST_VIEW_WARMUP = {"clear_afternoon": 16, "rain_night": 28, "night": 28, "dusk": 28, "twilight": 28}
+NEXT_VIEW_WARMUP = {"clear_afternoon": 10, "rain_night": 18, "night": 18, "dusk": 18, "twilight": 18}
+
+
+def _resolve_call_tool(call_tool):
+    """Return the MCP `call_tool` coroutine, or fall back to UE's in-editor `toolset_registry` if available."""
+    if call_tool is not None:
+        return call_tool
+    registry = getattr(unreal, "toolset_registry", None) if unreal is not None else None
+    if registry is None:
+        try:
+            import toolset_registry as registry  # type: ignore[import-not-found]
+        except ImportError:
+            registry = None
+    if registry is not None:
+        invoker = getattr(registry, "call_tool", None) or getattr(registry, "invoke_tool", None)
+        if invoker is not None:
+            async def _fallback(tool_name: str, **kwargs):
+                res = invoker(tool_name, **kwargs)
+                if asyncio.iscoroutine(res):
+                    return await res
+                return res
+
+            return _fallback
+    raise RuntimeError(
+        "`call_tool` is None and no in-editor UE `toolset_registry` fallback is available; "
+        "invoke `capture_sheets(call_tool, ...)` from Unreal MCP `execute_python`."
+    )
+
+
+def _surface_check_script(root: Path) -> Path:
+    """Use check_ride_surface.py when present (road districts), otherwise check_walk_surface.py (pedestrian plazas)."""
+    ride_script = root / "Tools/unreal/check_ride_surface.py"
+    if ride_script.is_file():
+        return ride_script
+    walk_script = root / "Tools/unreal/check_walk_surface.py"
+    if walk_script.is_file():
+        return walk_script
+    raise FileNotFoundError(
+        f"Missing surface check script: neither {ride_script} nor {walk_script} exists."
+    )
 
 
 def _apply_weather(preset: str, district: str):
@@ -243,8 +283,10 @@ async def capture_sheets(
     save_individuals: bool = False,
     review_run: str | None = None,
     district: str | None = None,
+    expected_views: int = 8,
 ):
     district = district or os.environ.get("USC_DISTRICT", "equad")
+    call_tool = _resolve_call_tool(call_tool)
     if cameras is None:
         if not cameras_json:
             raise ValueError("Provide either `cameras` list or `cameras_json` file path.")
@@ -266,10 +308,13 @@ async def capture_sheets(
         manifest = evidence["read_json"](meshes[0])
         if imported["asset_id"] != asset_id or imported["run_id"] != review_run:
             raise ValueError("Capture does not match this import")
-        if tuple(presets) != evidence["PRESETS"] or restore_preset != "clear_afternoon":
-            raise ValueError("Batch review requires both canonical weather presets and daylight restoration")
-        if len(cameras) != 8 or len({json.dumps(_view_to_transform(v), sort_keys=True) for v in cameras}) != 8:
-            raise ValueError("Batch review requires eight different viewpoints")
+        presets = evidence["normalize_presets"](presets)
+        if restore_preset != "clear_afternoon":
+            raise ValueError("Batch review requires clear_afternoon restoration")
+        if expected_views not in (4, 6, 8):
+            raise ValueError(f"Batch review expected_views must be 4, 6, or 8, got {expected_views}")
+        if len(cameras) != expected_views or len({json.dumps(_view_to_transform(v), sort_keys=True) for v in cameras}) != expected_views:
+            raise ValueError(f"Batch review requires {expected_views} different viewpoints")
         input_digest = evidence["digest"](out_dir / "import.json")
         replay = root / "Tools/unreal" / ("setup_" + asset_id.split("_", 1)[1] + "_lookdev.py")
         replay_digest = evidence["digest"](replay)
@@ -378,13 +423,16 @@ async def capture_sheets(
             restored = _apply_weather(restore_preset, district)
 
     if review_run:
-        ride = runpy.run_path(str(root / "Tools/unreal/check_ride_surface.py"), init_globals={"REVIEW_DISTRICT": district})["RESULT"]
+        surface_script = _surface_check_script(root)
+        ride = runpy.run_path(str(surface_script), init_globals={"REVIEW_DISTRICT": district})["RESULT"]
         collision = runpy.run_path(str(root / "Tools/unreal/landmark_collision.py"))["verify_placed"](manifest, district)
         utils = unreal.EditorLoadingAndSavingUtils
         dirty = list(utils.get_dirty_map_packages()) + list(utils.get_dirty_content_packages())
         receipt = {
             "run_id": review_run, "asset_id": asset_id, "district": district, "import_digest": input_digest,
-            "script_digest": replay_digest, "replay_meta": replay_meta, "sheets": sheets, "ride": ride,
+            "script_digest": replay_digest, "replay_meta": replay_meta,
+            "presets": list(presets), "expected_views": expected_views,
+            "sheets": sheets, "ride": ride, "walk_surface": ride,
             "collision": collision, "render_parts": render,
             "dirty_packages": [p.get_name() for p in dirty], "restored_preset": restored["preset"],
             "in_pie": unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).is_in_play_in_editor(),

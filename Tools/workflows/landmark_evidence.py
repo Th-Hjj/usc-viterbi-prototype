@@ -1,4 +1,4 @@
-"""On-disk contract between Interchange, the viewport capture and the batch runner."""
+"""On-disk evidence & registration contract between Interchange, viewport capture, and batch_landmarks."""
 import hashlib
 import json
 import os
@@ -9,6 +9,21 @@ from pathlib import Path
 
 
 PRESETS = ("clear_afternoon", "rain_night")
+ALLOWED_PRESETS = ("clear_afternoon", "golden_hour", "dusk", "night", "rain_night")
+PRESET_RESULT_FIELDS = {
+    "clear_afternoon": "day_sheet",
+    "dusk": "dusk_sheet",
+    "golden_hour": "golden_sheet",
+    "night": "clear_night_sheet",
+    "rain_night": "night_sheet",
+}
+
+# USC eQuad fidelity-tier verification defaults (P0 Core Quad / P1 Midground / P2 Background Horizon).
+TIER_CONTRACTS = {
+    "P0": {"expected_views": 8, "presets": ("clear_afternoon", "dusk", "rain_night"), "tri_limit": 200_000},
+    "P1": {"expected_views": 6, "presets": ("clear_afternoon", "rain_night"), "tri_limit": 80_000},
+    "P2": {"expected_views": 4, "presets": ("clear_afternoon", "rain_night"), "tri_limit": 25_000},
+}
 
 
 def digest(path):
@@ -44,15 +59,64 @@ def read_json(path):
     return json.loads(path.read_bytes())
 
 
-def validate(root, manifest, district, run_id, result):
-    """Fail closed when a producer, artifact or paired camera no longer matches."""
+def normalize_presets(presets=None):
+    """Validate and normalize a review weather-preset tuple (always requires daylight + at least one night/twilight)."""
+    seq = tuple(presets) if presets else PRESETS
+    if len(seq) < 2 or len(set(seq)) != len(seq):
+        raise ValueError(f"Review requires at least two distinct weather presets, got {seq!r}")
+    if "clear_afternoon" not in seq:
+        raise ValueError(f"Review presets must include 'clear_afternoon', got {seq!r}")
+    if not any(p in ("rain_night", "night", "dusk") for p in seq):
+        raise ValueError(f"Review presets must include a twilight/night preset, got {seq!r}")
+    unknown = [p for p in seq if p not in ALLOWED_PRESETS]
+    if unknown:
+        raise ValueError(f"Unknown review weather preset(s): {unknown}")
+    return seq
+
+
+def register_landmark(root, district, asset_id, manifest_rel, replaces_buildings, instances,
+                      clearance_pads_local=None, basis="map", evidence_note=""):
+    """Atomically register or update a landmark entry in Data/City/normalized/<district>/landmarks.json."""
+    path = Path(root) / "Data" / "City" / "normalized" / district / "landmarks.json"
+    if path.is_file():
+        data = read_json(path)
+    else:
+        data = {"kinds": {}, "suppress": [], "ground": []}
+    kinds = data.setdefault("kinds", {})
+    entry = {
+        "asset": str(manifest_rel).replace("\\", "/"),
+        "replaces_buildings": list(replaces_buildings),
+        "instances": [list(row) for row in instances],
+        "basis": basis,
+        "evidence": evidence_note,
+    }
+    if clearance_pads_local:
+        entry["clearance_pads_local"] = [[float(v) for v in pad] for pad in clearance_pads_local]
+    changed = kinds.get(asset_id) != entry
+    kinds[asset_id] = entry
+    if changed or not path.is_file():
+        save_json(path, data)
+    return changed, path
+
+
+def validate(root, manifest, district, run_id, result, *, expected_views=None, presets=None):
+    """Fail closed when a producer, artifact or paired camera no longer matches.
+
+    Supports both USC eQuad tiered contracts (P0: 8 views / day+dusk+rain_night, P1: 6 views, P2: 4 views)
+    and the canonical 2-preset / 8-view baseline. Accepts `walk_surface_pass` (preferred) or legacy `ride_surface_pass`.
+    """
     aid = manifest["asset_id"]
     folder = review_dir(root, aid, run_id)
     imported = read_json(folder / "import.json")
     capture = read_json(folder / "review.json")
+
     def require(condition, detail):
         if not condition:
             raise ValueError(f"{aid}: {detail}")
+
+    req_presets = normalize_presets(presets or capture.get("presets") or PRESETS)
+    req_views = int(expected_views if expected_views is not None else capture.get("expected_views", 8))
+    require(req_views in (4, 6, 8), f"unsupported expected_views={req_views}")
 
     fbx = (root / manifest["export"]["file"]).resolve(strict=True)
     asset_name = manifest["ue"]["asset_name"]
@@ -69,26 +133,31 @@ def validate(root, manifest, district, run_id, result):
     require((root / result["material_script"]).resolve() == script.resolve(), "wrong replay script")
     require(capture["script_digest"] == digest(script), "LookDev script changed after capture")
     compile(script.read_bytes(), str(script), "exec")
-    ride, collision = capture["ride"], capture["collision"]
-    require(capture["district"] == district and ride["district"] == district, "district mismatch")
-    require(ride["status"] == "passed" and ride["failed"] == 0 and ride["samples"] > 0, "ground collision failed")
+    surface_check = capture.get("walk_surface") or capture["ride"]
+    collision = capture["collision"]
+    require(capture["district"] == district and surface_check["district"] == district, "district mismatch")
+    require(surface_check["status"] == "passed" and surface_check["failed"] == 0 and surface_check["samples"] > 0,
+            "ground collision failed")
     require(collision["status"] == "passed" and collision["asset_id"] == aid
             and collision["district"] == district, "asset collision failed")
-    require(collision["offline_clearance_status"] == "pass", "delivered geometry intrudes on the street")
+    require(collision["offline_clearance_status"] == "pass", "delivered geometry intrudes on the walkway/street")
     if manifest["ue"].get("split_translucency"):
         pixels = capture["render_parts"]["depth_pixels"]
         require(pixels["nanite_on"] > 0 and pixels["nanite_off"] == 0, "body is using Nanite fallback")
     require(capture["in_pie"] is False and capture["dirty_packages"] == []
             and capture["restored_preset"] == "clear_afternoon", "editor closeout failed")
-    require(result["clearance_pass"] and result["ride_surface_pass"] and not result["in_pie"]
+    surface_ok = result["walk_surface_pass"] if "walk_surface_pass" in result else result.get("ride_surface_pass")
+    require(result["clearance_pass"] and surface_ok and not result["in_pie"]
             and result["dirty_packages"] == 0, "director reported failed checks")
-    require(set(capture["sheets"]) == set(PRESETS), "both weather presets required")
+    require(set(capture["sheets"]) == set(req_presets), f"required weather presets {req_presets} missing or mismatched")
     camera_sets = []
     image_sets = []
     sheet_hashes = set()
-    for preset, field in zip(PRESETS, ("day_sheet", "night_sheet")):
+    for preset in req_presets:
+        field = PRESET_RESULT_FIELDS[preset]
         sheet = capture["sheets"][preset]
         path = folder / (preset + ".jpg")
+        require(field in result and result[field], f"missing result field {field!r} for preset {preset!r}")
         require((root / result[field]).resolve() == path.resolve(strict=True), "wrong sheet path")
         require(digest(path) == sheet["sha256"] and sheet["preset"] == preset, "sheet mismatch")
         sheet_hashes.add(sheet["sha256"])
@@ -96,13 +165,17 @@ def validate(root, manifest, district, run_id, result):
         poses = [json.dumps(v["transform"], sort_keys=True) for v in views]
         ids = [v["id"] for v in views]
         raw = [v["sha256"] for v in views]
-        require(len(views) == len(set(poses)) == len(set(ids)) == len(set(raw)) == 8,
-                "eight distinct cameras and rendered panels required")
+        require(len(views) == len(set(poses)) == len(set(ids)) == len(set(raw)) == req_views,
+                f"{req_views} distinct cameras and rendered panels required")
         camera_sets.append(list(zip(ids, poses)))
         image_sets.append(raw)
-    require(camera_sets[0] == camera_sets[1], "day/night viewpoints differ")
-    require(len(sheet_hashes) == 2 and all(day != night for day, night in zip(*image_sets)),
-            "repeated image between weather presets")
+    for idx in range(1, len(camera_sets)):
+        require(camera_sets[0] == camera_sets[idx], "weather preset viewpoints differ")
+    require(len(sheet_hashes) == len(req_presets), "repeated sheet across weather presets")
+    for i in range(len(image_sets)):
+        for j in range(i + 1, len(image_sets)):
+            require(all(a != b for a, b in zip(image_sets[i], image_sets[j])),
+                    "repeated image between weather presets")
 
 
 def update_row(path, item, expected, status, details=None):

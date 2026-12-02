@@ -1,0 +1,100 @@
+{
+  "asset_id": "prop_socal_fan_palm",
+  "kind": "street",
+  "title": "Southern California Mexican Fan Palm (Washingtonia robusta, 18.5 m)",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_socal_fan_palm.blend",
+    "collection": "EXPORT_prop_socal_fan_palm",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "target_height_m": 18.5,
+      "trunk_height_m": 16.65,
+      "frond_count": 28
+    },
+    "mesh_statistics": {
+      "vertices": 6064,
+      "triangles": 10408,
+      "triangles_per_slot": {
+        "PalmTrunk": 1244,
+        "PalmThatch": 1100,
+        "PalmFoliage": 8064
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (equad_overview_01.jpg, equad_olin_east_01.jpg)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "18.5 m slender curved Mexican Fan Palm (Washingtonia robusta) with ringed grey-brown trunk (0.42 m base tapering to 0.24 m), shaggy golden-tan dried frond petticoat collar (15.1-16.6 m, PalmThatch), and 28 radiating arched petioles with pleated 11-finger costapalmate fan fronds (PalmFoliage)."
+    }
+  ],
+  "dimensions_m": {
+    "east": 4.1137,
+    "north": 4.1548,
+    "up": 18.4537,
+    "basis": "photo",
+    "evidence": "Verified from plaza_layout.md §3.5 and LA / USC campus Washingtonia robusta proportions."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "PalmTrunk",
+      "ue_material": "/Game/USC/Assets/street/prop_socal_fan_palm/PalmTrunk",
+      "rgba": [
+        0.165,
+        0.138,
+        0.108,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "PalmThatch",
+      "ue_material": "/Game/USC/Assets/street/prop_socal_fan_palm/PalmThatch",
+      "rgba": [
+        0.26,
+        0.185,
+        0.095,
+        1.0
+      ],
+      "roughness": 0.9,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "PalmFoliage",
+      "ue_material": "/Game/USC/Assets/street/prop_socal_fan_palm/PalmFoliage",
+      "rgba": [
+        0.088,
+        0.182,
+        0.052,
+        1.0
+      ],
+      "roughness": 0.48,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_socal_fan_palm/prop_socal_fan_palm.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_socal_fan_palm",
+    "asset_name": "SM_SoCalFanPalm",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

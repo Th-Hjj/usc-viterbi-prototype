@@ -139,7 +139,7 @@
       "key_light": {
         "from_azimuth_deg": 248.2,
         "elevation_deg": 11.2,
-        "lux": 95000,
+        "lux": 58000,
         "color": [
           1.0,
           0.95,
@@ -184,9 +184,9 @@
         ]
       },
       "clouds": true,
-      "exposure_ev100": 12.1,
+      "exposure_ev100": 12.4,
       "grade": {
-        "bloom_intensity": 0.58,
+        "bloom_intensity": 0.45,
         "lens_flare_intensity": 0.0,
         "white_temp": 6700,
         "color_saturation": [
@@ -249,12 +249,12 @@
         "year": 2027,
         "month": 2,
         "day": 20,
-        "local_hour": 17.80,
+        "local_hour": 17.98,
         "moon_visibility": 1.0
       },
       "key_light": {
-        "from_azimuth_deg": 258.5,
-        "elevation_deg": -2.1,
+        "from_azimuth_deg": 259.6,
+        "elevation_deg": -4.1,
         "lux": 100000,
         "color": [
           1.0,
@@ -266,41 +266,41 @@
         "atmosphere_sun_light": true,
         "source_angle_deg": 0.8
       },
-      "sky_light_intensity": 0.98,
+      "sky_light_intensity": 0.78,
       "lower_hemisphere_color": [
-        0.065,
-        0.052,
-        0.044
+        0.055,
+        0.046,
+        0.042
       ],
       "atmosphere": {
         "mie_scattering_scale": 0.0068,
         "rayleigh_scattering_scale": 0.0360,
         "sky_luminance_factor": [
-          1.04,
+          0.88,
           0.96,
-          1.08
+          1.18
         ]
       },
       "fog": {
-        "density": 0.0048,
+        "density": 0.0046,
         "height_falloff": 0.15,
         "start_distance_cm": 3500.0,
-        "max_opacity": 0.58,
+        "max_opacity": 0.55,
         "volumetric": true,
         "extinction_scale": 0.16,
         "albedo": [
-          1.0,
-          0.90,
-          0.92
+          0.92,
+          0.92,
+          1.0
         ],
         "inscattering": [
-          0.16,
-          0.13,
-          0.20
+          0.10,
+          0.11,
+          0.18
         ]
       },
       "clouds": true,
-      "exposure_ev100": 7.1,
+      "exposure_ev100": 6.6,
       "grade": {
         "bloom_intensity": 0.68,
         "lens_flare_intensity": 0.0,
@@ -356,7 +356,7 @@
       "street_light_haze": 0.40,
       "plaza_light_lumens": 12000,
       "canopy_fill_lumens": 4500,
-      "fountain_light_lumens": 9500
+      "fountain_light_lumens": 5200
     },
     "night": {
       "title": "南加晴夜",
@@ -472,10 +472,10 @@
       "street_light_haze": 0.45,
       "plaza_light_lumens": 16000,
       "canopy_fill_lumens": 5500,
-      "fountain_light_lumens": 11500
+      "fountain_light_lumens": 4200
     },
     "rain_night": {
-      "title": "洛杉矶冬雨夜",
+      "title": "洛杉矶雨后湿夜",
       "celestial_anchor": {
         "use_ephemeris": false,
         "year": 2027,
@@ -487,52 +487,52 @@
       "key_light": {
         "from_azimuth_deg": 200.0,
         "elevation_deg": 62.0,
-        "lux": 0.55,
+        "lux": 0.22,
         "color": [
-          0.90,
-          0.85,
-          0.78
+          0.86,
+          0.84,
+          0.82
         ],
-        "volumetric_scattering": 0.12,
+        "volumetric_scattering": 0.08,
         "direct": true,
         "atmosphere_sun_light": false,
-        "source_angle_deg": 24.0
+        "source_angle_deg": 3.0
       },
-      "sky_light_intensity": 1.0,
+      "sky_light_intensity": 0.65,
       "lower_hemisphere_color": [
-        0.068,
-        0.052,
-        0.036
+        0.042,
+        0.034,
+        0.026
       ],
       "atmosphere": {
         "mie_scattering_scale": 0.0045,
         "rayleigh_scattering_scale": 0.0331,
         "sky_luminance_factor": [
-          1.0,
-          1.0,
-          1.0
+          0.0,
+          0.0,
+          0.0
         ]
       },
       "fog": {
-        "density": 0.0095,
-        "height_falloff": 0.048,
-        "start_distance_cm": 600.0,
-        "max_opacity": 0.82,
+        "density": 0.0072,
+        "height_falloff": 0.065,
+        "start_distance_cm": 1500.0,
+        "max_opacity": 0.72,
         "volumetric": true,
-        "extinction_scale": 0.34,
+        "extinction_scale": 0.26,
         "albedo": [
-          0.96,
           0.92,
-          0.88
+          0.89,
+          0.86
         ],
         "inscattering": [
-          0.52,
-          0.44,
-          0.36
+          0.18,
+          0.15,
+          0.14
         ]
       },
       "clouds": false,
-      "exposure_ev100": 4.4,
+      "exposure_ev100": 4.7,
       "grade": {
         "bloom_intensity": 0.74,
         "lens_flare_intensity": 0.0,
@@ -578,7 +578,7 @@
       "rain_intensity": 0.55,
       "rain_streak_density": 0.65,
       "night_lights": 1.0,
-      "night_emissive_scale": 0.31,
+      "night_emissive_scale": 0.36,
       "wind": {
         "from_azimuth_deg": 175.0,
         "speed_mps": 5.5,
@@ -588,7 +588,7 @@
       "street_light_haze": 0.85,
       "plaza_light_lumens": 22000,
       "canopy_fill_lumens": 6500,
-      "fountain_light_lumens": 14000
+      "fountain_light_lumens": 3200
     }
   }
 }

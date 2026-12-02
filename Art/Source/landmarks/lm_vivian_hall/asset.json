@@ -1,0 +1,325 @@
+{
+  "asset_id": "lm_vivian_hall",
+  "kind": "landmark",
+  "title": "Robert E. Vivian Hall of Engineering (VHE, William Pereira 1966)",
+  "status": "wip",
+  "source": {
+    "blend_file": "lm_vivian_hall.blend",
+    "collection": "EXPORT_lm_vivian_hall",
+    "generator": "Tools/blender/make_building.py",
+    "parameters": {
+      "anchor": [
+        31.418,
+        -19.335
+      ],
+      "heading_deg": 117.924,
+      "parts": [
+        {
+          "id": "vivian_hall_main",
+          "z_m": [
+            0.0,
+            34.29
+          ],
+          "breezeway_m": 7.62,
+          "brick_towers_m": 37.19,
+          "peak_m": 37.89,
+          "bays": 20,
+          "floors_upper": 7,
+          "bay_width_m": 1.528,
+          "floor_height_m": 3.81
+        }
+      ]
+    },
+    "mesh_statistics": {
+      "triangles": 90532,
+      "triangles_per_slot": {
+        "VivianPrecastWhite": 26576,
+        "VivianTowerBrick": 240,
+        "VivianPodiumBrick": 132,
+        "VivianFlueTerracotta": 6928,
+        "VivianFlueCapWhite": 560,
+        "VivianSpandrelDark": 7452,
+        "VivianWindowFrame": 28840,
+        "VivianWindowGlass": 624,
+        "VivianClearGlass": 4,
+        "VivianBreezewayFloor": 264,
+        "VivianRoofMembrane": 168,
+        "VivianLobbyWall": 96,
+        "VivianSignMetal": 15952,
+        "VivianBreezewayGlow": 1920,
+        "VivianLobbyGlow": 48,
+        "VivianWallSconceGlow": 120,
+        "VivianPlanterSoil": 608
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "map",
+      "source": "OpenStreetMap way/406923953 + LA County LARIAC6 (2020) BLD_ID 474287829794 (124.31 ft = 37.89 m) + USC CE 04-01 Appendix A1 (1966 William L. Pereira structural drawings Fig. A1.1.3-A1.1.7)",
+      "license": "ODbL / Public Domain / Academic Technical Report",
+      "date": "2026-12-01",
+      "notes": "总高 37.89 m（双砖塔压顶 37.19 m + 双圆筒排风帽 37.89 m）；底层架空穿堂净通高 7.62 m (25 ft) + 3x3 柱网；上部 7 层 20x7 白色预制曲面遮阳格栅至 34.29 m (112.5 ft)，单开间 1.528 m x 层高 3.810 m；南北红砖实验裙房翼楼带厚白混凝土檐口。"
+    },
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.vivian-hall.md (9 visually verified photos in E:/USCViterbiData/refs/equad/buildings/vivian_hall/)",
+      "license": "CC BY-SA 4.0 / USC Public Press",
+      "date": "2026-12-01",
+      "notes": "核验东西 20x7 顶部弧形扩口白色预制格栅、深凹三段式暗灰窗、南北双红砖分体端塔夹 2 列曲面窗井与 2 根通高橙红圆筒排风管配白帽、屋顶 4 短柱悬空横梁与退缩机械百叶屏、底层 3x3 八角倒角白柱廊与嵌入式圆筒灯阵、南北玻璃门厅及东侧 3651 门楣。"
+    }
+  ],
+  "dimensions_m": {
+    "east": 30.93,
+    "north": 81.5,
+    "up": 37.89,
+    "basis": "map",
+    "evidence": "由 LA County LARIAC6 激光雷达实测高程 (37.89 m)、USC CE 04-01 1966 年佩雷拉结构图纸、OSM way/406923953 轮廓及 9 张多角度实景照交叉标定。"
+  },
+  "origin": {
+    "rule": "footprint_centroid_ground",
+    "notes": "原点位于 bld.equad.vivian-hall OSM 多边形形心 (31.418, -19.335) 落地 z=0；+X 朝东偏南 Watt Way (117.924°)，-X 朝西偏北 eQuad 主立面，+Y 朝北偏东 Biegler Hall，-Y 朝南偏西 Neely/Loker。"
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "VivianPrecastWhite",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianPrecastWhite",
+      "rgba": [
+        0.82,
+        0.78,
+        0.69,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "VivianTowerBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianTowerBrick",
+      "rgba": [
+        0.34,
+        0.115,
+        0.068,
+        1.0
+      ],
+      "roughness": 0.76,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "VivianPodiumBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianPodiumBrick",
+      "rgba": [
+        0.32,
+        0.11,
+        0.065,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "VivianFlueTerracotta",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianFlueTerracotta",
+      "rgba": [
+        0.46,
+        0.11,
+        0.042,
+        1.0
+      ],
+      "roughness": 0.48,
+      "metallic": 0.08
+    },
+    {
+      "slot": 4,
+      "name": "VivianFlueCapWhite",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianFlueCapWhite",
+      "rgba": [
+        0.84,
+        0.82,
+        0.78,
+        1.0
+      ],
+      "roughness": 0.68,
+      "metallic": 0.0
+    },
+    {
+      "slot": 5,
+      "name": "VivianSpandrelDark",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianSpandrelDark",
+      "rgba": [
+        0.065,
+        0.07,
+        0.066,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.22
+    },
+    {
+      "slot": 6,
+      "name": "VivianWindowFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianWindowFrame",
+      "rgba": [
+        0.045,
+        0.044,
+        0.04,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.4
+    },
+    {
+      "slot": 7,
+      "name": "VivianWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianWindowGlass",
+      "rgba": [
+        0.04,
+        0.06,
+        0.08,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    },
+    {
+      "slot": 8,
+      "name": "VivianClearGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianClearGlass",
+      "rgba": [
+        0.12,
+        0.16,
+        0.19,
+        1.0
+      ],
+      "roughness": 0.04,
+      "metallic": 0.0
+    },
+    {
+      "slot": 9,
+      "name": "VivianBreezewayFloor",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianBreezewayFloor",
+      "rgba": [
+        0.54,
+        0.51,
+        0.46,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 10,
+      "name": "VivianRoofMembrane",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianRoofMembrane",
+      "rgba": [
+        0.24,
+        0.23,
+        0.22,
+        1.0
+      ],
+      "roughness": 0.86,
+      "metallic": 0.0
+    },
+    {
+      "slot": 11,
+      "name": "VivianLobbyWall",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianLobbyWall",
+      "rgba": [
+        0.72,
+        0.67,
+        0.59,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 12,
+      "name": "VivianSignMetal",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianSignMetal",
+      "rgba": [
+        0.055,
+        0.048,
+        0.04,
+        1.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.65
+    },
+    {
+      "slot": 13,
+      "name": "VivianBreezewayGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianBreezewayGlow",
+      "rgba": [
+        1.0,
+        0.84,
+        0.58,
+        1.0
+      ],
+      "roughness": 0.3,
+      "metallic": 0.0
+    },
+    {
+      "slot": 14,
+      "name": "VivianLobbyGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianLobbyGlow",
+      "rgba": [
+        1.0,
+        0.86,
+        0.62,
+        1.0
+      ],
+      "roughness": 0.32,
+      "metallic": 0.0
+    },
+    {
+      "slot": 15,
+      "name": "VivianWallSconceGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianWallSconceGlow",
+      "rgba": [
+        1.0,
+        0.8,
+        0.5,
+        1.0
+      ],
+      "roughness": 0.3,
+      "metallic": 0.0
+    },
+    {
+      "slot": 16,
+      "name": "VivianPlanterSoil",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_vivian_hall/VivianPlanterSoil",
+      "rgba": [
+        0.07,
+        0.055,
+        0.04,
+        1.0
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/landmarks/lm_vivian_hall/lm_vivian_hall.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/landmarks/lm_vivian_hall",
+    "asset_name": "SM_LM_VivianHall",
+    "nanite": true,
+    "split_translucency": [
+      "VivianClearGlass"
+    ]
+  },
+  "entity_ids": [
+    "bld.equad.vivian-hall"
+  ]
+}

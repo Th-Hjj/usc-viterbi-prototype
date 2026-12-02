@@ -1,0 +1,108 @@
+{
+  "asset_id": "prop_usc_dual_bin",
+  "kind": "street",
+  "title": "USC Victor Stanley NSDC-36 Paired Tavern-Green Cylindrical Vertical-Bar Rain-Bonnet Bins",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_dual_bin.blend",
+    "collection": "EXPORT_prop_usc_dual_bin",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "cylinder_diameter_m": 0.54,
+      "hood_diameter_m": 0.548,
+      "body_height_m": 0.76,
+      "total_height_m": 0.98,
+      "center_y_m": [
+        -0.35,
+        0.35
+      ],
+      "center_to_center_m": 0.7,
+      "air_gap_m": 0.16,
+      "bar_count_per_bin": 28
+    },
+    "mesh_statistics": {
+      "vertices": 5816,
+      "triangles": 11360,
+      "triangles_per_slot": {
+        "BinTavernGreen": 9024,
+        "BinLinerBlack": 2168,
+        "BinRecycleBadge": 168
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (bin_and_bench_closeup.jpg, gsv1_bins_and_lawn.jpg, lawn_west_bins.jpg)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "Paired side-by-side slender official USC Victor Stanley NSDC-36 Tavern-Green cylindrical vertical-bar bins centered at Y=-0.35 m and Y=+0.35 m (0.70 m center-to-center, 0.16 m air gap between 0.54 m bodies, 0.98 m tall, compact 1.25 m x 0.55 m footprint): 28 crisp vertical steel bars per cylinder, recessed matte-black ribbed HDPE inner liners, sculpted tapered/domed rain bonnet hoods with deep dark recessed side-pitch disposal openings, and blue-green recycling wrap placard on the left cylinder."
+    }
+  ],
+  "dimensions_m": {
+    "east": 0.548,
+    "north": 1.248,
+    "up": 0.98,
+    "basis": "photo",
+    "evidence": "Verified from bin_and_bench_closeup.jpg, gsv1_bins_and_lawn.jpg, and lawn_west_bins.jpg."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "BinTavernGreen",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_dual_bin/BinTavernGreen",
+      "rgba": [
+        0.02,
+        0.044,
+        0.028,
+        1.0
+      ],
+      "roughness": 0.44,
+      "metallic": 0.52
+    },
+    {
+      "slot": 1,
+      "name": "BinLinerBlack",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_dual_bin/BinLinerBlack",
+      "rgba": [
+        0.018,
+        0.019,
+        0.021,
+        1.0
+      ],
+      "roughness": 0.68,
+      "metallic": 0.06
+    },
+    {
+      "slot": 2,
+      "name": "BinRecycleBadge",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_dual_bin/BinRecycleBadge",
+      "rgba": [
+        0.035,
+        0.21,
+        0.36,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.14
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_dual_bin/prop_usc_dual_bin.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_dual_bin",
+    "asset_name": "SM_USCDualBin",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

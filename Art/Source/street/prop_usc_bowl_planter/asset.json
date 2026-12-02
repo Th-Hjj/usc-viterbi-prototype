@@ -1,0 +1,129 @@
+{
+  "asset_id": "prop_usc_bowl_planter",
+  "kind": "street",
+  "title": "USC eQuad Wide Shallow Cream-Concrete Saucer Bowl Planter with Woody Shrub & Hibiscus",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_bowl_planter.blend",
+    "collection": "EXPORT_prop_usc_bowl_planter",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "rim_diameter_m": 1.38,
+      "foot_diameter_m": 0.62,
+      "bowl_height_m": 0.48,
+      "lip_thickness_m": 0.065
+    },
+    "mesh_statistics": {
+      "vertices": 4482,
+      "triangles": 7996,
+      "triangles_per_slot": {
+        "PlanterConcreteStone": 1076,
+        "PlanterSoil": 440,
+        "PlanterFoliage": 1960,
+        "PlanterGreenLeaf": 3584,
+        "PlanterBlossomLeaf": 936
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (media_1796194883839_f80677f1.jpg, media_1796194926996_56f2c5cf.jpg, step_19_shot_2.png)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "Wide shallow tapered cream-white concrete saucer bowl (1.38 m top rim, 0.62 m curved foot base, 0.48 m tall, thick 6.5 cm smooth rounded lip) with recessed dark soil mound, architectural multi-stemmed woody evergreen shrub, low ornamental flax grass blades, and subtle golden-yellow hibiscus blossoms."
+    }
+  ],
+  "dimensions_m": {
+    "east": 1.38,
+    "north": 1.38,
+    "up": 1.166,
+    "basis": "photo",
+    "evidence": "Verified from Google Photos 2 & 4 (media_1796194883839, media_1796194926996) and step_19_shot_2.png far left."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "PlanterConcreteStone",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_bowl_planter/PlanterConcreteStone",
+      "rgba": [
+        0.64,
+        0.6,
+        0.52,
+        1.0
+      ],
+      "roughness": 0.72,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "PlanterSoil",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_bowl_planter/PlanterSoil",
+      "rgba": [
+        0.068,
+        0.046,
+        0.032,
+        1.0
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "PlanterFoliage",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_bowl_planter/PlanterFoliage",
+      "rgba": [
+        0.16,
+        0.28,
+        0.095,
+        1.0
+      ],
+      "roughness": 0.48,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "PlanterGreenLeaf",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_bowl_planter/PlanterGreenLeaf",
+      "rgba": [
+        0.052,
+        0.15,
+        0.038,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.0
+    },
+    {
+      "slot": 4,
+      "name": "PlanterBlossomLeaf",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_bowl_planter/PlanterBlossomLeaf",
+      "rgba": [
+        0.78,
+        0.54,
+        0.038,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_bowl_planter/prop_usc_bowl_planter.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_bowl_planter",
+    "asset_name": "SM_USCBowlPlanter",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

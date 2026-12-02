@@ -1,0 +1,87 @@
+{
+  "asset_id": "prop_usc_slat_bench",
+  "kind": "street",
+  "title": "USC Vivian Pilotis Black Steel Horizontal-Slat Backless Bench",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_slat_bench.blend",
+    "collection": "EXPORT_prop_usc_slat_bench",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "length_m": 1.85,
+      "depth_m": 0.52,
+      "height_m": 0.45,
+      "slat_count": 6
+    },
+    "mesh_statistics": {
+      "vertices": 720,
+      "triangles": 1372,
+      "triangles_per_slot": {
+        "BenchDarkMetal": 820,
+        "BenchSlatSteel": 552
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (equad_vivian_pilotis_01.jpg)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "1.85 x 0.52 x 0.45 m sleek black powder-coated steel horizontal-slat backless bench with 6 contoured steel slats, twin curved tubular end leg frames, floor pads, and central under-seat spine support."
+    }
+  ],
+  "dimensions_m": {
+    "east": 0.5211,
+    "north": 1.85,
+    "up": 0.4503,
+    "basis": "photo",
+    "evidence": "Verified from equad_vivian_pilotis_01.jpg beneath Vivian Hall west pilotis (plaza_layout.md §3.6)."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "BenchDarkMetal",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_slat_bench/BenchDarkMetal",
+      "rgba": [
+        0.042,
+        0.044,
+        0.048,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.58
+    },
+    {
+      "slot": 1,
+      "name": "BenchSlatSteel",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_slat_bench/BenchSlatSteel",
+      "rgba": [
+        0.056,
+        0.058,
+        0.062,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.48
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_slat_bench/prop_usc_slat_bench.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_slat_bench",
+    "asset_name": "SM_USCSlatBench",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

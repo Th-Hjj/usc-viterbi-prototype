@@ -1,0 +1,98 @@
+{
+  "asset_id": "prop_graduates_sculpture",
+  "kind": "street",
+  "title": "The Graduates Stainless Steel Sculpture (Pascal '82)",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_graduates_sculpture.blend",
+    "collection": "EXPORT_prop_graduates_sculpture",
+    "generator": "Tools/blender/make_equad_hero_props.py",
+    "parameters": {
+      "asset": "prop_graduates_sculpture"
+    },
+    "mesh_statistics": {
+      "vertices": 3168,
+      "triangles": 6124,
+      "triangles_per_slot": {
+        "SculpturePlinthStone": 44,
+        "SculptureArcBronze": 3032,
+        "SculptureStainless": 3048
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "E:/USCViterbiData/refs/equad/plaza/equad_hedco_graduates_01.jpg + plaza_layout.md §3.3",
+      "license": "USC Viterbi Reference Only",
+      "date": "2026-12-01",
+      "notes": "Pascal '82 modernist sculpture at HEDCO SW corner: square stone plinth, sweeping thick C-shaped dark bronze ribbon arc, and two slender faceted stainless-steel graduate figures in academic gowns & mortarboards (~5.45 m total height)."
+    }
+  ],
+  "dimensions_m": {
+    "east": 1.4,
+    "north": 1.9341,
+    "up": 5.4243,
+    "basis": "photo",
+    "evidence": "Total height ~5.45 m derived from equad_hedco_graduates_01.jpg compared against adjacent 3-story HEDCO brick piers and pedestrians."
+  },
+  "origin": {
+    "rule": "center_ground",
+    "notes": "Origin at square stone base plinth center flush at z=0.00 m; +X is the forward viewing face of both graduate figures; C-arc bows toward +Y."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "SculpturePlinthStone",
+      "ue_material": "/Game/USC/Assets/street/prop_graduates_sculpture/SculpturePlinthStone",
+      "rgba": [
+        0.52,
+        0.5,
+        0.47,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "SculptureArcBronze",
+      "ue_material": "/Game/USC/Assets/street/prop_graduates_sculpture/SculptureArcBronze",
+      "rgba": [
+        0.14,
+        0.095,
+        0.072,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.76
+    },
+    {
+      "slot": 2,
+      "name": "SculptureStainless",
+      "ue_material": "/Game/USC/Assets/street/prop_graduates_sculpture/SculptureStainless",
+      "rgba": [
+        0.64,
+        0.66,
+        0.69,
+        1.0
+      ],
+      "roughness": 0.22,
+      "metallic": 0.92
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_graduates_sculpture/prop_graduates_sculpture.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_graduates_sculpture",
+    "asset_name": "SM_GraduatesSculpture",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

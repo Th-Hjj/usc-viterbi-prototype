@@ -1,0 +1,103 @@
+{
+  "asset_id": "prop_usc_acorn_lamp",
+  "kind": "street",
+  "title": "USC Classic Fluted Cast-Iron Acorn Pedestal Lamp Post",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_acorn_lamp.blend",
+    "collection": "EXPORT_prop_usc_acorn_lamp",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "height_m": 3.88,
+      "flute_count": 12,
+      "globe_height_m": [
+        3.32,
+        3.8
+      ]
+    },
+    "mesh_statistics": {
+      "vertices": 1488,
+      "triangles": 2904,
+      "triangles_per_slot": {
+        "LampCastIron": 1540,
+        "LampBronzeTrim": 600,
+        "GlobeGlow": 764
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (equad_overview_01.jpg, equad_plaza_planters_01.jpg, equad_dusk_plaza_01.jpg)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "3.88 m classic USC campus fluted black cast-iron lamp post with octagonal plinth, 12-flute tapered shaft, flared capital, bronze fitter scrolls, frosted ribbed milk-white acorn luminaire (GlobeGlow), and finial cap."
+    }
+  ],
+  "dimensions_m": {
+    "east": 0.36,
+    "north": 0.36,
+    "up": 3.882,
+    "basis": "photo",
+    "evidence": "Verified from equad_overview_01.jpg, equad_plaza_planters_01.jpg, equad_dusk_plaza_01.jpg, and equad_vivian_pilotis_01.jpg (plaza_layout.md §3.6)."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "LampCastIron",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_acorn_lamp/LampCastIron",
+      "rgba": [
+        0.046,
+        0.045,
+        0.044,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.58
+    },
+    {
+      "slot": 1,
+      "name": "LampBronzeTrim",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_acorn_lamp/LampBronzeTrim",
+      "rgba": [
+        0.13,
+        0.1,
+        0.068,
+        1.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.72
+    },
+    {
+      "slot": 2,
+      "name": "GlobeGlow",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_acorn_lamp/GlobeGlow",
+      "rgba": [
+        1.0,
+        0.86,
+        0.64,
+        1.0
+      ],
+      "roughness": 0.24,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_acorn_lamp/prop_usc_acorn_lamp.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_acorn_lamp",
+    "asset_name": "SM_USCAcornLamp",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

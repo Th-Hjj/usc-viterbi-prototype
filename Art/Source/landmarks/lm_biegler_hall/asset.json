@@ -1,0 +1,354 @@
+{
+  "asset_id": "lm_biegler_hall",
+  "kind": "landmark",
+  "title": "Philip S. Biegler Hall of Engineering (+ SW 独立校徽通风塔)",
+  "status": "wip",
+  "source": {
+    "blend_file": "lm_biegler_hall.blend",
+    "collection": "EXPORT_lm_biegler_hall",
+    "generator": "Tools/blender/make_building.py",
+    "parameters": {
+      "anchor": [
+        5.472,
+        26.317
+      ],
+      "heading_deg": 116.784,
+      "parts": [
+        {
+          "id": "biegler_hall_main",
+          "z_m": [
+            0.0,
+            15.4
+          ],
+          "peak_m": 16.93,
+          "bays": 9,
+          "floor_heights_m": [
+            2.42,
+            3.94,
+            3.94,
+            3.94
+          ]
+        }
+      ]
+    },
+    "mesh_statistics": {
+      "triangles": 75124,
+      "triangles_per_slot": {
+        "BieglerWhiteStucco": 2676,
+        "BieglerTanSpandrel": 636,
+        "BieglerSoldierBrick": 12,
+        "BieglerRunningBrick": 24,
+        "BieglerRomanBrick": 636,
+        "BieglerGoldLettering": 47188,
+        "BieglerUSCSeal": 96,
+        "BieglerWindowFrame": 13912,
+        "BieglerLouverDark": 1776,
+        "BieglerRailWhite": 4144,
+        "BieglerWindowGlass": 136,
+        "BieglerClearGlass": 4,
+        "BieglerWoodDoor": 516,
+        "BieglerStepsConcrete": 2936,
+        "BieglerRoofMembrane": 36,
+        "BieglerFoyerWall": 120,
+        "BieglerPlanterSoil": 36,
+        "BieglerSconceGlow": 144,
+        "BieglerFoyerCeilingGlow": 96
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "map",
+      "source": "OpenStreetMap way/140790293 + LA County LARIAC6 (2020) BLD_ID 474236829979 (55.55 ft = 16.93 m) & BLD_ID 202000140246 (pylon 30.45 ft = 9.28 m)",
+      "license": "ODbL / Public Domain",
+      "date": "2026-11-30",
+      "notes": "主矩形体量 42.7 m x 17.8 m，女儿墙 15.4 m，屋顶中央机房 16.93 m；西南独立百叶校徽塔位于本地 (-25.85, -6.55) 约 3.3 x 3.3 x 8.8 m。"
+    },
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.biegler-hall.md (9 visually verified photos in E:/USCViterbiData/refs/equad/buildings/biegler_hall/)",
+      "license": "CC BY-SA 4.0 / USC Public Press",
+      "date": "2026-11-30",
+      "notes": "西端竖砌红砖标志墙+香槟金立体字+三层开敞外廊+下沉井护栏+室外直跑梯；南立面光滑米白壁柱+暖米色灰泥窗肚墙（非红砖）+中央 BIEGLER HALL 门廊；北立面 9 开间罗马砖窗肚墙。"
+    }
+  ],
+  "dimensions_m": {
+    "east": 52.59,
+    "north": 20.93,
+    "up": 16.93,
+    "basis": "map",
+    "evidence": "由 LA County LARIAC6 激光雷达实测高程、OSM 轮廓及 9 张多角度实景照交叉标定。"
+  },
+  "origin": {
+    "rule": "footprint_centroid_ground",
+    "notes": "原点位于 Biegler Hall 主体形心落地 z=0；+X 沿建筑长轴朝东偏南（116.784°），-X 朝西标志砖墙，-Y 朝南 eQuad 中央草坪，+Y 朝北 Downey Way。"
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "BieglerWhiteStucco",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerWhiteStucco",
+      "rgba": [
+        0.76,
+        0.75,
+        0.71,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "BieglerTanSpandrel",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerTanSpandrel",
+      "rgba": [
+        0.54,
+        0.48,
+        0.39,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "BieglerSoldierBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerSoldierBrick",
+      "rgba": [
+        0.36,
+        0.13,
+        0.08,
+        1.0
+      ],
+      "roughness": 0.76,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "BieglerRunningBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerRunningBrick",
+      "rgba": [
+        0.38,
+        0.14,
+        0.09,
+        1.0
+      ],
+      "roughness": 0.76,
+      "metallic": 0.0
+    },
+    {
+      "slot": 4,
+      "name": "BieglerRomanBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerRomanBrick",
+      "rgba": [
+        0.28,
+        0.11,
+        0.07,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0.0
+    },
+    {
+      "slot": 5,
+      "name": "BieglerGoldLettering",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerGoldLettering",
+      "rgba": [
+        0.64,
+        0.45,
+        0.22,
+        1.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.84
+    },
+    {
+      "slot": 6,
+      "name": "BieglerUSCSeal",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerUSCSeal",
+      "rgba": [
+        0.42,
+        0.3,
+        0.16,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.72
+    },
+    {
+      "slot": 7,
+      "name": "BieglerWindowFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerWindowFrame",
+      "rgba": [
+        0.12,
+        0.13,
+        0.12,
+        1.0
+      ],
+      "roughness": 0.44,
+      "metallic": 0.35
+    },
+    {
+      "slot": 8,
+      "name": "BieglerLouverDark",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerLouverDark",
+      "rgba": [
+        0.06,
+        0.055,
+        0.05,
+        1.0
+      ],
+      "roughness": 0.46,
+      "metallic": 0.35
+    },
+    {
+      "slot": 9,
+      "name": "BieglerRailWhite",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerRailWhite",
+      "rgba": [
+        0.74,
+        0.73,
+        0.7,
+        1.0
+      ],
+      "roughness": 0.45,
+      "metallic": 0.28
+    },
+    {
+      "slot": 10,
+      "name": "BieglerWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerWindowGlass",
+      "rgba": [
+        0.06,
+        0.09,
+        0.12,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    },
+    {
+      "slot": 11,
+      "name": "BieglerClearGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerClearGlass",
+      "rgba": [
+        0.12,
+        0.16,
+        0.19,
+        1.0
+      ],
+      "roughness": 0.04,
+      "metallic": 0.0
+    },
+    {
+      "slot": 12,
+      "name": "BieglerWoodDoor",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerWoodDoor",
+      "rgba": [
+        0.065,
+        0.038,
+        0.02,
+        1.0
+      ],
+      "roughness": 0.5,
+      "metallic": 0.0
+    },
+    {
+      "slot": 13,
+      "name": "BieglerStepsConcrete",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerStepsConcrete",
+      "rgba": [
+        0.46,
+        0.44,
+        0.41,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 14,
+      "name": "BieglerRoofMembrane",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerRoofMembrane",
+      "rgba": [
+        0.28,
+        0.27,
+        0.25,
+        1.0
+      ],
+      "roughness": 0.86,
+      "metallic": 0.0
+    },
+    {
+      "slot": 15,
+      "name": "BieglerFoyerWall",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerFoyerWall",
+      "rgba": [
+        0.68,
+        0.64,
+        0.57,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 16,
+      "name": "BieglerPlanterSoil",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerPlanterSoil",
+      "rgba": [
+        0.07,
+        0.055,
+        0.04,
+        1.0
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0
+    },
+    {
+      "slot": 17,
+      "name": "BieglerSconceGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerSconceGlow",
+      "rgba": [
+        1.0,
+        0.8,
+        0.52,
+        1.0
+      ],
+      "roughness": 0.3,
+      "metallic": 0.0
+    },
+    {
+      "slot": 18,
+      "name": "BieglerFoyerCeilingGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_biegler_hall/BieglerFoyerCeilingGlow",
+      "rgba": [
+        1.0,
+        0.84,
+        0.58,
+        1.0
+      ],
+      "roughness": 0.35,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/landmarks/lm_biegler_hall/lm_biegler_hall.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/landmarks/lm_biegler_hall",
+    "asset_name": "SM_LM_BieglerHall",
+    "nanite": true,
+    "split_translucency": [
+      "BieglerClearGlass"
+    ]
+  },
+  "entity_ids": [
+    "bld.equad.biegler-hall"
+  ]
+}

@@ -53,19 +53,19 @@ MEL = unreal.MaterialEditingLibrary
 #   4 = natural matte green ground (TileX < 0.5 -> damp humus soil, TileX >= 0.5 -> matte turf; ZERO mirror puddles)
 #   5 = brushed residential concrete alley (4.0 x 4.0 m saw-cut contraction joints)
 SURFACES = {
-    "BlkCarriageway":    {"wet": 1.00, "dry_roughness": 0.86, "damp_roughness": 0.25, "wet_darken": 0.42, "porosity": 0.90, "kind": 0.0, "tile": (0.0, 0.0)},
+    "BlkCarriageway":    {"wet": 1.00, "dry_roughness": 0.80, "damp_roughness": 0.25, "wet_darken": 0.44, "porosity": 0.90, "kind": 0.0, "tile": (0.0, 0.0), "base_color": (0.095, 0.098, 0.104)},
     "BlkCycle":          {"wet": 1.00, "dry_roughness": 0.80, "damp_roughness": 0.24, "wet_darken": 0.46, "porosity": 0.82, "kind": 0.0, "tile": (0.0, 0.0)},
-    "BlkAlley":          {"wet": 0.94, "dry_roughness": 0.88, "damp_roughness": 0.34, "wet_darken": 0.54, "porosity": 0.85, "kind": 5.0, "tile": (4.0, 4.0)},
-    "BlkSidewalk":       {"wet": 0.92, "dry_roughness": 0.74, "damp_roughness": 0.27, "wet_darken": 0.54, "porosity": 0.62, "kind": 1.0, "tile": (0.60, 0.30)},
-    "BlkPlazaGrand":     {"wet": 0.92, "dry_roughness": 0.66, "damp_roughness": 0.21, "wet_darken": 0.58, "porosity": 0.45, "kind": 1.0, "tile": (1.00, 0.50)},
+    "BlkAlley":          {"wet": 0.94, "dry_roughness": 0.84, "damp_roughness": 0.34, "wet_darken": 0.54, "porosity": 0.85, "kind": 5.0, "tile": (2.0, 2.0)},
+    "BlkSidewalk":       {"wet": 0.92, "dry_roughness": 0.78, "damp_roughness": 0.30, "wet_darken": 0.56, "porosity": 0.65, "kind": 5.0, "tile": (1.80, 1.80)},
+    "BlkPlazaGrand":     {"wet": 0.92, "dry_roughness": 0.74, "damp_roughness": 0.28, "wet_darken": 0.58, "porosity": 0.65, "kind": 5.0, "tile": (1.60, 1.60)},
     "BlkCommunityBrick": {"wet": 0.90, "dry_roughness": 0.84, "damp_roughness": 0.34, "wet_darken": 0.52, "porosity": 0.80, "kind": 1.0, "tile": (0.25, 0.125)},
     "BlkBlock":          {"wet": 0.72, "dry_roughness": 0.94, "damp_roughness": 0.68, "wet_darken": 0.48, "porosity": 0.90, "kind": 4.0, "tile": (0.0, 0.0)},
-    "BlkTurf":           {"wet": 0.68, "dry_roughness": 0.90, "damp_roughness": 0.62, "wet_darken": 0.58, "porosity": 0.85, "kind": 4.0, "tile": (1.0, 0.0)},
+    "BlkTurf":           {"wet": 0.55, "dry_roughness": 0.86, "damp_roughness": 0.74, "wet_darken": 0.62, "porosity": 0.85, "kind": 4.0, "tile": (1.0, 0.0), "base_color": (0.094, 0.172, 0.050)},
     "BlkWater":          {"wet": 0.00, "dry_roughness": 0.05, "damp_roughness": 0.05, "wet_darken": 1.00, "porosity": 0.00, "kind": 2.0, "tile": (0.0, 0.0)},
     "BlkTrunk":          {"wet": 0.60, "dry_roughness": 0.90, "damp_roughness": 0.36, "wet_darken": 0.56, "porosity": 0.60, "kind": 2.0, "tile": (0.0, 0.0)},
     "BlkLeaves":         {"wet": 0.40, "dry_roughness": 0.70, "damp_roughness": 0.30, "wet_darken": 0.72, "porosity": 0.25, "kind": 2.0, "tile": (0.0, 0.0)},
     "BlkJet":            {"wet": 0.00, "dry_roughness": 0.25, "damp_roughness": 0.25, "wet_darken": 1.00, "porosity": 0.00, "kind": 2.0, "tile": (0.0, 0.0)},
-    "BlkStone":          {"wet": 0.84, "dry_roughness": 0.56, "damp_roughness": 0.22, "wet_darken": 0.60, "porosity": 0.42, "kind": 2.0, "tile": (0.0, 0.0)},
+    "BlkStone":          {"wet": 0.92, "dry_roughness": 0.72, "damp_roughness": 0.28, "wet_darken": 0.58, "porosity": 0.72, "kind": 1.0, "tile": (0.25, 0.125), "base_color": (0.075, 0.064, 0.058)},
     "BlkKerb":           {"wet": 0.88, "dry_roughness": 0.70, "damp_roughness": 0.26, "wet_darken": 0.56, "porosity": 0.55, "kind": 2.0, "tile": (1.0, 0.0)},
     "BlkMarkWhite":      {"wet": 0.82, "dry_roughness": 0.56, "damp_roughness": 0.15, "wet_darken": 0.82, "porosity": 0.12, "kind": 3.0, "tile": (0.0, 0.0)},
     "BlkMarkYellow":     {"wet": 0.82, "dry_roughness": 0.56, "damp_roughness": 0.15, "wet_darken": 0.78, "porosity": 0.12, "kind": 3.0, "tile": (0.0, 0.0)},
@@ -148,16 +148,16 @@ float microMask = 0.5;
 
 if (kind == 1)
 {
-    // Running-bond urban stone/brick pavers:
-    //   1.00 x 0.50 m = BlkPlazaGrand (banded silver-grey luxury mall/square granite, crisp 3.5 mm joints)
-    //   0.60 x 0.30 m = BlkSidewalk   (municipal Hangzhou flamed sesame-grey granite, 4 mm joints)
-    //   0.25 x 0.125m = BlkCommunityBrick (warm-grey sponge-city residential bricks, 4.5 mm permeable joints)
+    // Running-bond urban stone/brick pavers aligned to USC eQuad 28.13 deg campus grid!
+    //   1.00 x 0.50 m = BlkPlazaGrand / 0.25 x 0.125 m = Terracotta Brick & Charcoal Accent Bands
     float tx = (TileX > 0.01) ? TileX : 0.6;
     float ty = (TileY > 0.01) ? TileY : 0.3;
     float isGrand = step(0.90, tx);
     float isBrick = step(tx, 0.35);
 
-    float2 q = p / float2(tx, ty);
+    // Pure +1-det rotation from UE XY into USC eQuad campus UV grid (parallel to buildings & walkways!)
+    float2 pGrid = float2(0.8819 * p.x + 0.4715 * p.y, -0.4715 * p.x + 0.8819 * p.y);
+    float2 q = pGrid / float2(tx, ty);
     q.x += 0.5 * floor(q.y);
     float2 cell = floor(q);
     float2 f = frac(q);
@@ -180,12 +180,13 @@ if (kind == 1)
     float avgGrout = saturate(baseJointW * 2.0 / max(minTile, 0.05));
     float grout = lerp(avgGrout, groutRaw, groutFade);
 
-    // 3D chamfered stone edge bevels around every slab (catches crisp streetlight & sky rim glints)
+    // 3D chamfered stone edge bevels around every slab (rotated cleanly back to UE world XY!)
     float bevelW = lerp(0.020, 0.014, isBrick);
     float bevelFade = 1.0 - smoothstep(0.012, 0.075, pxSize);
-    float bevX = (1.0 - smoothstep(baseJointW, bevelW, dX)) * (1.0 - grout) * ((dxL < dxR) ? -1.0 : 1.0);
-    float bevY = (1.0 - smoothstep(baseJointW, bevelW, dY)) * (1.0 - grout) * ((dyB < dyT) ? -1.0 : 1.0);
-    float2 bevelTilt = float2(bevX, bevY) * lerp(0.135, 0.115, isGrand) * bevelFade;
+    float bevU = (1.0 - smoothstep(baseJointW, bevelW, dX)) * (1.0 - grout) * ((dxL < dxR) ? -1.0 : 1.0);
+    float bevV = (1.0 - smoothstep(baseJointW, bevelW, dY)) * (1.0 - grout) * ((dyB < dyT) ? -1.0 : 1.0);
+    float2 bevelGrid = float2(bevU, bevV) * lerp(0.135, 0.115, isGrand) * bevelFade;
+    float2 bevelTilt = float2(0.8819 * bevelGrid.x - 0.4715 * bevelGrid.y, 0.4715 * bevelGrid.x + 0.8819 * bevelGrid.y);
 
     // Flamed granite / porous brick micro-grain (2 rotated octaves, derivative-filtered)
     float gMedFade = 1.0 - smoothstep(0.020, 0.090, pxSize);
@@ -201,8 +202,7 @@ if (kind == 1)
     float2 slabTilt = (float2(gn.h21(cell + 7.0), gn.h21(cell + 13.0)) - 0.5) * lerp(0.026, 0.015, isGrand) * tileFade;
     float3 patina = gn.rotGrad(p, 0.14, 0.92050, 0.39073, float2(1.7, -4.3));
 
-    // Subtle 2.0 m architectural light/dark granite striping on BlkPlazaGrand (matching Hangzhou Center aerials!)
-    float bandId = floor(p.y * 0.5);
+    float bandId = floor(pGrid.y * 0.5);
     float grandBand = lerp(1.0, lerp(0.945, 1.050, gn.h21(float2(bandId, 11.3))), isGrand * (1.0 - smoothstep(0.35, 1.20, pxSize)));
 
     float slabToneMin = lerp(lerp(0.88, 0.93, isGrand), 0.84, isBrick);
@@ -219,7 +219,7 @@ if (kind == 1)
 }
 else if (kind == 0 || kind == 3)
 {
-    // Open-grade porous asphalt (Kind 0) or thermoplastic road marking conforming over asphalt (Kind 3)
+    // Open-grade porous urban asphalt (Kind 0) or thermoplastic road marking conforming over asphalt (Kind 3)
     float broadFade = 1.0 - smoothstep(0.20, 0.75, pxSize);
     float medFade   = 1.0 - smoothstep(0.05, 0.22, pxSize);
     float mesoFade  = 1.0 - smoothstep(0.016, 0.068, pxSize);
@@ -227,28 +227,37 @@ else if (kind == 0 || kind == 3)
     float microFade = 1.0 - smoothstep(0.002, 0.010, pxSize);
 
     // Non-orthogonal rotated quintic-gradient octaves (37 deg, 109 deg, 161 deg, 23 deg, 79 deg) -> ZERO waffle grid!
-    float3 o0 = gn.rotGrad(p,  0.22, 0.79864,  0.60182, float2( 1.3,  2.7));
-    float3 o1 = gn.rotGrad(p,  1.85, -0.32557, 0.94552, float2(-4.1,  8.3));
+    float3 o0 = gn.rotGrad(p,  0.18, 0.79864,  0.60182, float2( 1.3,  2.7));
+    float3 o1 = gn.rotGrad(p,  1.65, -0.32557, 0.94552, float2(-4.1,  8.3));
     float3 o2 = gn.rotGrad(p,  5.70, -0.94552, 0.32557, float2( 9.4, -3.2));
     float3 o3 = gn.rotGrad(p, 17.50, 0.92050,  0.39073, float2(-6.7, -9.1));
     float3 o4 = gn.rotGrad(p, 44.00, 0.19081,  0.98163, float2(13.2,  4.8));
-    float3 o5 = gn.rotGrad(p, 86.00, -0.68200, 0.73135, float2(-2.9, 17.5));
+    float3 o5 = gn.rotGrad(p, 88.00, -0.68200, 0.73135, float2(-2.9, 17.5));
 
-    float fineAgg = lerp(0.50, 0.55 * o4.x + 0.45 * o5.x, fineFade);
+    float fineAgg = lerp(0.50, 0.52 * o4.x + 0.48 * o5.x, fineFade);
     float mesoAgg = lerp(0.50, 0.60 * o3.x + 0.40 * o2.x, mesoFade);
     float poreValley = saturate(1.0 - (0.58 * fineAgg + 0.42 * mesoAgg));
 
-    float2 asphaltTilt = o1.yz * 0.012 * broadFade
-                       + o2.yz * 0.016 * medFade
-                       + o3.yz * 0.022 * mesoFade
-                       + o4.yz * 0.032 * fineFade
-                       + o5.yz * 0.024 * microFade;
+    // Subtle longitudinal traffic tire-path polish along USC grid axes (Downey Way U / Watt Way V)
+    float2 pGrid = float2(0.8819 * p.x + 0.4715 * p.y, -0.4715 * p.x + 0.8819 * p.y);
+    float tireU = 0.5 + 0.5 * sin(pGrid.y * 1.95 + o0.x * 1.2);
+    float tireV = 0.5 + 0.5 * sin(pGrid.x * 1.95 + o0.x * 1.2);
+    float roadWear = lerp(0.92, 1.07, 0.5 * tireU + 0.5 * tireV) * (1.0 - smoothstep(0.14, 0.65, pxSize)) + smoothstep(0.14, 0.65, pxSize);
+
+    float2 asphaltTilt = o1.yz * 0.013 * broadFade
+                       + o2.yz * 0.018 * medFade
+                       + o3.yz * 0.025 * mesoFade
+                       + o4.yz * 0.036 * fineFade
+                       + o5.yz * 0.028 * microFade;
 
     if (kind == 0)
     {
-        shade = (0.85 + 0.17 * o0.x + 0.07 * o1.x)
-              * lerp(1.0, lerp(0.91, 1.09, o4.x), fineFade)
-              * lerp(1.0, lerp(0.95, 1.05, o5.x), microFade);
+        // Mineral salt-and-pepper stone aggregate contrast + natural traffic lane wear (8/10 California asphalt)
+        float pebbleSpeck = smoothstep(0.62, 0.88, o5.x) * microFade;
+        shade = (0.83 + 0.20 * o0.x + 0.08 * o1.x)
+              * roadWear
+              * lerp(1.0, lerp(0.88, 1.12, o4.x), fineFade)
+              * lerp(1.0, 1.18, pebbleSpeck);
         tilt = asphaltTilt;
         microMask = poreValley;
     }
@@ -264,18 +273,21 @@ else if (kind == 0 || kind == 3)
 }
 else if (kind == 5)
 {
-    // Brushed residential concrete alley with 4.0 x 4.0 m saw-cut contraction joints & aged pour variation
+    // Brushed California campus concrete aligned cleanly to USC eQuad 28.13 deg grid (1.60 m terrace / 1.80 m sidewalks)
     float tx = (TileX > 0.5) ? TileX : 4.0;
     float ty = (TileY > 0.5) ? TileY : 4.0;
-    float2 q = p / float2(tx, ty);
+    float2 pGrid = float2(0.8819 * p.x + 0.4715 * p.y, -0.4715 * p.x + 0.8819 * p.y);
+    float2 q = pGrid / float2(tx, ty);
     float2 cell = floor(q);
     float2 f = frac(q);
     float dX = min(f.x, 1.0 - f.x) * tx;
     float dY = min(f.y, 1.0 - f.y) * ty;
     float joint = min(dX, dY);
 
-    float jointAA = max(0.008, pxSize * 0.90);
-    float expJoint = 1.0 - smoothstep(0.005, 0.005 + jointAA, joint);
+    float jointAA = max(0.007, pxSize * 0.90);
+    float expJointRaw = 1.0 - smoothstep(0.005, 0.005 + jointAA, joint);
+    float jointFade = 1.0 - smoothstep(min(tx, ty) * 0.12, min(tx, ty) * 0.42, pxSize);
+    float expJoint = expJointRaw * jointFade;
 
     float broadFade = 1.0 - smoothstep(0.18, 0.65, pxSize);
     float medFade   = 1.0 - smoothstep(0.04, 0.18, pxSize);
@@ -286,37 +298,60 @@ else if (kind == 5)
     float3 c2 = gn.rotGrad(p,  8.50, 0.92050,  0.39073, float2( 3.9, 11.2));
     float3 c3 = gn.rotGrad(p, 32.00, 0.19081,  0.98163, float2(-14.5, 6.8));
 
-    float slabTone = lerp(0.91, 1.07, gn.h21(cell));
+    float slabTone = lerp(0.92, 1.07, gn.h21(cell));
     float bevFade = 1.0 - smoothstep(0.015, 0.085, pxSize);
-    float bevX = (1.0 - smoothstep(0.005, 0.028, dX)) * (1.0 - expJoint) * ((f.x < 0.5) ? -1.0 : 1.0);
-    float bevY = (1.0 - smoothstep(0.005, 0.028, dY)) * (1.0 - expJoint) * ((f.y < 0.5) ? -1.0 : 1.0);
-    float2 jointTilt = float2(bevX, bevY) * 0.085 * bevFade;
+    float bevU = (1.0 - smoothstep(0.005, 0.026, dX)) * (1.0 - expJoint) * ((f.x < 0.5) ? -1.0 : 1.0);
+    float bevV = (1.0 - smoothstep(0.005, 0.026, dY)) * (1.0 - expJoint) * ((f.y < 0.5) ? -1.0 : 1.0);
+    float2 jointGrid = float2(bevU, bevV) * 0.088 * bevFade;
+    float2 jointTilt = float2(0.8819 * jointGrid.x - 0.4715 * jointGrid.y, 0.4715 * jointGrid.x + 0.8819 * jointGrid.y);
 
     shade = slabTone
-          * lerp(0.90, 1.08, 0.60 * c0.x + 0.40 * c1.x)
+          * lerp(0.91, 1.08, 0.60 * c0.x + 0.40 * c1.x)
           * lerp(1.0, lerp(0.93, 1.06, c3.x), fineFade)
-          * lerp(1.0, 0.52, expJoint);
+          * lerp(1.0, 0.54, expJoint);
     tilt = jointTilt + c1.yz * 0.012 * broadFade + c2.yz * 0.020 * medFade + c3.yz * 0.024 * fineFade;
     float poreVal = saturate(1.0 - (0.55 * c3.x + 0.45 * c2.x));
     microMask = saturate(max(expJoint, poreVal * 0.72));
 }
 else if (kind == 4)
 {
-    // Natural matte planting soil (TileX < 0.5) & urban lawn turf base (TileX >= 0.5)
+    // Commercial 8/10 California Campus Lawn Turf (TileX >= 0.5) & Rich Planting Soil (TileX < 0.5)
     float isTurf = step(0.5, TileX);
-    float medFade  = 1.0 - smoothstep(0.03, 0.16, pxSize);
-    float fineFade = 1.0 - smoothstep(0.005, 0.028, pxSize);
-    float3 e0 = gn.rotGrad(p,  0.32, 0.79864,  0.60182, float2( 2.1, -6.4));
-    float3 e1 = gn.rotGrad(p,  2.40, -0.32557, 0.94552, float2(-5.3,  9.1));
-    float3 e2 = gn.rotGrad(p, 11.00, 0.92050,  0.39073, float2( 8.7, -2.5));
-    float3 e3 = gn.rotGrad(p, 34.00, 0.19081,  0.98163, float2(-3.6, 13.8));
+    float broadFade = 1.0 - smoothstep(0.18, 0.72, pxSize);
+    float medFade   = 1.0 - smoothstep(0.025, 0.15, pxSize);
+    float fineFade  = 1.0 - smoothstep(0.004, 0.026, pxSize);
+    float microFade = 1.0 - smoothstep(0.0018, 0.011, pxSize);
 
-    float patch = 0.60 * e0.x + 0.40 * e1.x;
-    float clump = 0.55 * e2.x + 0.45 * e3.x;
-    shade = lerp(0.82, 1.15, patch) * lerp(1.0, lerp(0.86, 1.12, clump), fineFade);
-    float bumpAmp = lerp(1.35, 0.85, isTurf);
-    tilt = (e1.yz * 0.024 * medFade + e2.yz * 0.032 * medFade + e3.yz * 0.036 * fineFade) * bumpAmp;
-    microMask = saturate(clump);
+    float3 e0 = gn.rotGrad(p,  0.16, 0.79864,  0.60182, float2( 2.1, -6.4));
+    float3 e1 = gn.rotGrad(p,  0.95, -0.32557, 0.94552, float2(-5.3,  9.1));
+    float3 e2 = gn.rotGrad(p,  4.80, 0.92050,  0.39073, float2( 8.7, -2.5));
+    float3 e3 = gn.rotGrad(p, 18.00, 0.19081,  0.98163, float2(-3.6, 13.8));
+    float3 e4 = gn.rotGrad(p, 48.00, -0.68200, 0.73135, float2(11.4, -7.2));
+    float3 e5 = gn.rotGrad(p, 92.00, 0.54464,  0.83867, float2(-9.2,  4.6));
+
+    // Organic macro moisture/sun mottling + clover/grass tuft clustering + crisp grass-blade speckle
+    float macroPatch = 0.56 * e0.x + 0.44 * e1.x;
+    float turfTuft   = 0.52 * e2.x + 0.48 * e3.x;
+    float bladeGrain = 0.55 * e4.x + 0.45 * e5.x;
+
+    // Subtle manicured USC groundskeeping mowing bands aligned to eQuad campus grid (2.6 m wide passes)
+    float2 pGrid = float2(0.8819 * p.x + 0.4715 * p.y, -0.4715 * p.x + 0.8819 * p.y);
+    float mowWave = 0.5 + 0.5 * sin(pGrid.y * 2.40 + e0.x * 0.45);
+    float mowFade = 1.0 - smoothstep(0.09, 0.42, pxSize);
+    float lawnMix = lerp(1.0, lerp(0.935, 1.065, mowWave), isTurf * mowFade);
+
+    shade = lerp(0.74, 1.24, macroPatch)
+          * lawnMix
+          * lerp(1.0, lerp(0.86, 1.15, turfTuft), medFade)
+          * lerp(1.0, lerp(0.82, 1.20, bladeGrain), fineFade);
+    float bumpAmp = lerp(1.40, 1.65, isTurf);
+    tilt = (e1.yz * 0.018 * broadFade
+          + e2.yz * 0.030 * medFade
+          + e3.yz * 0.044 * medFade
+          + e4.yz * 0.052 * fineFade
+          + e5.yz * 0.036 * microFade) * bumpAmp;
+    // Pack blade/tuft blend into microMask for rich warm-olive vs deep-emerald turf hue variation downstream!
+    microMask = saturate(lerp(macroPatch, 0.45 * macroPatch + 0.30 * turfTuft + 0.25 * bladeGrain, fineFade));
 }
 else
 {
@@ -1133,9 +1168,9 @@ float dtlaBias = saturate(dot(rdHoriz, float2(0.60, -0.80)) * 0.5 + 0.5);
 float3 nightZenith = float3(0.16, 0.24, 0.52);
 float3 nightHorizon = lerp(float3(0.62, 0.58, 0.78), float3(1.65, 1.05, 0.68), dtlaBias * dtlaBias);
 float3 urbanNightDome = lerp(nightZenith, nightHorizon, horizGlow) * saturate(UrbanGlow) * clearMask;
-// LA winter rainy night overcast Bortle-9 urban cloud bounce (physical nits calibrated for EV100=4.4, ref: 09_usc_campus_rainy_night.jpg)
-float3 rainCloudZenith = float3(0.68, 0.56, 0.46);
-float3 rainCloudHoriz = lerp(float3(0.95, 0.78, 0.64), float3(1.55, 1.15, 0.84), dtlaBias);
+// LA winter post-rain overcast urban cloud bounce (calibrated so vertical pale walls stay moody, never washed out!)
+float3 rainCloudZenith = float3(0.22, 0.20, 0.22);
+float3 rainCloudHoriz = lerp(float3(0.34, 0.29, 0.27), float3(0.56, 0.42, 0.32), dtlaBias);
 float3 rainNightDome = lerp(rainCloudZenith, rainCloudHoriz, pow(1.0 - skyElev, 1.8)) * saturate(UrbanGlow) * (1.0 - clearMask);
 skyCol += (urbanNightDome * nightMask + rainNightDome * saturate(NightLit)) * smoothstep(-0.04, 0.03, rd.z);
 
@@ -1450,7 +1485,17 @@ def build_surface_material(collection, puddle_mpc=None):
         capillary = g.channels(wet_puddle_eval, "a")
     else:
         eff_wet = g.multiply(wet_raw, wet_resp)
-        puddle_mix = g.multiply(puddle_noise, eff_wet)
+        # Strictly enforce top-face guard AND zero standing puddles on SurfaceKind == 4 (turf/soil)!
+        puddle_mix = g.custom(
+            "EvalFallbackPuddle",
+            """
+float topFace = smoothstep(0.65, 0.85, normalize(N).z);
+int skind = (int)floor(SurfaceKind + 0.5);
+return (skind == 4) ? 0.0 : saturate(NoisePuddle * EffWet * topFace);
+""",
+            unreal.CustomMaterialOutputType.CMOT_FLOAT1,
+            {"N": normal_ws, "SurfaceKind": surface_kind, "NoisePuddle": puddle_noise, "EffWet": eff_wet},
+        )
         eff_rain = rain_raw
         capillary = g.constant(0.0)
 
@@ -1507,8 +1552,36 @@ def build_surface_material(collection, puddle_mpc=None):
     water_normal = g.channels(water_ripple_eval, "rgb")
     water_rough = g.channels(water_ripple_eval, "a")
 
-    # Substrate Slab 1 (Porous asphalt / 3D chamfered granite pavers / non-porous thermoplastic road paint)
-    base_albedo = g.multiply(base, base_albedo_scale)
+    # Substrate Slab 1 (Porous asphalt / 3D chamfered granite pavers / rich multi-hue California turf)
+    base_albedo = g.custom(
+        "ModulateSurfaceColor",
+        """
+int kind = (int)floor(SurfaceKind + 0.5);
+float3 col = Base.rgb * AlScale;
+if (kind == 4 && TileX >= 0.5)
+{
+    // Organic California grass hue richness: deep cool emerald thatch -> lush sunlit olive-yellow blade tips!
+    float t = saturate(MicroMask);
+    float3 shadeTint = lerp(float3(0.72, 0.88, 0.66), float3(1.24, 1.16, 0.68), smoothstep(0.18, 0.85, t));
+    col *= shadeTint;
+}
+else if (kind == 0)
+{
+    // Subtle warm-cool road mineral aggregate shift between dark bitumen pores & pale granite flecks
+    float agg = saturate(1.0 - MicroMask);
+    col *= lerp(float3(0.93, 0.95, 0.98), float3(1.08, 1.05, 1.01), smoothstep(0.25, 0.82, agg));
+}
+return max(col, float3(0.008, 0.008, 0.008));
+""".strip(),
+        unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+        {
+            "Base": base,
+            "AlScale": base_albedo_scale,
+            "MicroMask": detail_micro,
+            "SurfaceKind": surface_kind,
+            "TileX": tile_x,
+        },
+    )
     base_f0 = g.multiply(g.node(unreal.MaterialExpressionConstant3Vector, -900, constant=unreal.LinearColor(1.0, 1.0, 1.0, 1.0)), base_f0_scalar)
 
     slab_asphalt = g.node(unreal.MaterialExpressionSubstrateSlabBSDF, -420)
@@ -1654,6 +1727,8 @@ def build_instances(surface, building):
                                  unreal.MaterialInstanceConstantFactoryNew())
         MEL.set_material_instance_parent(instance, building if name == "BlkBuilding" else surface)
         r, g, b, _ = slot["rgba"]
+        if name in SURFACES and "base_color" in SURFACES[name]:
+            r, g, b = SURFACES[name]["base_color"]
         MEL.set_material_instance_vector_parameter_value(instance, "BaseColor", unreal.LinearColor(r, g, b, 1.0))
         if name in SURFACES:
             s = SURFACES[name]

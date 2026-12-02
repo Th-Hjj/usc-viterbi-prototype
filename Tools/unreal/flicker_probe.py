@@ -28,7 +28,7 @@ STEP_CM = 3.0
 
 
 async def run(call_tool, label, view, condition, preset="rain_night", min_pixels=1.5, commands=(), undo=(),
-              frames=10, settle=None, stop_pie=True, fov=82.0):
+              frames=10, settle=None, stop_pie=True, fov=82.0, step_cm=STEP_CM):
     les = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
     fresh = not les.is_in_play_in_editor()
     if fresh:
@@ -70,7 +70,7 @@ async def run(call_tool, label, view, condition, preset="rain_night", min_pixels
     try:
         await asyncio.sleep(settle if settle is not None else (25.0 if fresh else 4.0))
         for k in range(frames):
-            cam.set_actor_location(unreal.Vector(pos[0] + right[0] * STEP_CM * k, pos[1] + right[1] * STEP_CM * k, pos[2]), False, False)
+            cam.set_actor_location(unreal.Vector(pos[0] + right[0] * step_cm * k, pos[1] + right[1] * step_cm * k, pos[2]), False, False)
             await asyncio.sleep(0.3)
             res = await call_tool("SceneCaptureToolset.SceneCaptureToolset.CaptureGameViewport", world=world, maxResolution=4096)
             (out / f"{condition}_{k}.png").write_bytes(base64.b64decode(res["image"]["data"]))

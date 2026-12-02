@@ -248,6 +248,9 @@ def refresh(asset, rebuild=True, transforms=None, overrides=None):
             if owner == field and comp.get_material(i).get_blend_mode() not in supported:
                 raise RuntimeError(f"Incompatible opaque override: {name}")
     glass.instances.set_collision_profile_name(field.instances.get_collision_profile_name())
+    glass.instances.set_editor_property("cast_shadow", False)
+    glass.instances.set_editor_property("affect_distance_field_lighting", False)
+    glass.instances.set_editor_property("visible_in_ray_tracing", False)
     report["instances_per_part"] = len(transforms)
     if not unreal.EditorLoadingAndSavingUtils.save_packages([field.get_package(), glass.get_package()], True):
         raise RuntimeError(f"Could not persist render fields for {label}")

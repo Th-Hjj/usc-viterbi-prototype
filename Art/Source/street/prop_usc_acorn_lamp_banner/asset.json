@@ -1,0 +1,148 @@
+{
+  "asset_id": "prop_usc_acorn_lamp_banner",
+  "kind": "street",
+  "title": "USC Classic Fluted Acorn Lamp Post with Viterbi Cardinal Banner",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_acorn_lamp_banner.blend",
+    "collection": "EXPORT_prop_usc_acorn_lamp_banner",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "height_m": 3.88,
+      "banner_size_m": [
+        0.42,
+        0.95
+      ],
+      "arm_heights_m": [
+        2.15,
+        3.1
+      ]
+    },
+    "mesh_statistics": {
+      "vertices": 2016,
+      "triangles": 3876,
+      "triangles_per_slot": {
+        "LampCastIron": 1756,
+        "LampBronzeTrim": 712,
+        "GlobeGlow": 764,
+        "BannerCardinalCanvas": 284,
+        "BannerGoldTrim": 184,
+        "BannerWhiteTrim": 176
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (equad_hedco_graduates_01.jpg, equad_plaza_planters_01.jpg)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "3.88 m USC fluted cast-iron acorn lamp post (GlobeGlow) fitted with dual cantilevered banner arms at Z=2.15 m and 3.10 m carrying a 0.42x0.95 m USC Viterbi Cardinal-Red vertical street banner with gold and white accent stripes."
+    }
+  ],
+  "dimensions_m": {
+    "east": 0.36,
+    "north": 0.751,
+    "up": 3.882,
+    "basis": "photo",
+    "evidence": "Verified from equad_hedco_graduates_01.jpg and equad_plaza_planters_01.jpg (plaza_layout.md §3.6)."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "LampCastIron",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_acorn_lamp_banner/LampCastIron",
+      "rgba": [
+        0.046,
+        0.045,
+        0.044,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.58
+    },
+    {
+      "slot": 1,
+      "name": "LampBronzeTrim",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_acorn_lamp_banner/LampBronzeTrim",
+      "rgba": [
+        0.13,
+        0.1,
+        0.068,
+        1.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.72
+    },
+    {
+      "slot": 2,
+      "name": "GlobeGlow",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_acorn_lamp_banner/GlobeGlow",
+      "rgba": [
+        1.0,
+        0.86,
+        0.64,
+        1.0
+      ],
+      "roughness": 0.24,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "BannerCardinalCanvas",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_acorn_lamp_banner/BannerCardinalCanvas",
+      "rgba": [
+        0.48,
+        0.014,
+        0.03,
+        1.0
+      ],
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "slot": 4,
+      "name": "BannerGoldTrim",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_acorn_lamp_banner/BannerGoldTrim",
+      "rgba": [
+        0.74,
+        0.52,
+        0.055,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.25
+    },
+    {
+      "slot": 5,
+      "name": "BannerWhiteTrim",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_acorn_lamp_banner/BannerWhiteTrim",
+      "rgba": [
+        0.74,
+        0.73,
+        0.7,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_acorn_lamp_banner/prop_usc_acorn_lamp_banner.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_acorn_lamp_banner",
+    "asset_name": "SM_USCAcornLampBanner",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

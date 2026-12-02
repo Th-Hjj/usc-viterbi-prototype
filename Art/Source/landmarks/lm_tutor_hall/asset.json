@@ -1,0 +1,259 @@
+{
+  "asset_id": "lm_tutor_hall",
+  "kind": "landmark",
+  "title": "Ronald Tutor Hall of Engineering (RTH)",
+  "status": "wip",
+  "source": {
+    "blend_file": "lm_tutor_hall.blend",
+    "collection": "EXPORT_lm_tutor_hall",
+    "generator": "Tools/blender/make_building.py",
+    "parameters": {
+      "anchor": [
+        -115.362,
+        -24.818
+      ],
+      "heading_deg": 118.13,
+      "room_grid_m": {
+        "room_width": 5.4,
+        "room_height": 4.35
+      },
+      "parts": [
+        {
+          "id": "tutor_hall_main",
+          "z_m": [
+            0.0,
+            22.9
+          ],
+          "peak_m": 28.81,
+          "levels": 5,
+          "floor_heights_m": [
+            4.75,
+            4.35,
+            4.35,
+            4.35,
+            4.35
+          ]
+        }
+      ]
+    },
+    "mesh_statistics": {
+      "triangles": 32834,
+      "triangles_per_slot": {
+        "TutorRedBrick": 5872,
+        "TutorSandstone": 6708,
+        "TutorGreySpandrel": 1752,
+        "TutorAluminumFrame": 9584,
+        "TutorDarkFrame": 4358,
+        "TutorWindowGlass": 242,
+        "TutorStairGlass": 64,
+        "TutorChimneyWhite": 2306,
+        "TutorRoofMembrane": 108,
+        "TutorStepsStone": 96,
+        "TutorMetalSign": 1648,
+        "TutorEntryGlow": 96
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "map",
+      "source": "OpenStreetMap way/406923927@v6 + LA County LARIAC6 (2020) LiDAR peak 94.52 ft = 28.81 m",
+      "license": "ODbL / Public Domain",
+      "date": "2026-12-01",
+      "notes": "56.04 m x 39.44 m footprint (1811.3 m2), centroid (-115.362, -24.818), aligned to USC eQuad campus grid heading 118.13 deg (< 1 cm edge deviation across 48 m)."
+    },
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.tutor-hall.md (10 visually verified photos in E:/USCViterbiData/refs/equad/buildings/tutor_hall/)",
+      "license": "USC Viterbi Public Press / AC Martin / Tutor Perini",
+      "date": "2026-12-01",
+      "notes": "AC Martin 2005 contemporary USC Romanesque-Modern: North 3-story cantilevered buff-sandstone & glass bay with horizontal slab fins and red-brick pier inlays, vertical stairwell glass slot, NE red-brick 4-bay wing, 2-tier stepped East red-brick corner tower, banded brick+sandstone rooftop penthouse screen, and 5 signature white tapered cylindrical lab exhaust chimneys."
+    }
+  ],
+  "dimensions_m": {
+    "east": 56.14,
+    "north": 38.25,
+    "up": 28.81,
+    "basis": "map",
+    "evidence": "OSM way/406923927 footprint and LA County LARIAC6 2020 LiDAR peak height 28.81 m, cross-checked against 10 multi-angle reference photographs."
+  },
+  "origin": {
+    "rule": "footprint_centroid_ground",
+    "notes": "Origin at OSM polygon centroid (-115.362, -24.818) flush at z=0.00 m; +X points ESE (118.13 deg) toward East stepped brick tower; +Y points NNE (28.13 deg) toward Bloom Walk, Olin Hall, and eQuad."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "TutorRedBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorRedBrick",
+      "rgba": [
+        0.41,
+        0.112,
+        0.056,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "TutorSandstone",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorSandstone",
+      "rgba": [
+        0.63,
+        0.52,
+        0.33,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "TutorGreySpandrel",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorGreySpandrel",
+      "rgba": [
+        0.405,
+        0.395,
+        0.405,
+        1.0
+      ],
+      "roughness": 0.72,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "TutorAluminumFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorAluminumFrame",
+      "rgba": [
+        0.28,
+        0.29,
+        0.27,
+        1.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.78
+    },
+    {
+      "slot": 4,
+      "name": "TutorDarkFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorDarkFrame",
+      "rgba": [
+        0.028,
+        0.036,
+        0.031,
+        1.0
+      ],
+      "roughness": 0.44,
+      "metallic": 0.38
+    },
+    {
+      "slot": 5,
+      "name": "TutorWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorWindowGlass",
+      "rgba": [
+        0.055,
+        0.088,
+        0.076,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    },
+    {
+      "slot": 6,
+      "name": "TutorStairGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorStairGlass",
+      "rgba": [
+        0.072,
+        0.095,
+        0.082,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    },
+    {
+      "slot": 7,
+      "name": "TutorChimneyWhite",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorChimneyWhite",
+      "rgba": [
+        0.73,
+        0.74,
+        0.69,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.12
+    },
+    {
+      "slot": 8,
+      "name": "TutorRoofMembrane",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorRoofMembrane",
+      "rgba": [
+        0.56,
+        0.55,
+        0.51,
+        1.0
+      ],
+      "roughness": 0.86,
+      "metallic": 0.0
+    },
+    {
+      "slot": 9,
+      "name": "TutorStepsStone",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorStepsStone",
+      "rgba": [
+        0.51,
+        0.445,
+        0.335,
+        1.0
+      ],
+      "roughness": 0.76,
+      "metallic": 0.0
+    },
+    {
+      "slot": 10,
+      "name": "TutorMetalSign",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorMetalSign",
+      "rgba": [
+        0.17,
+        0.18,
+        0.19,
+        1.0
+      ],
+      "roughness": 0.32,
+      "metallic": 0.85
+    },
+    {
+      "slot": 11,
+      "name": "TutorEntryGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_tutor_hall/TutorEntryGlow",
+      "rgba": [
+        1.0,
+        0.78,
+        0.46,
+        1.0
+      ],
+      "roughness": 0.3,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/landmarks/lm_tutor_hall/lm_tutor_hall.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/landmarks/lm_tutor_hall",
+    "asset_name": "SM_LM_TutorHall",
+    "nanite": true,
+    "split_translucency": []
+  },
+  "entity_ids": [
+    "bld.equad.tutor-hall"
+  ]
+}

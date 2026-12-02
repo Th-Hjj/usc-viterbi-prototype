@@ -1,0 +1,98 @@
+{
+  "asset_id": "prop_tau_beta_pi_bent",
+  "kind": "street",
+  "title": "Tau Beta Pi Honor Society Bent Monument",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_tau_beta_pi_bent.blend",
+    "collection": "EXPORT_prop_tau_beta_pi_bent",
+    "generator": "Tools/blender/make_equad_hero_props.py",
+    "parameters": {
+      "asset": "prop_tau_beta_pi_bent"
+    },
+    "mesh_statistics": {
+      "vertices": 2272,
+      "triangles": 4220,
+      "triangles_per_slot": {
+        "MonumentPlinthStone": 168,
+        "MonumentBlackGranite": 200,
+        "MonumentBronze": 3852
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "E:/USCViterbiData/refs/equad/plaza/equad_lawn_vivian_01.jpg + plaza_layout.md §3.3",
+      "license": "USC Viterbi Reference Only",
+      "date": "2026-12-01",
+      "notes": "Stepped buff stone plinth (0.90 m) with front bronze memorial plaque, tapered black granite pedestal, and 3D bronze Tau Beta Pi engineering trestle Bent (~1.75 m total height)."
+    }
+  ],
+  "dimensions_m": {
+    "east": 0.944,
+    "north": 0.94,
+    "up": 1.75,
+    "basis": "photo",
+    "evidence": "Height 1.75 m and stepped plinth proportions derived from equad_lawn_vivian_01.jpg relative to adjacent pedestrians and Vivian Hall pilotis steps."
+  },
+  "origin": {
+    "rule": "center_ground",
+    "notes": "Origin at square plinth center flush at z=0.00 m; +X faces forward (memorial plaque & front elevation of Bent trestle)."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "MonumentPlinthStone",
+      "ue_material": "/Game/USC/Assets/street/prop_tau_beta_pi_bent/MonumentPlinthStone",
+      "rgba": [
+        0.58,
+        0.55,
+        0.5,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "MonumentBlackGranite",
+      "ue_material": "/Game/USC/Assets/street/prop_tau_beta_pi_bent/MonumentBlackGranite",
+      "rgba": [
+        0.028,
+        0.03,
+        0.034,
+        1.0
+      ],
+      "roughness": 0.14,
+      "metallic": 0.04
+    },
+    {
+      "slot": 2,
+      "name": "MonumentBronze",
+      "ue_material": "/Game/USC/Assets/street/prop_tau_beta_pi_bent/MonumentBronze",
+      "rgba": [
+        0.44,
+        0.31,
+        0.14,
+        1.0
+      ],
+      "roughness": 0.3,
+      "metallic": 0.86
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_tau_beta_pi_bent/prop_tau_beta_pi_bent.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_tau_beta_pi_bent",
+    "asset_name": "SM_TauBetaPiBent",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

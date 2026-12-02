@@ -215,14 +215,20 @@ def add_lobby_interior_fill(
     intensity_lm: float = 4200.0,
     color_k: float = 3000.0,
     attenuation_m: float = 14.0,
+    cast_shadows: bool = False,
+    night_only: bool = False,
+    barn_door_deg: float = 75.0,
 ):
-    """Spawn a soft RectLight inside a transparent glass lobby/boutique (cast_shadows=False)."""
+    """Spawn a soft RectLight (cast_shadows=False by default to avoid MegaLights RT noise through glazing)."""
     sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     actor = sub.spawn_actor_from_class(unreal.RectLight, _enu_to_ue(pos_xyz), _aim_rotator(pos_xyz, target_xyz))
     comp = actor.rect_light_component
     comp.set_editor_property("intensity_units", unreal.LightUnits.LUMENS)
-    _configure_common_light(actor, comp, asset_id, f"arch_fill_{asset_id}_{name}", color_k, intensity_lm, attenuation_m)
+    _configure_common_light(
+        actor, comp, asset_id, f"arch_fill_{asset_id}_{name}", color_k, intensity_lm, attenuation_m,
+        cast_megalights_shadow=cast_shadows, night_only=night_only,
+    )
     comp.set_source_width(float(width_m) * 100.0)
     comp.set_source_height(float(height_m) * 100.0)
-    comp.set_barn_door_angle(75.0)
+    comp.set_barn_door_angle(float(barn_door_deg))
     return actor

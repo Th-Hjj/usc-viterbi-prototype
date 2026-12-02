@@ -1,0 +1,383 @@
+{
+  "asset_id": "lm_olin_hall",
+  "kind": "landmark",
+  "title": "Olin Hall of Engineering (OHE — William Pereira 1963 Pinwheel)",
+  "status": "wip",
+  "source": {
+    "blend_file": "lm_olin_hall.blend",
+    "collection": "EXPORT_lm_olin_hall",
+    "generator": "Tools/blender/make_building.py",
+    "parameters": {
+      "anchor": [
+        -83.992,
+        43.181
+      ],
+      "heading_deg": 117.448,
+      "bay_width_m": 1.925,
+      "floor_height_m": 4.04,
+      "parts": [
+        {
+          "id": "olin_ne_5f_wing",
+          "z_m": [
+            0.0,
+            21.38
+          ],
+          "peak_m": 22.59,
+          "bays": 20,
+          "stories": 5
+        },
+        {
+          "id": "olin_sw_5f_wing",
+          "z_m": [
+            0.0,
+            21.38
+          ],
+          "bays": 20,
+          "stories": 5
+        },
+        {
+          "id": "olin_se_1f_auditorium",
+          "z_m": [
+            0.0,
+            5.9
+          ],
+          "stories": 1
+        },
+        {
+          "id": "olin_nw_1f_wing",
+          "z_m": [
+            0.0,
+            5.9
+          ],
+          "stories": 1
+        },
+        {
+          "id": "olin_center_link_and_bridges",
+          "z_m": [
+            0.0,
+            21.38
+          ]
+        }
+      ]
+    },
+    "mesh_statistics": {
+      "triangles": 118722,
+      "triangles_per_slot": {
+        "OlinPrecastCream": 27436,
+        "OlinTerracottaWall": 720,
+        "OlinDarkBrick": 192,
+        "OlinWindowFrame": 32472,
+        "OlinGuardrailMetal": 1648,
+        "OlinBayRailDark": 6432,
+        "OlinWindowGlass": 880,
+        "OlinClearGlass": 4,
+        "OlinConcreteDeck": 204,
+        "OlinRoofLight": 48,
+        "OlinRoofTerracotta": 24,
+        "OlinSignMetal": 6092,
+        "OlinFoyerWall": 60,
+        "OlinFoyerWood": 288,
+        "OlinPlanterSoil": 174,
+        "OlinSconceGlow": 60,
+        "OlinCanopyGlow": 108,
+        "OlinFoyerCeilingGlow": 48,
+        "OlinSignGold": 41832
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "map",
+      "source": "OpenStreetMap relation/1905843 (outer way/140790315 + inner courtyards way/140790304 & way/140790312) + LA County LARIAC6 (2020) BLD_ID 202000140327 (74.10 ft = 22.59 m) & BLD_ID 473927829950 (19.36 ft = 5.90 m)",
+      "license": "ODbL / Public Domain",
+      "date": "2026-12-01",
+      "notes": "四体量风车式（Pinwheel）中心对称布局：东北/西南两栋 5 层预制奶白拱格主翼（主女儿墙 21.38 m，屋顶红砖电梯机房至实测峰高 22.59 m），东南/西北两栋 1 层深红褐砖报告厅翼楼（5.90 m），中部 5 层玻璃幕墙连接核与两处开敞内庭院。"
+    },
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.olin-hall.md (9 visually verified photos in E:/USCViterbiData/refs/equad/buildings/olin_hall/)",
+      "license": "CC BY-SA 3.0 / CC BY-SA 4.0 / USC Public Press / SurveyLA",
+      "date": "2026-12-01",
+      "notes": "实拍验证 20 跨圆角拱顶深挑预制混凝土窗格、5 层端头暖赤陶竖向沟槽山墙、东向雕塑折线混凝土无障碍引桥（带底部排水光缝与银色管状扶手）、退进透明主入口门厅、东南 1 层红砖报告厅临桥通高玻璃窗带及西向 3650 McClintock 台阶引桥。"
+    }
+  ],
+  "dimensions_m": {
+    "east": 43.05,
+    "north": 75.45,
+    "up": 22.59,
+    "basis": "map",
+    "evidence": "由 LA County LARIAC6 (2020) 激光雷达实测双高程（22.59 m / 5.90 m）、OSM 多边形关系 1905843 及 9 张多角度实景照片交叉标定。"
+  },
+  "origin": {
+    "rule": "footprint_centroid_ground",
+    "notes": "原点位于 bld.equad.olin-hall OSM 外轮廓多边形形心 (-83.992, 43.181) 落地 z=0；+X 沿建筑横轴朝东偏南（117.448°）直面 Epstein 广场（eQuad），+Y 朝北偏东（27.448°）沿 5 层东翼立面指向 Downey Way。"
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "OlinPrecastCream",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinPrecastCream",
+      "rgba": [
+        0.76,
+        0.72,
+        0.63,
+        1.0
+      ],
+      "roughness": 0.76,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "OlinTerracottaWall",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinTerracottaWall",
+      "rgba": [
+        0.46,
+        0.14,
+        0.08,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "OlinDarkBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinDarkBrick",
+      "rgba": [
+        0.18,
+        0.048,
+        0.032,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "OlinWindowFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinWindowFrame",
+      "rgba": [
+        0.08,
+        0.08,
+        0.075,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.42
+    },
+    {
+      "slot": 4,
+      "name": "OlinGuardrailMetal",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinGuardrailMetal",
+      "rgba": [
+        0.56,
+        0.58,
+        0.6,
+        1.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.78
+    },
+    {
+      "slot": 5,
+      "name": "OlinBayRailDark",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinBayRailDark",
+      "rgba": [
+        0.12,
+        0.13,
+        0.14,
+        1.0
+      ],
+      "roughness": 0.44,
+      "metallic": 0.48
+    },
+    {
+      "slot": 6,
+      "name": "OlinWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinWindowGlass",
+      "rgba": [
+        0.045,
+        0.065,
+        0.08,
+        1.0
+      ],
+      "roughness": 0.06,
+      "metallic": 0.08
+    },
+    {
+      "slot": 7,
+      "name": "OlinClearGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinClearGlass",
+      "rgba": [
+        0.1,
+        0.14,
+        0.17,
+        1.0
+      ],
+      "roughness": 0.04,
+      "metallic": 0.0
+    },
+    {
+      "slot": 8,
+      "name": "OlinConcreteDeck",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinConcreteDeck",
+      "rgba": [
+        0.48,
+        0.46,
+        0.43,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 9,
+      "name": "OlinRoofLight",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinRoofLight",
+      "rgba": [
+        0.58,
+        0.57,
+        0.53,
+        1.0
+      ],
+      "roughness": 0.84,
+      "metallic": 0.0
+    },
+    {
+      "slot": 10,
+      "name": "OlinRoofTerracotta",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinRoofTerracotta",
+      "rgba": [
+        0.24,
+        0.095,
+        0.065,
+        1.0
+      ],
+      "roughness": 0.86,
+      "metallic": 0.0
+    },
+    {
+      "slot": 11,
+      "name": "OlinSignMetal",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinSignMetal",
+      "rgba": [
+        0.14,
+        0.11,
+        0.08,
+        1.0
+      ],
+      "roughness": 0.36,
+      "metallic": 0.68
+    },
+    {
+      "slot": 12,
+      "name": "OlinFoyerWall",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinFoyerWall",
+      "rgba": [
+        0.66,
+        0.61,
+        0.53,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 13,
+      "name": "OlinFoyerWood",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinFoyerWood",
+      "rgba": [
+        0.14,
+        0.075,
+        0.038,
+        1.0
+      ],
+      "roughness": 0.48,
+      "metallic": 0.0
+    },
+    {
+      "slot": 14,
+      "name": "OlinPlanterSoil",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinPlanterSoil",
+      "rgba": [
+        0.06,
+        0.055,
+        0.048,
+        1.0
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0
+    },
+    {
+      "slot": 15,
+      "name": "OlinSconceGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinSconceGlow",
+      "rgba": [
+        1.0,
+        0.8,
+        0.52,
+        1.0
+      ],
+      "roughness": 0.3,
+      "metallic": 0.0
+    },
+    {
+      "slot": 16,
+      "name": "OlinCanopyGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinCanopyGlow",
+      "rgba": [
+        1.0,
+        0.83,
+        0.56,
+        1.0
+      ],
+      "roughness": 0.32,
+      "metallic": 0.0
+    },
+    {
+      "slot": 17,
+      "name": "OlinFoyerCeilingGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinFoyerCeilingGlow",
+      "rgba": [
+        1.0,
+        0.86,
+        0.62,
+        1.0
+      ],
+      "roughness": 0.35,
+      "metallic": 0.0
+    },
+    {
+      "slot": 18,
+      "name": "OlinSignGold",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_olin_hall/OlinSignGold",
+      "rgba": [
+        0.86,
+        0.71,
+        0.4,
+        1.0
+      ],
+      "roughness": 0.28,
+      "metallic": 0.88
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/landmarks/lm_olin_hall/lm_olin_hall.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/landmarks/lm_olin_hall",
+    "asset_name": "SM_LM_OlinHall",
+    "nanite": true,
+    "split_translucency": [
+      "OlinClearGlass"
+    ]
+  },
+  "entity_ids": [
+    "bld.equad.olin-hall"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "asset_id": "prop_usc_cast_bollard",
+  "kind": "street",
+  "title": "USC Fluted Dark-Bronze Cast-Iron Campus Bollard",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_cast_bollard.blend",
+    "collection": "EXPORT_prop_usc_cast_bollard",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "height_m": 0.92,
+      "base_diameter_m": 0.28,
+      "flute_count": 12
+    },
+    "mesh_statistics": {
+      "vertices": 744,
+      "triangles": 1476,
+      "triangles_per_slot": {
+        "BollardCastIron": 1236,
+        "BollardBronzeBand": 240
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (equad_hedco_graduates_01.jpg)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "0.92 m classic USC dark-bronze fluted cast-iron bollard with tiered 0.28 m circular molded base, 12-flute tapered shaft, banded bronze neck ring, and domed acorn finial cap."
+    }
+  ],
+  "dimensions_m": {
+    "east": 0.28,
+    "north": 0.28,
+    "up": 0.92,
+    "basis": "photo",
+    "evidence": "Verified from equad_hedco_graduates_01.jpg foreground campus walkway (plaza_layout.md §3.6)."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "BollardCastIron",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_cast_bollard/BollardCastIron",
+      "rgba": [
+        0.068,
+        0.058,
+        0.05,
+        1.0
+      ],
+      "roughness": 0.4,
+      "metallic": 0.6
+    },
+    {
+      "slot": 1,
+      "name": "BollardBronzeBand",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_cast_bollard/BollardBronzeBand",
+      "rgba": [
+        0.135,
+        0.108,
+        0.08,
+        1.0
+      ],
+      "roughness": 0.35,
+      "metallic": 0.72
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_cast_bollard/prop_usc_cast_bollard.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_cast_bollard",
+    "asset_name": "SM_USCCastBollard",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "asset_id": "prop_usc_lounge_chair_pair",
+  "kind": "street",
+  "title": "USC Epstein Plaza Woven Outdoor Club Armchair Pair & Low Wood-Slat Coffee Table",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_lounge_chair_pair.blend",
+    "collection": "EXPORT_prop_usc_lounge_chair_pair",
+    "generator": "Tools/blender/make_equad_plaza_v2_props.py",
+    "parameters": {
+      "chair_size_m": [
+        0.86,
+        0.88,
+        0.78
+      ],
+      "chair_inward_yaw_deg": 14.0,
+      "chair_inner_gap_m": 0.65,
+      "coffee_table_size_m": [
+        0.56,
+        0.56,
+        0.44
+      ]
+    },
+    "mesh_statistics": {
+      "vertices": 3808,
+      "triangles": 6908,
+      "triangles_per_slot": {
+        "LoungeWovenFrame": 2008,
+        "LoungeCushionCaramel": 3072,
+        "TableWarmWood": 396,
+        "FurnitureDarkMetal": 1432
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "E:/USCViterbiData/refs/equad/buildings/olin_hall/ohe_12_viterbi_2022_east_fountain.jpg, E:/USCViterbiData/refs/equad/plaza/equad_overview_01.jpg",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "Pair of wide-arm dark-espresso box-woven outdoor club armchairs angled +/-14 deg toward each other with thick warm caramel-tan Sunbrella seat & back cushions flanking a compact low dark-metal & warm wood-slat square coffee table."
+    }
+  ],
+  "dimensions_m": {
+    "east": 1.0483,
+    "north": 2.7729,
+    "up": 0.7869,
+    "basis": "photo",
+    "evidence": "Club armchair (~0.88 x 0.86 x 0.78 m) and cushion/armrest proportions verified directly from ohe_12_viterbi_2022_east_fountain.jpg (lower-left seated student) and equad_overview_01.jpg (right of fountain beside lawn)."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY between the two angled club armchairs flush at z=0.000 m; +X is forward viewing direction."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "LoungeWovenFrame",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_lounge_chair_pair/LoungeWovenFrame",
+      "rgba": [
+        0.034,
+        0.021,
+        0.015,
+        1.0
+      ],
+      "roughness": 0.76,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "LoungeCushionCaramel",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_lounge_chair_pair/LoungeCushionCaramel",
+      "rgba": [
+        0.225,
+        0.07,
+        0.018,
+        1.0
+      ],
+      "roughness": 0.86,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "TableWarmWood",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_lounge_chair_pair/TableWarmWood",
+      "rgba": [
+        0.215,
+        0.118,
+        0.055,
+        1.0
+      ],
+      "roughness": 0.62,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "FurnitureDarkMetal",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_lounge_chair_pair/FurnitureDarkMetal",
+      "rgba": [
+        0.045,
+        0.048,
+        0.052,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.62
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_lounge_chair_pair/prop_usc_lounge_chair_pair.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_lounge_chair_pair",
+    "asset_name": "SM_USCLoungeChairPair",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

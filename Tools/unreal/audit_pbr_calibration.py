@@ -100,9 +100,28 @@ def run_offline_checks() -> dict:
     if "lf_path = INTERIOR_LIGHT_FUNC_PATH" in light_src and "if not unreal.EditorAssetLibrary.does_asset_exist(lf_path):" in light_src:
         errors.append({"scope": "CAL-03", "msg": "arch_lighting.py still silently falls back to INTERIOR_LIGHT_FUNC_PATH!"})
 
-    hotel_src = (REPO / "Tools/unreal/setup_zhejiang_grand_hotel_lookdev.py").read_text(encoding="utf-8")
-    if "ensure_texture_synced" not in hotel_src:
-        errors.append({"scope": "CAL-03", "msg": "setup_zhejiang_grand_hotel_lookdev.py not using lookdev_utils.ensure_texture_synced()"})
+    lookdev_scripts = sorted((REPO / "Tools/unreal").glob("setup_*_lookdev.py"))
+    lookdev_scripts_checked = []
+    if not lookdev_scripts:
+        warnings.append({
+            "scope": "CAL-03",
+            "msg": "No Tools/unreal/setup_*_lookdev.py scripts present yet; skipped PNG texture-sync static check.",
+        })
+    else:
+        for script_path in lookdev_scripts:
+            src = script_path.read_text(encoding="utf-8")
+            loads_png = (".png" in src.lower()) or ("AssetImportTask" in src) or ("import_asset_tasks" in src)
+            uses_sync = "ensure_texture_synced" in src
+            lookdev_scripts_checked.append({
+                "script": script_path.name,
+                "loads_png": loads_png,
+                "uses_ensure_texture_synced": uses_sync,
+            })
+            if loads_png and not uses_sync:
+                errors.append({
+                    "scope": "CAL-03",
+                    "msg": f"{script_path.name} loads PNG textures without lookdev_utils.ensure_texture_synced()",
+                })
 
     # 3. Unit self-tests for CAL-03 helpers (mocking `unreal` cleanly in memory)
     selftest_results = {}
@@ -262,6 +281,7 @@ def run_offline_checks() -> dict:
         "mode": "offline",
         "contract_version": contract["schema_version"],
         "cal03_selftests": selftest_results,
+        "lookdev_scripts_checked": lookdev_scripts_checked,
         "manifests_scanned": len(manifests),
         "manifest_slots_checked": manifest_slots_checked,
         "active_errors": errors,
@@ -659,7 +679,7 @@ def run_unreal_audit() -> dict:
     if mpc_coverage["missing_count"] > 0:
         active_errors.append({
             "scope": "CAL-02",
-            "check": "hzd_masters_missing_mpc_weather",
+            "check": "usc_masters_missing_mpc_weather",
             "count": mpc_coverage["missing_count"],
             "masters": mpc_coverage["missing_for_cal02"],
         })

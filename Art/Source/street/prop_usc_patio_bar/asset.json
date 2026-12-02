@@ -1,0 +1,117 @@
+{
+  "asset_id": "prop_usc_patio_bar",
+  "kind": "street",
+  "title": "USC NW Terrace Cast-in-Place Concrete Bar Counter & 5 High Bar Stools",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_patio_bar.blend",
+    "collection": "EXPORT_prop_usc_patio_bar",
+    "generator": "Tools/blender/make_equad_plaza_v2_props.py",
+    "parameters": {
+      "counter_length_m": 6.0,
+      "counter_top_width_m": 0.58,
+      "counter_height_m": 1.06,
+      "pedestal_thickness_m": 0.36,
+      "stool_count": 5,
+      "stool_seat_height_m": 0.75
+    },
+    "mesh_statistics": {
+      "vertices": 3536,
+      "triangles": 6476,
+      "triangles_per_slot": {
+        "BarConcreteWall": 1204,
+        "BarConcreteTop": 252,
+        "FurnitureDarkMetal": 3860,
+        "ChairWovenDark": 1160
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "E:/USCViterbiData/refs/equad/buildings/olin_hall/ohe_10_viterbi_patio_2023.jpg, E:/USCViterbiData/refs/equad/buildings/olin_hall/ohe_12_viterbi_2022_east_fountain.jpg",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "6.00 m sleek light-grey cast-in-place architectural concrete bar counter (0.58 m overhanging tabletop at Z=1.06 m over recessed 0.36 m pedestal base wall with toe-kick & expansion seams) paired with 5 black aluminum & dark woven-back high bar stools along the +X dining side."
+    }
+  ],
+  "dimensions_m": {
+    "east": 1.087,
+    "north": 6.0,
+    "up": 1.147,
+    "basis": "photo",
+    "evidence": "Counter height (1.06 m), cantilevered concrete slab profile, and row of black high bar stools (seat ~0.75 m, backrest peeking above bar top) verified from ohe_10_viterbi_patio_2023.jpg and ohe_12_viterbi_2022_east_fountain.jpg."
+  },
+  "origin": {
+    "rule": "counter_center_ground",
+    "notes": "Origin centered on the 6.00 m concrete bar counter centerline flush at z=0.000 m; Y spans the 6.00 m bar length; +X is the dining overhang side with 5 high bar stools."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "BarConcreteWall",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_patio_bar/BarConcreteWall",
+      "rgba": [
+        0.33,
+        0.322,
+        0.305,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "BarConcreteTop",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_patio_bar/BarConcreteTop",
+      "rgba": [
+        0.47,
+        0.46,
+        0.438,
+        1.0
+      ],
+      "roughness": 0.56,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "FurnitureDarkMetal",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_patio_bar/FurnitureDarkMetal",
+      "rgba": [
+        0.045,
+        0.048,
+        0.052,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.62
+    },
+    {
+      "slot": 3,
+      "name": "ChairWovenDark",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_patio_bar/ChairWovenDark",
+      "rgba": [
+        0.058,
+        0.048,
+        0.042,
+        1.0
+      ],
+      "roughness": 0.72,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_patio_bar/prop_usc_patio_bar.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_patio_bar",
+    "asset_name": "SM_USCPatioBar",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

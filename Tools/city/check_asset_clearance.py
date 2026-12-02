@@ -20,6 +20,7 @@ from landmark_fbx import clip_z, mesh_faces
 
 REPO = Path(__file__).resolve().parents[2]
 EPS = .0001  # FBX positions are single precision. Snap submillimetre plan noise.
+ADJACENT_OVERLAP_MIN_M2 = 0.02  # Allow touching party walls; flag genuine volumetric overlap.
 
 
 def digest(path):
@@ -194,6 +195,27 @@ def pedestrian_underpasses(meshes, paths, row, sidewalk_z, origin_z, zoom, deck,
                                "to":[*last,(sidewalk_z+height-origin_z)/zoom]})
 
 
+def adjacent_buildings_zone(local_data, asset):
+    """Union footprints of all buildings in local.json except those owned by `asset.entity_ids`."""
+    buildings = (local_data or {}).get("layers", {}).get("buildings", [])
+    if not buildings:
+        return Polygon()
+    own_ids = set(asset.get("entity_ids") or [])
+    polys = []
+    for b in buildings:
+        if b.get("id") in own_ids:
+            continue
+        coords = b.get("xy") or []
+        if len(coords) < 3:
+            continue
+        poly = Polygon(coords, b.get("holes") or [])
+        if not poly.is_valid:
+            poly = make_valid(poly)
+        if not poly.is_empty:
+            polys.append(poly)
+    return union_all(polys, grid_size=EPS) if polys else Polygon()
+
+
 def evaluate(asset, block, zones, headroom, margin, base_z, include_walk):
     p = asset.get("source", {}).get("parameters", {})
     bridge = bool(p.get("bridge"))
@@ -201,8 +223,11 @@ def evaluate(asset, block, zones, headroom, margin, base_z, include_walk):
     if (not math.isfinite(headroom) or headroom <= 0 or not math.isfinite(margin) or margin < 0
             or not math.isfinite(base_z) or base_z < 0):
         raise ValueError("Clearance limits must be finite and positive (zero horizontal margin is permitted)")
-    drive = union_all([zones["carriageway"], zones["cycle_track"]])
-    protected = dict(zones) if not access else {k: zones[k] for k in ("carriageway", "cycle_track")}
+    carriageway = zones.get("carriageway", Polygon())
+    cycle_track = zones.get("cycle_track", Polygon())
+    drive_parts = [g for g in (carriageway, cycle_track) if not g.is_empty]
+    drive = union_all(drive_parts) if drive_parts else Polygon()
+    protected = dict(zones) if not access else {k: zones[k] for k in ("carriageway", "cycle_track") if k in zones}
     if not include_walk:
         protected.pop("footway", None)
     aid = asset.get("asset_id")
@@ -225,7 +250,9 @@ def evaluate(asset, block, zones, headroom, margin, base_z, include_walk):
     sidewalk_z = block["levels_m"]["plaza_and_sidewalk"]
     if bridge:
         # Conservative upper bound over all generated triangle vertices, including road crown.
-        road_top = max(v[2] for k in ("carriageway", "cycle") for v in block["meshes"][k]["vertices"])
+        road_verts = [v[2] for k in ("carriageway", "cycle") if k in block.get("meshes", {})
+                      for v in block["meshes"][k].get("vertices", [])]
+        road_top = max(road_verts) if road_verts else sidewalk_z
     for index, row in enumerate(placements):
         zoom = row[3] if len(row) > 3 else 1.
         if not math.isfinite(zoom) or zoom <= 0:
@@ -249,8 +276,9 @@ def evaluate(asset, block, zones, headroom, margin, base_z, include_walk):
             deck_plan = geometry_in_band(meshes, deck-.20, deck+.20)
             deck_world = placed(deck_plan, row)
             crossing = deck_world.intersection(drive)
-            pedestrian_underpasses(meshes,survey.get("pedestrian_underpasses"),row,sidewalk_z,
-                                   origin_z,zoom,deck_world,zones["sidewalk"],probes,checks,failures,index)
+            pedestrian_underpasses(meshes, survey.get("pedestrian_underpasses"), row, sidewalk_z,
+                                   origin_z, zoom, deck_world, zones.get("sidewalk", zones.get("plaza_walk", Polygon())),
+                                   probes, checks, failures, index)
             if crossing.area < .05:
                 failures.append({"instance": index, "layer": "bridge_has_no_generated_road_crossing"})
             else:
@@ -275,7 +303,12 @@ def evaluate(asset, block, zones, headroom, margin, base_z, include_walk):
             intrusion = occupied.intersection(zone.buffer(-EPS))
             distance = occupied.distance(zone)
             checks[label] = {"gap_m": round(distance, 4), "overlap_m2": round(intrusion.area, 4)}
-            if not intrusion.is_empty or distance + EPS < margin:
+            if label == "adjacent_buildings":
+                # Touching party walls / shared footprints are valid; flag genuine overlap > 0.02 m^2.
+                failed = intrusion.area > ADJACENT_OVERLAP_MIN_M2
+            else:
+                failed = not intrusion.is_empty or distance + EPS < margin
+            if failed:
                 witness = intrusion.representative_point() if not intrusion.is_empty else occupied.representative_point()
                 failures.append({"instance": index, "layer": label, **checks[label], "witness_xy": list(witness.coords[0])})
         rows.append({"instance": index, "placement": row, "checks": checks, "probes": probes})
@@ -302,12 +335,18 @@ def main():
         if not args.local_json.is_file() or args.local_json.parent.name != block["district"]:
             raise ValueError("local.json and generated blockout must describe the same district")
         if "road_clearance" not in block:
-            raise ValueError("Regenerate district blockout.json with build_blockout.py to export road_clearance polygons")
+            raise ValueError("Regenerate district blockout.json with build_equad_blockout.py / build_blockout.py to export road_clearance polygons")
+        local_data = read(args.local_json)
         manifest_hash = digest(args.asset)
         asset = read(args.asset)
         fbx = REPO / asset["export"]["file"] if "export" in asset else None
         fbx_hash = digest(fbx) if fbx else None
-        result = evaluate(asset, block, {k: shape(v) for k, v in block["road_clearance"].items()},
+        zones = {k: shape(v) for k, v in block["road_clearance"].items()}
+        if local_data.get("layers", {}).get("buildings"):
+            adj_zone = adjacent_buildings_zone(local_data, asset)
+            if not adj_zone.is_empty:
+                zones["adjacent_buildings"] = adj_zone
+        result = evaluate(asset, block, zones,
                           args.bridge_headroom_m, args.min_sidewalk_clearance_m, args.max_base_z, True)
         if fbx:
             if (fbx_hash, manifest_hash, block_hash) != (digest(fbx), digest(args.asset), digest(block_path)):

@@ -48,11 +48,12 @@ LAMP_ARM_M = 1.5
 LAMP_HEAD_HEIGHT_M = 6.35
 HUANBEI_ARM_M = 3.1
 HUANBEI_HEAD_HEIGHT_M = 11.35
-PLAZA_GLOBE_HEIGHT_M = 3.8
+PLAZA_GLOBE_HEIGHT_M = 3.60
+BOLLARD_LAMP_HEIGHT_M = 2.80
 CANOPY_FILL_HEIGHT_M = 4.6
-# Warm 2800K-3000K USC campus acorn lamp color calibrated against USC eQuad dusk/night photos.
+# Warm 2750K-2900K USC campus acorn lamp color calibrated against USC eQuad dusk/night photos.
 STREET_LIGHT_COLOR = (1.0, 0.78, 0.50)
-PLAZA_LAMP_COLOR = (1.0, 0.80, 0.54)
+PLAZA_LAMP_COLOR = (1.0, 0.77, 0.48)
 CANOPY_FILL_COLOR = (1.0, 0.78, 0.50)
 
 
@@ -268,9 +269,12 @@ def street_light_positions(blockout):
 
 
 def plaza_lamp_positions(blockout):
-    """All plaza bouquet globe lamps in local metres."""
+    """All plaza acorn globe lamps (3.60 m) and modern pole lamps (2.80 m) in local metres."""
     props = blockout.get("props", {})
-    return [(p[0], p[1], PLAZA_GLOBE_HEIGHT_M) for p in props.get("prop_plaza_globe_lamp", [])]
+    positions = [(p[0], p[1], PLAZA_GLOBE_HEIGHT_M) for p in props.get("prop_plaza_globe_lamp", [])]
+    for p in props.get("prop_usc_bollard_lamp", []):
+        positions.append((p[0], p[1], BOLLARD_LAMP_HEIGHT_M))
+    return positions
 
 
 def canopy_fill_positions(street_entries):
@@ -323,6 +327,7 @@ def build_global_sky_rig(actors):
     sky_mesh_comp.set_editor_property("visible_in_real_time_sky_captures", True)
     sky_mesh_comp.set_editor_property("affect_distance_field_lighting", False)
     sky_mesh_comp.set_editor_property("affect_dynamic_indirect_lighting", False)
+    sky_mesh_comp.set_editor_property("visible_in_ray_tracing", False)
     if unreal.EditorAssetLibrary.does_asset_exist(CELESTIAL_SKY_MAT):
         sky_mat = unreal.load_asset(CELESTIAL_SKY_MAT)
         if sky_mat is not None:
@@ -439,9 +444,10 @@ def build_district_local_lights(actors):
         component = light.light_component
         component.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
         component.set_editor_property("intensity_units", unreal.LightUnits.LUMENS)
-        component.set_editor_property("attenuation_radius", 2600.0)
-        component.set_editor_property("source_radius", 30.0)
-        component.set_editor_property("indirect_lighting_intensity", 1.4)
+        component.set_editor_property("attenuation_radius", 1500.0)
+        component.set_editor_property("source_radius", 36.0)
+        component.set_editor_property("specular_scale", 0.08)
+        component.set_editor_property("indirect_lighting_intensity", 1.2)
         _configure_local_light(component, cast_shadows=False, max_draw_cm=18000.0, fade_cm=3000.0, night_func=night_func)
         color = (0.98, 0.90, 0.74) if index % 2 == 0 else (0.92, 0.96, 1.0)
         component.set_light_color(unreal.LinearColor(*color, 1.0))

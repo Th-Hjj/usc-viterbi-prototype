@@ -1,0 +1,101 @@
+{
+  "asset_id": "prop_socal_pine_tall",
+  "kind": "street",
+  "title": "Southern California Tall Canary Island / Aleppo Pine (23.5 m Skyline Tree)",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_socal_pine_tall.blend",
+    "collection": "EXPORT_prop_socal_pine_tall",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "target_height_m": 23.5,
+      "crown_radius_m": 4.8,
+      "clear_trunk_m": 10.5,
+      "dbh_m": 0.62
+    },
+    "mesh_statistics": {
+      "vertices": 13735,
+      "triangles": 21910,
+      "triangles_per_slot": {
+        "PineBark": 3598,
+        "PineFoliage": 11326,
+        "PineCrownFoliage": 6986
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (equad_overview_01.jpg, equad_overview_03.jpg, equad_plaza_planters_01.jpg, equad_dusk_plaza_01.jpg)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "23.5 m tall Southern California Canary Island / Aleppo Pine with sinuous reddish-brown fissured bark trunk (DBH 0.62 m), bare lower trunk 0-10.5 m with subtle pruned branch stubs, multi-tiered ascending upper boughs, and feathery multi-sprig 3D Mediterranean pine needle rosettes with open sky gaps."
+    }
+  ],
+  "dimensions_m": {
+    "east": 10.497,
+    "north": 10.7752,
+    "up": 24.3203,
+    "basis": "photo",
+    "evidence": "Verified from equad_overview_01.jpg, equad_overview_03.jpg, equad_plaza_planters_01.jpg, and equad_dusk_plaza_01.jpg (plaza_layout.md §3.5)."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "PineBark",
+      "ue_material": "/Game/USC/Assets/street/prop_socal_pine_tall/PineBark",
+      "rgba": [
+        0.145,
+        0.072,
+        0.042,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "PineFoliage",
+      "ue_material": "/Game/USC/Assets/street/prop_socal_pine_tall/PineFoliage",
+      "rgba": [
+        0.045,
+        0.112,
+        0.036,
+        1.0
+      ],
+      "roughness": 0.58,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "PineCrownFoliage",
+      "ue_material": "/Game/USC/Assets/street/prop_socal_pine_tall/PineCrownFoliage",
+      "rgba": [
+        0.072,
+        0.148,
+        0.048,
+        1.0
+      ],
+      "roughness": 0.54,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_socal_pine_tall/prop_socal_pine_tall.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_socal_pine_tall",
+    "asset_name": "SM_SoCalPineTall",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

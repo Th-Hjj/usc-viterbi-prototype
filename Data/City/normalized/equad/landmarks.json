@@ -1,0 +1,68 @@
+{
+  "_comment": "USC eQuad 精细地标建筑与构筑物摆放清单（单一真相来源）。build_equad_blockout.py 读取本文件自动从 blk_equad 白模中扣掉 replaces_buildings，按 clearance_pads_local 数据驱动扣出入口台阶/采光井/附属构筑物净空区，并将摆放写入 blockout.json 供 setup_street_props.py 与 check_asset_clearance.py 使用。",
+  "kinds": {
+    "lm_biegler_hall": {
+      "asset": "Art/Source/landmarks/lm_biegler_hall/asset.json",
+      "replaces_buildings": [
+        "bld.equad.biegler-hall"
+      ],
+      "instances": [
+        [5.472, 26.317, 116.784, 1.0, 0.0]
+      ],
+      "clearance_pads_local": [
+        [-26.80, -25.10, -3.05, 4.85],
+        [-3.40, 3.40, -11.30, -9.10],
+        [-25.40, -22.90, -5.30, -2.65],
+        [-28.60, -24.10, -8.35, -3.55],
+        [-3.60, 3.60, 8.30, 10.60]
+      ],
+      "basis": "map",
+      "evidence": "锚点为 bld.equad.biegler-hall OSM 多边形形心 (5.472, 26.317)，朝向 116.784 度对齐建筑南北长立面（0.004 度精度），包含 SW 独立百叶校徽塔（LARIAC6 BLD_ID=202000140246）。"
+    },
+    "lm_vivian_hall": {
+      "asset": "Art/Source/landmarks/lm_vivian_hall/asset.json",
+      "replaces_buildings": [
+        "bld.equad.vivian-hall"
+      ],
+      "instances": [
+        [31.418, -19.335, 117.924, 1.0, 0.0]
+      ],
+      "clearance_pads_local": [
+        [-9.80, -8.30, -12.40, 18.50],
+        [8.80, 10.30, -12.40, 18.50]
+      ],
+      "basis": "map",
+      "evidence": "锚点为 bld.equad.vivian-hall OSM way/406923953 多边形形心 (31.418, -19.335)，朝向 117.924° 对齐主体东西/南北实测边线（+X 朝东偏南 Watt Way，-X 朝西偏北 eQuad 主立面）；总高 37.89 m 吻合 LA County LARIAC6 (BLD_ID 474287829794) 与 USC CE 04-01 1966 年佩雷拉结构图；两组 clearance_pads_local 覆盖东西底层穿堂 4 级宽踏步。"
+    },
+    "lm_olin_hall": {
+      "asset": "Art/Source/landmarks/lm_olin_hall/asset.json",
+      "replaces_buildings": [
+        "bld.equad.olin-hall"
+      ],
+      "instances": [
+        [-83.992, 43.181, 117.448, 1.0, 0.0]
+      ],
+      "clearance_pads_local": [
+        [9.40, 20.85, -14.70, -4.10],
+        [-22.65, -8.75, 4.00, 14.15],
+        [20.20, 20.75, -36.00, -33.20]
+      ],
+      "basis": "map",
+      "evidence": "锚点为 bld.equad.olin-hall OSM 外轮廓多边形形心 (-83.992, 43.181)，朝向 117.448° (+X 直面 eQuad，+Y 沿 20 跨东立面朝北偏东)，匹配 OSM relation/1905843 外轮廓及双内庭院（way/140790304、way/140790312），20 顶点最大偏差 3.24 cm（均值 1.57 cm）；高度精确对齐 LARIAC6 (2020) 5 层主楼峰高 22.59 m（主女儿墙 21.38 m + 屋顶砖砌机房 22.59 m）及东南/西北 1 层红砖报告厅 5.90 m。"
+    },
+    "lm_neely_hedco": {
+      "asset": "Art/Source/landmarks/lm_neely_hedco/asset.json",
+      "replaces_buildings": [
+        "bld.equad.neely-petroleum"
+      ],
+      "instances": [
+        [-30.548, -16.631, 118.0, 1.0, 0.0]
+      ],
+      "clearance_pads_local": [],
+      "basis": "map",
+      "evidence": "锚点为 bld.equad.neely-petroleum OSM way/406923913 多边形形心 (-30.548, -16.631)，朝向 118.0° 对齐建筑主轴（36 顶点中位偏差 0.38 cm、最大 4.74 cm）；顶高 16.92 m 吻合 LARIAC6 (BLD_ID 474208829793)，完整拆分为西北 1982 HEDCO 红砖铝百叶与东南 1958 Neely PCE 米白混凝土柱廊+东红砖塔。"
+    }
+  },
+  "suppress": [],
+  "ground": []
+}

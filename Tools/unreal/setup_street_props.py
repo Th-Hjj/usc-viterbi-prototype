@@ -48,8 +48,8 @@ NO_COLLISION_MARKERS = ("Foliage", "Glow", "Leaf", "Soil")
 GLOWS = {
     "LampGlow": (280.0, 0.0),
     "LampLensGlow": (280.0, 0.0),
-    "PlazaGlow": (220.0, 0.0),
-    "GlobeGlow": (140.0, 0.0),
+    "PlazaGlow": (200.0, 0.0),
+    "GlobeGlow": (180.0, 0.0),
     "LensGlow": (120.0, 0.0),
     "ShelterGlow": (26.0, 0.0),
     "CeilingGlow": (280.0, 0.0),
@@ -71,7 +71,7 @@ GLOWS = {
     "ZhejiangTowerStripGlow": (30.0, 0.0),
     "ZhejiangPortalGlow": (55.0, 0.0),
     "FountainRimGlow": (45.0, 0.0),
-    "FountainLampGlow": (60.0, 0.0),
+    "FountainLampGlow": (55.0, 0.0),
     "GuodaCornerMediaGlow": (72.0, 0.0),
     "GuodaShopLightGlow": (42.0, 1.0, 2200.0),
     "GuodaRedLogoGlow": (28.0, 1.0, 1600.0),
@@ -137,8 +137,9 @@ def glow_material():
     for pin_name, expr in (("GlowColor", colour), ("GlowNits", nits), ("DayNits", day_nits), ("AlwaysOn", always), ("NightLights", night), ("NightEmissiveScale", scale)):
         MEL.connect_material_expressions(expr, "", cu, pin_name)
     MEL.connect_material_property(cu, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
-    # Unlit, a lens is a dark version of its colour.
-    dim = join(unreal.MaterialExpressionMultiply, -250, -200, colour, node(unreal.MaterialExpressionConstant, -450, -250, r=0.12))
+    # Unlit, a lens is a configurable fraction of its colour (0.12 dark lens default; ~0.78 for milk-white frosted globes).
+    unlit_scale = node(unreal.MaterialExpressionScalarParameter, -450, -250, parameter_name="UnlitAlbedoScale", default_value=0.12)
+    dim = join(unreal.MaterialExpressionMultiply, -250, -200, colour, unlit_scale)
     MEL.connect_material_property(dim, "", unreal.MaterialProperty.MP_BASE_COLOR)
     MEL.set_material_usage(material, unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES)
     MEL.recompile_material(material)
@@ -337,28 +338,40 @@ def main():
     blockout = json.loads((REPO / "Data" / "City" / "build" / DISTRICT / "blockout.json").read_text(encoding="utf-8"))
     ground = 100.0 * blockout["levels_m"]["plaza_and_sidewalk"]
     glow_parent = glow_material()
-    # Load or build CAL-02 weather-aware street prop & foliage masters
-    surface_mat = unreal.load_asset(f"{MATERIALS}/Props/M_Prop_WeatherSurface")
-    foliage_mat = unreal.load_asset(f"{MATERIALS}/Props/M_Prop_WeatherFoliage")
-    glazing_mat = unreal.load_asset("/Game/USC/Assets/structures/Materials/M_StructureGlazing")
-    if not (isinstance(surface_mat, unreal.Material) and isinstance(foliage_mat, unreal.Material)):
-        import setup_unified_weather_response as uwr
-        built = uwr.build_prop_weather_masters()
-        surface_mat = built["surface_mat"]
-        foliage_mat = built["foliage_mat"]
-    weather_prop_masters = {
-        "surface_mat": surface_mat,
-        "foliage_mat": foliage_mat,
-        "glazing_mat": glazing_mat,
-    }
-    result = {}
     manifests = {kind: f"Art/Source/street/{asset_id}/asset.json" for kind, asset_id in KINDS.items()}
     manifests.update(blockout.get("prop_assets", {}))
     # Two kinds may share a mesh (rule-made and authored instances of the same prop): one field each.
     by_manifest = {}
     for kind, manifest in manifests.items():
         by_manifest.setdefault(manifest, []).extend(blockout["props"].get(kind, []))
-    for manifest, placements in by_manifest.items():
+    active_manifests = [
+        (manifest, placements)
+        for manifest, placements in by_manifest.items()
+        if placements or (REPO / manifest).is_file()
+    ]
+    needs_prop_weather = any(
+        not json.loads((REPO / manifest).read_text(encoding="utf-8"))["asset_id"].startswith("lm_")
+        for manifest, _ in active_manifests
+    )
+    weather_prop_masters = None
+    if needs_prop_weather:
+        # Load or build CAL-02 weather-aware street prop & foliage masters
+        eal = unreal.EditorAssetLibrary
+        surface_mat = unreal.load_asset(f"{MATERIALS}/Props/M_Prop_WeatherSurface") if eal.does_asset_exist(f"{MATERIALS}/Props/M_Prop_WeatherSurface") else None
+        foliage_mat = unreal.load_asset(f"{MATERIALS}/Props/M_Prop_WeatherFoliage") if eal.does_asset_exist(f"{MATERIALS}/Props/M_Prop_WeatherFoliage") else None
+        glazing_mat = unreal.load_asset("/Game/USC/Assets/structures/Materials/M_StructureGlazing") if eal.does_asset_exist("/Game/USC/Assets/structures/Materials/M_StructureGlazing") else None
+        if not (isinstance(surface_mat, unreal.Material) and isinstance(foliage_mat, unreal.Material)):
+            import setup_unified_weather_response as uwr
+            built = uwr.build_prop_weather_masters()
+            surface_mat = built["surface_mat"]
+            foliage_mat = built["foliage_mat"]
+        weather_prop_masters = {
+            "surface_mat": surface_mat,
+            "foliage_mat": foliage_mat,
+            "glazing_mat": glazing_mat,
+        }
+    result = {}
+    for manifest, placements in active_manifests:
         kind = next(k for k, m in manifests.items() if m == manifest)
         result[kind] = place(kind, manifest, placements, ground, glow_parent, weather_prop_masters)
     removed = remove_stale({label for entry in result.values() for label in entry["labels"]})

@@ -1,0 +1,186 @@
+{
+  "asset_id": "lm_seaver_science_center",
+  "kind": "landmark",
+  "title": "Frank R. Seaver Science Center (SSC, William Pereira 1970)",
+  "status": "wip",
+  "source": {
+    "blend_file": "lm_seaver_science_center.blend",
+    "collection": "EXPORT_lm_seaver_science_center",
+    "generator": "Tools/blender/make_building.py",
+    "parameters": {
+      "anchor": [
+        -61.544,
+        -56.063
+      ],
+      "heading_deg": 117.965,
+      "room_grid_m": {
+        "room_width": 3.84,
+        "room_height": 4.15
+      },
+      "parts": [
+        {
+          "id": "seaver_science_center_main",
+          "z_m": [
+            0.0,
+            29.85
+          ],
+          "brick_towers_m": 31.5,
+          "peak_m": 33.72,
+          "levels": 7,
+          "floor_height_m": 4.15,
+          "bays_long": 8,
+          "bays_short": 3
+        }
+      ]
+    },
+    "mesh_statistics": {
+      "triangles": 18502,
+      "triangles_per_slot": {
+        "SSCRedBrick": 156,
+        "SSCPrecastConcrete": 8448,
+        "SSCSpandrelDark": 672,
+        "SSCDarkFrame": 7728,
+        "SSCWindowGlass": 370,
+        "SSCPenthouseLouver": 1008,
+        "SSCRoofMembrane": 120
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "map",
+      "source": "OpenStreetMap way/406923894@v4 + LA County LARIAC6 (2020) LiDAR peak 110.63 ft = 33.72 m",
+      "license": "ODbL / Public Domain",
+      "date": "2026-12-02",
+      "notes": "60.22 m x 23.11 m footprint (1149.70 m2), centroid (-61.544, -56.063), aligned to USC campus grid heading 117.965 deg. Includes 7-story main tower with 4 corner brick shafts + 1-story East enclosed shared lobby connecting to Seaver Science Library."
+    },
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.tutor-hall.md §A.1 + City of LA DPR-523 pp. 53-54, 167-169 + verified photos pce_hed_10_flickr_equad.jpg, rth_03_viterbi_ly3j3896.jpg, rth_14_acmartin_05.jpg",
+      "license": "USC Viterbi Public Press / AC Martin / Public Record",
+      "date": "2026-12-02",
+      "notes": "William L. Pereira & Associates (1969-1970) 7-story academic science tower: 4 windowless warm red-terracotta brick corner stair/elevator towers rising to 31.50 m with cream concrete coping, 7 stories of deeply projecting cream-white precast concrete waffle-slab sunshade eaves with underside coffer ribs, continuous recessed dark-frame awning/fixed ribbon windows, 1F recessed plinth & shared East lobby pavilion, and prominent recessed rooftop vertical-louvered mechanical penthouse reaching 33.72 m."
+    }
+  ],
+  "dimensions_m": {
+    "east": 59.99,
+    "north": 23.11,
+    "up": 33.72,
+    "basis": "map",
+    "evidence": "OSM way/406923894 footprint and LA County LARIAC6 2020 LiDAR peak height 33.72 m, verified against eQuad skyline and adjacent courtyard photographs."
+  },
+  "origin": {
+    "rule": "footprint_centroid_ground",
+    "notes": "Origin at OSM polygon centroid (-61.544, -56.063) flush at z=0.00 m; +X points ESE (117.965 deg) toward East shared glass lobby & SSL; +Y points NNE (27.965 deg) toward Bloom Walk, HEDCO/PCE, and eQuad."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "SSCRedBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_center/SSCRedBrick",
+      "rgba": [
+        0.33,
+        0.088,
+        0.046,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "SSCPrecastConcrete",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_center/SSCPrecastConcrete",
+      "rgba": [
+        0.74,
+        0.695,
+        0.605,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "SSCSpandrelDark",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_center/SSCSpandrelDark",
+      "rgba": [
+        0.085,
+        0.078,
+        0.072,
+        1.0
+      ],
+      "roughness": 0.58,
+      "metallic": 0.15
+    },
+    {
+      "slot": 3,
+      "name": "SSCDarkFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_center/SSCDarkFrame",
+      "rgba": [
+        0.048,
+        0.045,
+        0.042,
+        1.0
+      ],
+      "roughness": 0.4,
+      "metallic": 0.48
+    },
+    {
+      "slot": 4,
+      "name": "SSCWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_center/SSCWindowGlass",
+      "rgba": [
+        0.042,
+        0.062,
+        0.068,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    },
+    {
+      "slot": 5,
+      "name": "SSCPenthouseLouver",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_center/SSCPenthouseLouver",
+      "rgba": [
+        0.48,
+        0.46,
+        0.42,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.55
+    },
+    {
+      "slot": 6,
+      "name": "SSCRoofMembrane",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seaver_science_center/SSCRoofMembrane",
+      "rgba": [
+        0.42,
+        0.41,
+        0.38,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/landmarks/lm_seaver_science_center/lm_seaver_science_center.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/landmarks/lm_seaver_science_center",
+    "asset_name": "SM_LM_SeaverScienceCenter",
+    "nanite": true,
+    "split_translucency": []
+  },
+  "entity_ids": [
+    "bld.equad.seaver-science-center"
+  ]
+}

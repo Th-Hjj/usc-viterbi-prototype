@@ -77,6 +77,117 @@ namespace
 	bool GExposureLockCmdValue = true;
 	uint32 GExposureLockCmdSeq = 0;
 
+	// Per-director GPU-synchronized SkyLight + Lumen SurfaceCache + RadianceCache flush (zero header changes, zero sticky CVars):
+	// Verified against UE 5.9 LumenRadianceCache.cpp:
+	//   - `r.Lumen.ScreenProbeGather.RadianceCache` MUST remain 1 so the RadianceCache pass runs!
+	//   - `r.Lumen.RadianceCache.ForceFullUpdate 1` executes AddClearUAVPass(Black) + unthrottled full probe retrace.
+	//   Trigger tick : Save prior Temporal.MaxFramesAccumulated, TimeSlice=0, fast SurfaceCache UpdateFactors, RecaptureSky()
+	//   Frames 1..4  : RecaptureSky() so Render Thread completes 6-face dark SkyLight cubemap + SH irradiance FIRST
+	//   Frames 5..6  : SurfaceCache.Reset=1 rebuilds mesh cards under dark sky
+	//   Frame 7      : SurfaceCache.Reset=0 populates mesh cards with dark lighting
+	//   Frames 8..10 : RadianceCache.ForceFullUpdate=1 + RadianceCache.MaxFramesAccumulated=1 + ScreenProbeGather.Temporal=1
+	//   Frame 11     : Restore RadianceCache.ForceFullUpdate=0 + RadianceCache.MaxFramesAccumulated=4
+	//   Frame 14     : Restore ScreenProbeGather.Temporal.MaxFramesAccumulated to saved prior value
+	//   Frame 22     : Restore TimeSlice=1 & SurfaceCache UpdateFactors to defaults (also guarded on EndPlay!)
+	struct FPendingLightingFlush
+	{
+		int32 Frame = 0;
+		bool bTriggeredThisTick = false;
+		float SavedScreenProbeTemporalMaxFrames = 16.0f;
+	};
+	TMap<TWeakObjectPtr<const AUSCWeatherDirector>, FPendingLightingFlush> GPendingLightingFlush;
+
+	void RestoreLightingFlushCVars(UWorld* World, float SavedScreenProbeTemporalMaxFrames)
+	{
+		if (World == nullptr || GEngine == nullptr) { return; }
+		GEngine->Exec(World, TEXT("r.LumenScene.SurfaceCache.Reset 0"));
+		GEngine->Exec(World, TEXT("r.Lumen.RadianceCache.ForceFullUpdate 0"));
+		GEngine->Exec(World, TEXT("r.Lumen.RadianceCache.MaxFramesAccumulated 4"));
+		GEngine->Exec(World, *FString::Printf(TEXT("r.Lumen.ScreenProbeGather.Temporal.MaxFramesAccumulated %g"), SavedScreenProbeTemporalMaxFrames));
+		GEngine->Exec(World, TEXT("r.SkyLight.RealTimeReflectionCapture.TimeSlice 1"));
+		GEngine->Exec(World, TEXT("r.LumenScene.DirectLighting.UpdateFactor 32"));
+		GEngine->Exec(World, TEXT("r.LumenScene.Radiosity.UpdateFactor 64"));
+		GEngine->Exec(World, TEXT("r.LumenScene.SurfaceCache.CardCaptureRefreshFraction 0.125"));
+		GEngine->Exec(World, TEXT("r.LumenScene.SurfaceCache.CardCaptureFactor 64"));
+	}
+
+	void TriggerLightingFlush(const AUSCWeatherDirector* Dir, UWorld* World, ASkyLight* SkyActor)
+	{
+		if (Dir == nullptr || World == nullptr) { return; }
+		const bool bAlreadyActive = GPendingLightingFlush.Contains(Dir);
+		FPendingLightingFlush& State = GPendingLightingFlush.FindOrAdd(Dir);
+		if (!bAlreadyActive)
+		{
+			if (IConsoleVariable* TempVar = IConsoleManager::Get().FindConsoleVariable(TEXT("r.Lumen.ScreenProbeGather.Temporal.MaxFramesAccumulated")))
+			{
+				State.SavedScreenProbeTemporalMaxFrames = FMath::Max(1.0f, TempVar->GetFloat());
+			}
+		}
+		State.Frame = 0;
+		State.bTriggeredThisTick = true;
+		if (GEngine != nullptr)
+		{
+			GEngine->Exec(World, TEXT("r.SkyLight.RealTimeReflectionCapture.TimeSlice 0"));
+			GEngine->Exec(World, TEXT("r.LumenScene.DirectLighting.UpdateFactor 1"));
+			GEngine->Exec(World, TEXT("r.LumenScene.Radiosity.UpdateFactor 1"));
+			GEngine->Exec(World, TEXT("r.LumenScene.SurfaceCache.CardCaptureRefreshFraction 1"));
+			GEngine->Exec(World, TEXT("r.LumenScene.SurfaceCache.CardCaptureFactor 4"));
+		}
+		if (SkyActor != nullptr && SkyActor->GetLightComponent() != nullptr)
+		{
+			SkyActor->GetLightComponent()->RecaptureSky();
+		}
+	}
+
+	void StepLightingFlush(const AUSCWeatherDirector* Dir, UWorld* World, ASkyLight* SkyActor)
+	{
+		FPendingLightingFlush* State = GPendingLightingFlush.Find(Dir);
+		if (State == nullptr || World == nullptr || GEngine == nullptr) { return; }
+
+		if (State->bTriggeredThisTick)
+		{
+			State->bTriggeredThisTick = false;
+			return;
+		}
+
+		++State->Frame;
+		if (State->Frame <= 4)
+		{
+			if (SkyActor != nullptr && SkyActor->GetLightComponent() != nullptr)
+			{
+				SkyActor->GetLightComponent()->RecaptureSky();
+			}
+		}
+		else if (State->Frame == 5)
+		{
+			GEngine->Exec(World, TEXT("r.LumenScene.SurfaceCache.Reset 1"));
+		}
+		else if (State->Frame == 7)
+		{
+			GEngine->Exec(World, TEXT("r.LumenScene.SurfaceCache.Reset 0"));
+		}
+		else if (State->Frame == 8)
+		{
+			GEngine->Exec(World, TEXT("r.Lumen.RadianceCache.ForceFullUpdate 1"));
+			GEngine->Exec(World, TEXT("r.Lumen.RadianceCache.MaxFramesAccumulated 1"));
+			GEngine->Exec(World, TEXT("r.Lumen.ScreenProbeGather.Temporal.MaxFramesAccumulated 1"));
+		}
+		else if (State->Frame == 11)
+		{
+			GEngine->Exec(World, TEXT("r.Lumen.RadianceCache.ForceFullUpdate 0"));
+			GEngine->Exec(World, TEXT("r.Lumen.RadianceCache.MaxFramesAccumulated 4"));
+		}
+		else if (State->Frame == 14)
+		{
+			GEngine->Exec(World, *FString::Printf(TEXT("r.Lumen.ScreenProbeGather.Temporal.MaxFramesAccumulated %g"), State->SavedScreenProbeTemporalMaxFrames));
+		}
+		else if (State->Frame >= 22)
+		{
+			RestoreLightingFlushCVars(World, State->SavedScreenProbeTemporalMaxFrames);
+			GPendingLightingFlush.Remove(Dir);
+		}
+	}
+
 	FAutoConsoleCommand CCmdTimeSet(
 		TEXT("usc.Time.Set"),
 		TEXT("Pin site local time (TimezoneOffsetHours) and enable astronomical Sun/Moon cycle: usc.Time.Set <LocalHour 0..24>"),
@@ -557,6 +668,11 @@ void AUSCWeatherDirector::EndPlay(const EEndPlayReason::Type EndPlayReason)
 		}
 		ActorSpawnedHandle.Reset();
 	}
+	if (FPendingLightingFlush* State = GPendingLightingFlush.Find(this))
+	{
+		RestoreLightingFlushCVars(GetWorld(), State->SavedScreenProbeTemporalMaxFrames);
+		GPendingLightingFlush.Remove(this);
+	}
 	Super::EndPlay(EndPlayReason);
 }
 
@@ -579,6 +695,8 @@ bool AUSCWeatherDirector::ApplyPresetImmediate(FName PresetName)
 	if (WindRainCollection == nullptr) { WindRainCollection = LoadObject<UMaterialParameterCollection>(nullptr, DefaultWindRainMpcPath); }
 	if (CelestialCollection == nullptr) { CelestialCollection = LoadObject<UMaterialParameterCollection>(nullptr, DefaultCelestialMpcPath); }
 
+	const float PrevEV100 = CurrentExposureEV100;
+	const bool bPrevAtmoSun = Target.bAtmosphereSunLight;
 	bDynamicTimeOfDay = false;
 	TimeScaleMinutesPerSecond = 0.0f;
 	bBlending = false;
@@ -598,6 +716,10 @@ bool AUSCWeatherDirector::ApplyPresetImmediate(FName PresetName)
 		Incoming->BlendWeight = 0.0f;
 	}
 	UpdateUnifiedWind(0.0f, /*bSnapWetness=*/true, /*bSnapRunoff=*/true);
+	if (FMath::Abs(Target.ExposureEV100 - PrevEV100) >= 3.0f || bPrevAtmoSun != Target.bAtmosphereSunLight)
+	{
+		TriggerLightingFlush(this, GetWorld(), SkyLight);
+	}
 	return true;
 }
 
@@ -858,7 +980,7 @@ void AUSCWeatherDirector::StartBlend(const FUSCWeatherPreset& To, float Seconds)
 
 void AUSCWeatherDirector::FinishBlend()
 {
-	ApplyBlend(1.0f, /*bForceSkyRecapture=*/(BlendDuration <= KINDA_SMALL_NUMBER));
+	ApplyBlend(1.0f, /*bForceSkyRecapture=*/true);
 	if (PostVolume != nullptr)
 	{
 		PostVolume->Settings = Target.PostProcess;
@@ -866,6 +988,10 @@ void AUSCWeatherDirector::FinishBlend()
 	}
 	Incoming->BlendWeight = 0.0f;
 	bBlending = false;
+	if (FMath::Abs(Target.ExposureEV100 - Source.ExposureEV100) >= 3.0f || Source.bAtmosphereSunLight != Target.bAtmosphereSunLight)
+	{
+		TriggerLightingFlush(this, GetWorld(), SkyLight);
+	}
 	if (!Queued.IsNone())
 	{
 		const FName Next = Queued;
@@ -952,6 +1078,9 @@ void AUSCWeatherDirector::Tick(float DeltaSeconds)
 
 	if (bBlending && !bDynamicTimeOfDay)
 	{
+		const float PrevAlpha = (BlendDuration > KINDA_SMALL_NUMBER)
+			? FMath::SmoothStep(0.0f, 1.0f, BlendElapsed / BlendDuration)
+			: 1.0f;
 		BlendElapsed += DeltaSeconds;
 		if (BlendElapsed >= BlendDuration)
 		{
@@ -959,7 +1088,15 @@ void AUSCWeatherDirector::Tick(float DeltaSeconds)
 		}
 		else
 		{
-			ApplyBlend(FMath::SmoothStep(0.0f, 1.0f, BlendElapsed / BlendDuration), /*bForceSkyRecapture=*/false);
+			const float NewAlpha = FMath::SmoothStep(0.0f, 1.0f, BlendElapsed / BlendDuration);
+			const bool bCrossedMidpoint = (PrevAlpha < 0.5f && NewAlpha >= 0.5f);
+			const bool bBigLightingShift = (FMath::Abs(Target.ExposureEV100 - Source.ExposureEV100) >= 3.0f)
+				|| (Source.bAtmosphereSunLight != Target.bAtmosphereSunLight);
+			ApplyBlend(NewAlpha, /*bForceSkyRecapture=*/(bCrossedMidpoint && bBigLightingShift));
+			if (bCrossedMidpoint && bBigLightingShift)
+			{
+				TriggerLightingFlush(this, GetWorld(), SkyLight);
+			}
 		}
 	}
 
@@ -967,6 +1104,8 @@ void AUSCWeatherDirector::Tick(float DeltaSeconds)
 	{
 		UpdateCelestialSystem(DeltaSeconds, /*bForceSkyRecapture=*/false);
 	}
+
+	StepLightingFlush(this, GetWorld(), SkyLight);
 
 	const bool bOverrideChanged = (LastWindOverrideSeq != GWindOverrideSeq);
 	LastWindOverrideSeq = GWindOverrideSeq;

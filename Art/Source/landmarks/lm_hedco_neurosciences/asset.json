@@ -1,0 +1,181 @@
+{
+  "asset_id": "lm_hedco_neurosciences",
+  "kind": "landmark",
+  "title": "Hedco Neurosciences Building (HNB, 26.29 m Ribbed Corner Tower, P2 Horizon)",
+  "status": "wip",
+  "source": {
+    "blend_file": "lm_hedco_neurosciences.blend",
+    "collection": "EXPORT_lm_hedco_neurosciences",
+    "generator": "Tools/blender/make_building.py",
+    "parameters": {
+      "anchor": [
+        65.921,
+        48.031
+      ],
+      "heading_deg": 118.74,
+      "parts": [
+        {
+          "id": "hedco_neurosciences_main",
+          "z_m": [
+            0.0,
+            26.29
+          ],
+          "levels": 5,
+          "parapet_m": 24.3,
+          "peak_m": 26.29,
+          "bays_per_side": 6,
+          "bay_width_m": 3.16,
+          "floor_height_m": 4.5
+        }
+      ]
+    },
+    "mesh_statistics": {
+      "triangles": 5536,
+      "triangles_per_slot": {
+        "HNBBrick": 828,
+        "HNBBrickRecess": 96,
+        "HNBStoneTrim": 1272,
+        "HNBWindowFrame": 3036,
+        "HNBLouverDark": 24,
+        "HNBRoofMembrane": 40,
+        "HNBWindowGlass": 240
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "map",
+      "source": "OpenStreetMap way/406923898 (28-vertex symmetric 4-corner-tower footprint, centroid (65.921, 48.031), heading 118.740 deg) + LA County LARIAC6 BLD_ID 474438830040 (86.26 ft = 26.29 m)",
+      "license": "ODbL / Public Domain",
+      "date": "2026-12-02",
+      "notes": "5 层方形主体（29.4 x 29.9 m，檐口 24.30 m）配四角 45° 斜转凸出竖肋红陶砖角塔（顶高 26.29 m），1988 年 Grillias, Pirc, Rossier, Alves 设计；严格贴合 OSM 28 顶点轮廓，全落地边界避让人行道 0.45 m 净空。"
+    },
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.vivian-hall.md (§8) + E:/USCViterbiData/refs/equad/plaza/{equad_nw_terrace_01,equad_dusk_biegler_02}.jpg + E:/USCViterbiData/refs/equad/buildings/vivian_hall/09_vivian_precast_screen_detail_2007.jpg",
+      "license": "CC BY-SA 4.0 / USC Public Press",
+      "date": "2026-12-02",
+      "notes": "核验自 NW Terrace 与 Biegler/Vivian 缝隙露出的标志性特征：暖红陶砖墙（#B0654C）、45° 西南角塔高出檐口的竖向密排锯齿砖肋与阶梯塔冠、深凹横向长条暗窗（RoomWidth=3.16 m, RoomHeight=4.50 m）配浅米白石材窗台/过梁横线条，以及屋顶退缩设备间。"
+    }
+  ],
+  "dimensions_m": {
+    "east": 36.9393,
+    "north": 36.9393,
+    "up": 26.29,
+    "basis": "map",
+    "evidence": "由 LA County LARIAC6 (26.29 m)、OSM way/406923898 四角斜塔轮廓及 equad_dusk_biegler_02 / 09_vivian_precast_screen_detail 实拍交叉标定。"
+  },
+  "origin": {
+    "rule": "footprint_centroid_ground",
+    "notes": "原点位于 bld.equad.hedco-neurosciences OSM 多边形形心 (65.921, 48.031) 落地 z=0；+X 朝东偏南 (118.740°)，-X/-Y 朝西南 eQuad 方向（西南 45° 竖肋砖角塔正对广场与 Biegler/Vivian 缝隙）。"
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "HNBBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_hedco_neurosciences/HNBBrick",
+      "rgba": [
+        0.43,
+        0.135,
+        0.075,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "HNBBrickRecess",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_hedco_neurosciences/HNBBrickRecess",
+      "rgba": [
+        0.29,
+        0.09,
+        0.052,
+        1.0
+      ],
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "HNBStoneTrim",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_hedco_neurosciences/HNBStoneTrim",
+      "rgba": [
+        0.72,
+        0.67,
+        0.58,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "HNBWindowFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_hedco_neurosciences/HNBWindowFrame",
+      "rgba": [
+        0.05,
+        0.048,
+        0.045,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.45
+    },
+    {
+      "slot": 4,
+      "name": "HNBLouverDark",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_hedco_neurosciences/HNBLouverDark",
+      "rgba": [
+        0.09,
+        0.09,
+        0.095,
+        1.0
+      ],
+      "roughness": 0.55,
+      "metallic": 0.3
+    },
+    {
+      "slot": 5,
+      "name": "HNBRoofMembrane",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_hedco_neurosciences/HNBRoofMembrane",
+      "rgba": [
+        0.22,
+        0.21,
+        0.2,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0
+    },
+    {
+      "slot": 6,
+      "name": "HNBWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_hedco_neurosciences/HNBWindowGlass",
+      "rgba": [
+        0.04,
+        0.055,
+        0.075,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/landmarks/lm_hedco_neurosciences/lm_hedco_neurosciences.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/landmarks/lm_hedco_neurosciences",
+    "asset_name": "SM_LM_HedcoNeurosciences",
+    "nanite": true
+  },
+  "entity_ids": [
+    "bld.equad.hedco-neurosciences"
+  ]
+}

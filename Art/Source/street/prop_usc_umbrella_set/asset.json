@@ -1,0 +1,122 @@
+{
+  "asset_id": "prop_usc_umbrella_set",
+  "kind": "street",
+  "title": "USC eQuad Cardinal Red 8-Rib Umbrella, Square Travertine Pedestal Table & 4 Espresso Woven Stacking Armchairs",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_umbrella_set.blend",
+    "collection": "EXPORT_prop_usc_umbrella_set",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "umbrella_diameter_m": 2.75,
+      "canopy_height_m": [
+        2.095,
+        2.69
+      ],
+      "table_size_m": [
+        0.92,
+        0.92,
+        0.74
+      ],
+      "chair_count": 4
+    },
+    "mesh_statistics": {
+      "vertices": 2920,
+      "triangles": 5372,
+      "triangles_per_slot": {
+        "UmbrellaCardinalFabric": 960,
+        "FurnitureDarkMetal": 2688,
+        "TableWarmWood": 124,
+        "ChairWovenDark": 1600
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (media_1796194862127_b26279cc.jpg, step_19_shot_1.png, equad_overview_01.jpg)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "2.75 m USC Cardinal Red matte 8-rib octagonal market umbrella with vented wind cap, square 0.92x0.92 m light warm travertine-stone top (4 cm thick, Z=0.74 m) on single square dark central pedestal & flat 0.56x0.56 m steel base plate, surrounded by 4 sleek dark espresso-black woven stacking armchairs with natural +/-5 deg rotation jitter."
+    }
+  ],
+  "dimensions_m": {
+    "east": 2.5477,
+    "north": 2.5477,
+    "up": 2.658,
+    "basis": "photo",
+    "evidence": "Verified from Google Photo 1 (media_1796194862127), step_19_shot_1.png, equad_overview_01/02/03.jpg."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "UmbrellaCardinalFabric",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_umbrella_set/UmbrellaCardinalFabric",
+      "rgba": [
+        0.46,
+        0.014,
+        0.028,
+        1.0
+      ],
+      "roughness": 0.84,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "FurnitureDarkMetal",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_umbrella_set/FurnitureDarkMetal",
+      "rgba": [
+        0.036,
+        0.038,
+        0.042,
+        1.0
+      ],
+      "roughness": 0.36,
+      "metallic": 0.72
+    },
+    {
+      "slot": 2,
+      "name": "TableWarmWood",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_umbrella_set/TableWarmWood",
+      "rgba": [
+        0.58,
+        0.5,
+        0.39,
+        1.0
+      ],
+      "roughness": 0.52,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "ChairWovenDark",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_umbrella_set/ChairWovenDark",
+      "rgba": [
+        0.018,
+        0.013,
+        0.01,
+        1.0
+      ],
+      "roughness": 0.66,
+      "metallic": 0.02
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_umbrella_set/prop_usc_umbrella_set.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_umbrella_set",
+    "asset_name": "SM_USCUmbrellaSet",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

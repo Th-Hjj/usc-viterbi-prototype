@@ -1,0 +1,180 @@
+{
+  "asset_id": "lm_seeley_mudd",
+  "kind": "landmark",
+  "title": "Seeley G. Mudd Building (SGM, 51.1 m Skyline Tower, P2 Horizon)",
+  "status": "wip",
+  "source": {
+    "blend_file": "lm_seeley_mudd.blend",
+    "collection": "EXPORT_lm_seeley_mudd",
+    "generator": "Tools/blender/make_building.py",
+    "parameters": {
+      "anchor": [
+        -34.457,
+        130.709
+      ],
+      "heading_deg": 118.072,
+      "parts": [
+        {
+          "id": "seeley_mudd_main",
+          "z_m": [
+            0.0,
+            51.1
+          ],
+          "podium_m": 9.2,
+          "tower_floors_above_podium": 9,
+          "floor_height_m": 4.05,
+          "bay_width_m": 2.656,
+          "peak_m": 51.1
+        }
+      ]
+    },
+    "mesh_statistics": {
+      "triangles": 9718,
+      "triangles_per_slot": {
+        "SGMConcreteWhite": 1536,
+        "SGMBrick": 468,
+        "SGMBrickDark": 348,
+        "SGMWindowFrame": 6576,
+        "SGMLouverDark": 108,
+        "SGMRoofMembrane": 132,
+        "SGMWindowGlass": 550
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "map",
+      "source": "OpenStreetMap way/406923936 (44-vertex footprint, centroid (-34.457, 130.709), heading 118.072 deg) + LA County LARIAC6 BLD_ID 474085830308 (height = 51.1 m)",
+      "license": "ODbL / Public Domain",
+      "date": "2026-12-02",
+      "notes": "总高 51.10 m（eQuad 西北天际线最高点）；严格贴合 OSM 44 顶点落地轮廓：南侧 2 层红砖礼堂裙房（SGM 123/124，9.2 m）+ 中西核心 10 层高塔（29.65 x 26.98 m，51.10 m）+ 北侧 2-3 层低矮实验翼（11.2 m），与实景照透视和蓝天空隙完全一致。"
+    },
+    {
+      "type": "photo",
+      "source": "E:/USCViterbiData/refs/equad/plaza/equad_fountain_01.jpg + E:/USCViterbiData/refs/equad/buildings/olin_hall/{ohe_12_viterbi_2022_east_fountain,ohe_13_flickr_simarch_dusk_east}.jpg",
+      "license": "CC BY-SA 4.0 / USC Public Press",
+      "date": "2026-12-02",
+      "notes": "核验高塔特征：四角厚重红陶砖竖向端塔（#A85A44，带水平伸缩缝与顶压顶）夹持浅米白混凝土宽水平层间带（#DDD6C8）与深凹连续暗色长条窗带（RoomWidth=2.656 m, RoomHeight=4.05 m），顶部 5.0 m 厚白色混凝土设备冠与退缩屋顶机房屏风。"
+    }
+  ],
+  "dimensions_m": {
+    "east": 53.85,
+    "north": 85.26,
+    "up": 51.1,
+    "basis": "map",
+    "evidence": "由 LA County LARIAC6 (51.1 m)、OSM way/406923936 轮廓及 equad_fountain_01 / ohe_12 / ohe_13 三视角实拍透视标定。"
+  },
+  "origin": {
+    "rule": "footprint_centroid_ground",
+    "notes": "原点位于 bld.equad.seeley-mudd-building OSM 多边形形心 (-34.457, 130.709) 落地 z=0；+X 朝东偏南沿 Downey Way (118.072°)，-Y 朝南偏西正对 Downey Way 与 eQuad 喷泉主视面，+Y 朝北偏东，-X 朝西偏北 McClintock Ave。"
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "SGMConcreteWhite",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seeley_mudd/SGMConcreteWhite",
+      "rgba": [
+        0.74,
+        0.7,
+        0.62,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "SGMBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seeley_mudd/SGMBrick",
+      "rgba": [
+        0.39,
+        0.12,
+        0.068,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "SGMBrickDark",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seeley_mudd/SGMBrickDark",
+      "rgba": [
+        0.26,
+        0.088,
+        0.052,
+        1.0
+      ],
+      "roughness": 0.82,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "SGMWindowFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seeley_mudd/SGMWindowFrame",
+      "rgba": [
+        0.05,
+        0.048,
+        0.045,
+        1.0
+      ],
+      "roughness": 0.42,
+      "metallic": 0.45
+    },
+    {
+      "slot": 4,
+      "name": "SGMLouverDark",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seeley_mudd/SGMLouverDark",
+      "rgba": [
+        0.09,
+        0.09,
+        0.095,
+        1.0
+      ],
+      "roughness": 0.55,
+      "metallic": 0.3
+    },
+    {
+      "slot": 5,
+      "name": "SGMRoofMembrane",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seeley_mudd/SGMRoofMembrane",
+      "rgba": [
+        0.22,
+        0.21,
+        0.2,
+        1.0
+      ],
+      "roughness": 0.88,
+      "metallic": 0.0
+    },
+    {
+      "slot": 6,
+      "name": "SGMWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_seeley_mudd/SGMWindowGlass",
+      "rgba": [
+        0.04,
+        0.055,
+        0.075,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/landmarks/lm_seeley_mudd/lm_seeley_mudd.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/landmarks/lm_seeley_mudd",
+    "asset_name": "SM_LM_SeeleyMudd",
+    "nanite": true
+  },
+  "entity_ids": [
+    "bld.equad.seeley-mudd-building"
+  ]
+}

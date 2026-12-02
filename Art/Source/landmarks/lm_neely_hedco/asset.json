@@ -1,0 +1,376 @@
+{
+  "asset_id": "lm_neely_hedco",
+  "kind": "landmark",
+  "title": "HEDCO Chemical Engineering Building (1982) + Jerry & Nancy Neely Petroleum Engineering Building (1958)",
+  "status": "wip",
+  "source": {
+    "blend_file": "lm_neely_hedco.blend",
+    "collection": "EXPORT_lm_neely_hedco",
+    "generator": "Tools/blender/make_building.py",
+    "parameters": {
+      "anchor": [
+        -30.548,
+        -16.631
+      ],
+      "heading_deg": 118.0,
+      "parts": [
+        {
+          "id": "hedco_west_wing",
+          "z_m": [
+            0.0,
+            14.05
+          ],
+          "tower_peak_m": 15.85,
+          "floor_heights_m": [
+            4.5,
+            4.32,
+            4.32
+          ],
+          "window_grid_m": [
+            2.49,
+            4.32
+          ]
+        },
+        {
+          "id": "neely_pce_east_wing",
+          "z_m": [
+            0.0,
+            14.2
+          ],
+          "east_tower_peak_m": 16.92,
+          "bays_north": 9,
+          "bays_south": 7,
+          "bay_width_m": 4.3733,
+          "floor_heights_m": [
+            4.24,
+            4.24,
+            4.24
+          ],
+          "window_grid_m": [
+            4.3733,
+            4.24
+          ]
+        }
+      ]
+    },
+    "mesh_statistics": {
+      "triangles": 61360,
+      "triangles_per_slot": {
+        "HedcoRedBrick": 144,
+        "HedcoCreamConcrete": 900,
+        "HedcoAluminumLouver": 2160,
+        "HedcoBronzeFrame": 4992,
+        "HedcoWindowGlass": 100,
+        "PceCreamConcrete": 2900,
+        "PceTowerBrick": 72,
+        "PceAluminumFrame": 9852,
+        "PceWindowGlass": 126,
+        "PceFrostedStairGlass": 10,
+        "NeelyHedcoClearGlass": 8,
+        "NeelyHedcoBronzeSign": 37616,
+        "NeelyHedcoStepsConcrete": 552,
+        "NeelyHedcoRoofMembrane": 96,
+        "NeelyHedcoMechMetal": 836,
+        "NeelyHedcoLobbyWall": 240,
+        "NeelyHedcoLobbyWood": 444,
+        "NeelyHedcoFixtureGlow": 240,
+        "NeelyHedcoLobbyGlow": 72
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "map",
+      "source": "OpenStreetMap way/406923913 + LA County LARIAC6 (2020) BLD_ID 474208829793 (55.52 ft = 16.92 m, footprint area 1170.69 m2)",
+      "license": "ODbL / Public Domain",
+      "date": "2026-12-01",
+      "notes": "Merged 36-vertex footprint (69.54 m x 24.25 m along 118.000 deg ESE) cleanly partitioned at u=-33.1 (local X=-14.02) into 1982 HEDCO West Wing (19.33 m x 24.24 m), recessed 3.87 m connecting neck, and 1958 Neely PCE East Wing (46.34 m x 17.15 m) with East brick stair tower reaching 16.92 m."
+    },
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/bld.equad.neely-petroleum.md (8 verified photos in E:/USCViterbiData/refs/equad/buildings/neely_petroleum/ + equad_overview_02.jpg)",
+      "license": "USC Public Press / CC BY / Public Record (LA City FEIR DPR-523)",
+      "date": "2026-12-01",
+      "notes": "HEDCO: 4 projecting red-brick corner towers rising 1.80 m above cream concrete roof fascia, 3-story recessed dark bronze ribbon windows, 5 horizontal brushed-aluminum sun-shading louver blades per floor, reentrant corner vertical cream window slots, NW recessed glazed corner/North lobby, and 3D bronze signage. PCE: 9-bay warm cream precast concrete frame with 5x4 anodized aluminum windows, shaded North eQuad ground colonnade + central glazed portal foyer, West open 3-story exterior stair loggia, and East/SE red-brick + vertical glass stair tower with 923 entrance."
+    }
+  ],
+  "dimensions_m": {
+    "east": 69.65,
+    "north": 24.28,
+    "up": 16.92,
+    "basis": "map",
+    "evidence": "Calibrated against OSM way/406923913 36-vertex outline, LA County LARIAC6 2020 LiDAR peak (16.92 m), and 9 multi-angle reference photographs."
+  },
+  "origin": {
+    "rule": "footprint_centroid_ground",
+    "notes": "Origin at OSM polygon centroid (-30.548, -16.631) grounded at z=0; +X points ESE (118.000 deg) from HEDCO toward Neely PCE & Vivian Hall; +Y points NNE (28.000 deg) toward eQuad Cascading Fountain & Central Lawn; -Y faces Bloom Walk & Seaver Science Center."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "HedcoRedBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/HedcoRedBrick",
+      "rgba": [
+        0.34,
+        0.105,
+        0.058,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "HedcoCreamConcrete",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/HedcoCreamConcrete",
+      "rgba": [
+        0.72,
+        0.68,
+        0.58,
+        1.0
+      ],
+      "roughness": 0.76,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "HedcoAluminumLouver",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/HedcoAluminumLouver",
+      "rgba": [
+        0.46,
+        0.46,
+        0.43,
+        1.0
+      ],
+      "roughness": 0.36,
+      "metallic": 0.78
+    },
+    {
+      "slot": 3,
+      "name": "HedcoBronzeFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/HedcoBronzeFrame",
+      "rgba": [
+        0.048,
+        0.042,
+        0.038,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.62
+    },
+    {
+      "slot": 4,
+      "name": "HedcoWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/HedcoWindowGlass",
+      "rgba": [
+        0.028,
+        0.04,
+        0.048,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    },
+    {
+      "slot": 5,
+      "name": "PceCreamConcrete",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/PceCreamConcrete",
+      "rgba": [
+        0.67,
+        0.65,
+        0.6,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 6,
+      "name": "PceTowerBrick",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/PceTowerBrick",
+      "rgba": [
+        0.24,
+        0.072,
+        0.044,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 7,
+      "name": "PceAluminumFrame",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/PceAluminumFrame",
+      "rgba": [
+        0.49,
+        0.51,
+        0.54,
+        1.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.82
+    },
+    {
+      "slot": 8,
+      "name": "PceWindowGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/PceWindowGlass",
+      "rgba": [
+        0.04,
+        0.052,
+        0.06,
+        1.0
+      ],
+      "roughness": 0.05,
+      "metallic": 0.08
+    },
+    {
+      "slot": 9,
+      "name": "PceFrostedStairGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/PceFrostedStairGlass",
+      "rgba": [
+        0.5,
+        0.55,
+        0.57,
+        1.0
+      ],
+      "roughness": 0.24,
+      "metallic": 0.05
+    },
+    {
+      "slot": 10,
+      "name": "NeelyHedcoClearGlass",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/NeelyHedcoClearGlass",
+      "rgba": [
+        0.12,
+        0.16,
+        0.19,
+        1.0
+      ],
+      "roughness": 0.04,
+      "metallic": 0.0
+    },
+    {
+      "slot": 11,
+      "name": "NeelyHedcoBronzeSign",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/NeelyHedcoBronzeSign",
+      "rgba": [
+        0.14,
+        0.085,
+        0.042,
+        1.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.86
+    },
+    {
+      "slot": 12,
+      "name": "NeelyHedcoStepsConcrete",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/NeelyHedcoStepsConcrete",
+      "rgba": [
+        0.34,
+        0.32,
+        0.29,
+        1.0
+      ],
+      "roughness": 0.76,
+      "metallic": 0.0
+    },
+    {
+      "slot": 13,
+      "name": "NeelyHedcoRoofMembrane",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/NeelyHedcoRoofMembrane",
+      "rgba": [
+        0.5,
+        0.51,
+        0.48,
+        1.0
+      ],
+      "roughness": 0.86,
+      "metallic": 0.0
+    },
+    {
+      "slot": 14,
+      "name": "NeelyHedcoMechMetal",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/NeelyHedcoMechMetal",
+      "rgba": [
+        0.21,
+        0.23,
+        0.24,
+        1.0
+      ],
+      "roughness": 0.52,
+      "metallic": 0.55
+    },
+    {
+      "slot": 15,
+      "name": "NeelyHedcoLobbyWall",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/NeelyHedcoLobbyWall",
+      "rgba": [
+        0.64,
+        0.57,
+        0.46,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.0
+    },
+    {
+      "slot": 16,
+      "name": "NeelyHedcoLobbyWood",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/NeelyHedcoLobbyWood",
+      "rgba": [
+        0.11,
+        0.048,
+        0.02,
+        1.0
+      ],
+      "roughness": 0.48,
+      "metallic": 0.0
+    },
+    {
+      "slot": 17,
+      "name": "NeelyHedcoFixtureGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/NeelyHedcoFixtureGlow",
+      "rgba": [
+        1.0,
+        0.8,
+        0.52,
+        1.0
+      ],
+      "roughness": 0.3,
+      "metallic": 0.0
+    },
+    {
+      "slot": 18,
+      "name": "NeelyHedcoLobbyGlow",
+      "ue_material": "/Game/USC/Assets/landmarks/lm_neely_hedco/NeelyHedcoLobbyGlow",
+      "rgba": [
+        1.0,
+        0.85,
+        0.6,
+        1.0
+      ],
+      "roughness": 0.32,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/landmarks/lm_neely_hedco/lm_neely_hedco.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/landmarks/lm_neely_hedco",
+    "asset_name": "SM_LM_NeelyHedco",
+    "nanite": true,
+    "split_translucency": [
+      "NeelyHedcoClearGlass"
+    ]
+  },
+  "entity_ids": [
+    "bld.equad.neely-petroleum"
+  ]
+}

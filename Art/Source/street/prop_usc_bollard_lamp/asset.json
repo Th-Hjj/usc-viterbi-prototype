@@ -1,0 +1,89 @@
+{
+  "asset_id": "prop_usc_bollard_lamp",
+  "kind": "street",
+  "title": "USC Modern Square-Head Architectural Pole Lamp",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_bollard_lamp.blend",
+    "collection": "EXPORT_prop_usc_bollard_lamp",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "height_m": 3.05,
+      "mast_width_m": 0.14,
+      "lantern_z_m": [
+        2.6,
+        2.98
+      ]
+    },
+    "mesh_statistics": {
+      "vertices": 1808,
+      "triangles": 3432,
+      "triangles_per_slot": {
+        "BollardPoleMetal": 2588,
+        "PlazaGlow": 844
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (equad_dusk_biegler_02.jpg)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "3.05 m modern square black/dark-bronze architectural pole lamp (14x14 cm mast) with stepped anchor-bolt base, 4-sided frosted glass lantern head (PlazaGlow) at Z=2.60-2.98 m, slim corner mullions, and crisp overhanging square cap."
+    }
+  ],
+  "dimensions_m": {
+    "east": 0.26,
+    "north": 0.26,
+    "up": 3.05,
+    "basis": "photo",
+    "evidence": "Verified from equad_dusk_biegler_02.jpg along Downey Way NW terrace edge (plaza_layout.md §3.6)."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "BollardPoleMetal",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_bollard_lamp/BollardPoleMetal",
+      "rgba": [
+        0.048,
+        0.046,
+        0.045,
+        1.0
+      ],
+      "roughness": 0.36,
+      "metallic": 0.58
+    },
+    {
+      "slot": 1,
+      "name": "PlazaGlow",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_bollard_lamp/PlazaGlow",
+      "rgba": [
+        1.0,
+        0.84,
+        0.58,
+        1.0
+      ],
+      "roughness": 0.22,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_bollard_lamp/prop_usc_bollard_lamp.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_bollard_lamp",
+    "asset_name": "SM_USCBollardLamp",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

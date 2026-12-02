@@ -1,0 +1,74 @@
+{
+  "asset_id": "prop_usc_cs138_bench",
+  "kind": "street",
+  "title": "USC Victor Stanley Classic Series CS-138 6-ft Backed Contoured Steel Bench",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_cs138_bench.blend",
+    "collection": "EXPORT_prop_usc_cs138_bench",
+    "generator": "Tools/blender/make_equad_furniture_and_trees.py",
+    "parameters": {
+      "length_m": 1.83,
+      "depth_m": 0.65,
+      "height_m": 0.8,
+      "seat_height_m": 0.44,
+      "slat_count": 12
+    },
+    "mesh_statistics": {
+      "vertices": 1740,
+      "triangles": 3324,
+      "triangles_per_slot": {
+        "BenchTavernGreen": 3324
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Data/City/raw/research/equad_2026-11/plaza_layout.md (lawn_left_bench.jpg, lawn_right_bench.jpg)",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "Official USC 6-ft Victor Stanley Classic CS-138 backed bench (1.83 m long x 0.65 m deep x 0.80 m tall, seat Z=0.44 m) with two heavy sculpted cast ductile-iron side frames, curved loop armrests, flared bolt-down foot pads, center spine brace, and 12 horizontal contoured steel bars finished in USC Tavern Green (#1E2C24)."
+    }
+  ],
+  "dimensions_m": {
+    "east": 0.648,
+    "north": 1.83,
+    "up": 0.7933,
+    "basis": "photo",
+    "evidence": "Verified from lawn_left_bench.jpg, lawn_right_bench.jpg, and official USC Victor Stanley CS-138 6-ft specification."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY at Z = 0.000 m; +X is front."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "BenchTavernGreen",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_cs138_bench/BenchTavernGreen",
+      "rgba": [
+        0.022,
+        0.046,
+        0.03,
+        1.0
+      ],
+      "roughness": 0.36,
+      "metallic": 0.58
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_cs138_bench/prop_usc_cs138_bench.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_cs138_bench",
+    "asset_name": "SM_USCCS138Bench",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

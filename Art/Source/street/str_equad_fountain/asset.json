@@ -1,0 +1,164 @@
+{
+  "asset_id": "str_equad_fountain",
+  "kind": "structure",
+  "title": "Epstein Family Engineering Plaza Stepped Cascading Fountain",
+  "status": "wip",
+  "source": {
+    "blend_file": "str_equad_fountain.blend",
+    "collection": "EXPORT_str_equad_fountain",
+    "generator": "Tools/blender/make_equad_hero_props.py",
+    "parameters": {
+      "asset": "str_equad_fountain"
+    },
+    "mesh_statistics": {
+      "vertices": 16936,
+      "triangles": 27640,
+      "triangles_per_slot": {
+        "FountainConcrete": 252,
+        "FountainWetStone": 1196,
+        "FountainBasinFloor": 1048,
+        "FountainWater": 9660,
+        "FountainFoamWater": 12408,
+        "FountainNozzleMetal": 2908,
+        "FountainLampGlow": 168
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "gsv6_fountain_closeup.jpg, ohe12_fountain_closeup.jpg, step_19_shot_3.png, William Schwerin GSV 2016-06 (USC Viterbi Epstein Plaza)",
+      "license": "USC Viterbi Public Press / Reference Only",
+      "date": "2026-12-02",
+      "notes": "10.40 m x 10.40 m square precast concrete curb (0.34 m wide, 0.20 m tall), dark river-pebble basin floor (Z=0.04 m) + flush 1.20 m West corner pump pad, main water sheet at Z=0.14 m, exact 2-fold 180-deg symmetric cantilevered mossy-ochre stone slabs over 0.50 m inset dark pedestals, continuous parabolic translucent waterfall curtains (u=length_m, v=0..1), razor-thin wavy impact foam bands, 18 (2 x 3x3, spacing 0.54 m) soft rounded bubbling jets (v=0..1) on flush stainless nozzles, and hidden slim recessed under-slab LED light bars."
+    },
+    {
+      "type": "map",
+      "source": "Data/City/normalized/equad/attributes.json plaza.fountain + Data/City/raw/research/equad_2026-11/plaza_layout.md §3.2",
+      "license": "Project Data",
+      "date": "2026-12-01",
+      "notes": "Center (-40.5, 23.0), outer_size_m=10.40, aligned to 118.13 deg campus axis."
+    }
+  ],
+  "dimensions_m": {
+    "east": 10.4,
+    "north": 10.4,
+    "up": 1.604,
+    "basis": "photo",
+    "evidence": "10.40 x 10.40 m footprint from attributes.json & Esri Zoom-20 imagery; 0.20 m curb, 0.88 m upper jet trays, and ~1.52 m peak bubbling jet crest verified from gsv6_fountain_closeup, ohe12_fountain_closeup & step_19_shot_3."
+  },
+  "origin": {
+    "rule": "center_ground",
+    "notes": "Origin at square fountain basin center flush at z=0.00 m; +X aligns with quad ESE axis (118.13 deg); +Y aligns with quad NNE axis (28.13 deg)."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "FountainConcrete",
+      "ue_material": "/Game/USC/Assets/street/str_equad_fountain/FountainConcrete",
+      "rgba": [
+        0.58,
+        0.56,
+        0.52,
+        1.0
+      ],
+      "roughness": 0.72,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "FountainWetStone",
+      "ue_material": "/Game/USC/Assets/street/str_equad_fountain/FountainWetStone",
+      "rgba": [
+        0.24,
+        0.22,
+        0.14,
+        1.0
+      ],
+      "roughness": 0.34,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "FountainBasinFloor",
+      "ue_material": "/Game/USC/Assets/street/str_equad_fountain/FountainBasinFloor",
+      "rgba": [
+        0.09,
+        0.105,
+        0.095,
+        1.0
+      ],
+      "roughness": 0.28,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "FountainWater",
+      "ue_material": "/Game/USC/Assets/street/str_equad_fountain/FountainWater",
+      "rgba": [
+        0.14,
+        0.28,
+        0.3,
+        1.0
+      ],
+      "roughness": 0.04,
+      "metallic": 0.0
+    },
+    {
+      "slot": 4,
+      "name": "FountainFoamWater",
+      "ue_material": "/Game/USC/Assets/street/str_equad_fountain/FountainFoamWater",
+      "rgba": [
+        0.86,
+        0.91,
+        0.94,
+        1.0
+      ],
+      "roughness": 0.25,
+      "metallic": 0.0
+    },
+    {
+      "slot": 5,
+      "name": "FountainNozzleMetal",
+      "ue_material": "/Game/USC/Assets/street/str_equad_fountain/FountainNozzleMetal",
+      "rgba": [
+        0.56,
+        0.58,
+        0.6,
+        1.0
+      ],
+      "roughness": 0.26,
+      "metallic": 0.88
+    },
+    {
+      "slot": 6,
+      "name": "FountainLampGlow",
+      "ue_material": "/Game/USC/Assets/street/str_equad_fountain/FountainLampGlow",
+      "rgba": [
+        1.0,
+        0.82,
+        0.56,
+        1.0
+      ],
+      "roughness": 0.15,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/str_equad_fountain/str_equad_fountain.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/str_equad_fountain",
+    "asset_name": "SM_EquadFountain",
+    "nanite": true,
+    "split_translucency": [
+      "FountainWater",
+      "FountainFoamWater"
+    ]
+  }
+}

@@ -1,0 +1,751 @@
+{
+  "_comment": "USC Viterbi eQuad 照片级精装广场数据驱动摆放（零路中树、3组喷泉编藤单人休闲对、西北吧台+高脚椅、5座低缘黄杨篱+悬挑坐凳花池、11组疏朗红伞、7张CS-138墨绿带靠背长椅、NSDC-36圆筒垃圾桶、归位橡果灯与零占位楼绿幕围合）。",
+  "kinds": {
+    "str_equad_fountain": {
+      "asset": "Art/Source/street/str_equad_fountain/asset.json",
+      "replaces_fountain_placeholder": true,
+      "instances": [
+        [
+          -40.5,
+          23.0,
+          118.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "Epstein Plaza 阶梯跌水喷泉 (10.4x10.4 m)，精确替代 blk_equad 占位喷泉并承载实时流水/涌泉与 Niagara 喷雾动效。"
+    },
+    "prop_equad_linear_planter": {
+      "asset": "Art/Source/street/prop_equad_linear_planter/asset.json",
+      "replaces_planter_placeholders": true,
+      "instances": [
+        [
+          -47.069,
+          26.072,
+          118.13,
+          0.9,
+          0.0
+        ],
+        [
+          -27.238,
+          21.593,
+          208.13,
+          0.9,
+          0.0
+        ],
+        [
+          -33.558,
+          8.076,
+          28.13,
+          0.95,
+          0.0
+        ],
+        [
+          -51.547,
+          42.301,
+          208.13,
+          0.85,
+          0.0
+        ],
+        [
+          -36.202,
+          34.097,
+          208.13,
+          0.92,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "5 座紧凑低缘黄杨篱+悬挑混凝土坐凳花池 (5.6 m)，围合喷泉西/东北/东南及西北红砖-混凝土拼缝 (Google Photos 4/5/6)。"
+    },
+    "prop_usc_patio_bar": {
+      "asset": "Art/Source/street/prop_usc_patio_bar/asset.json",
+      "instances": [
+        [
+          -49.849,
+          52.052,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -46.359,
+          58.578,
+          118.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "西北露台靠 Olin 侧 12 m 现浇混凝土高吧台墙 + 10 把黑色高脚吧台椅 (ohe_10_viterbi_patio_2023.jpg)。"
+    },
+    "prop_usc_lounge_chair_pair": {
+      "asset": "Art/Source/street/prop_usc_lounge_chair_pair/asset.json",
+      "instances": [
+        [
+          -32.487,
+          19.41,
+          298.13,
+          1.0,
+          0.0
+        ],
+        [
+          -34.185,
+          16.235,
+          298.13,
+          1.0,
+          0.0
+        ],
+        [
+          -33.801,
+          11.438,
+          28.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "3 组深棕编藤宽扶手 + 焦糖厚垫单人户外休闲椅对，紧贴喷泉东缘与东南缘 (ohe_12, step_19_shot_3, step_31_shot_2；西北露台零沙发)。"
+    },
+    "prop_tau_beta_pi_bent": {
+      "asset": "Art/Source/street/prop_tau_beta_pi_bent/asset.json",
+      "instances": [
+        [
+          13.023,
+          -6.396,
+          298.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "Tau Beta Pi 工程荣誉学会铜标，立于中央草坪东端中轴正对 Vivian Hall 底层柱廊 (equad_lawn_vivian_01.jpg)。"
+    },
+    "prop_graduates_sculpture": {
+      "asset": "Art/Source/street/prop_graduates_sculpture/asset.json",
+      "instances": [
+        [
+          -62.44,
+          -9.03,
+          253.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "Pascal '82 不锈钢双人雕塑 The Graduates，位于 HEDCO 西南角绿地 (equad_hedco_graduates_01.jpg)。"
+    },
+    "prop_armstrong_statue": {
+      "asset": "Art/Source/street/prop_armstrong_statue/asset.json",
+      "instances": [
+        [
+          2.72,
+          -15.062,
+          28.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "Jon Hair 2013 年作 8 英尺 Neil Armstrong 青铜像，位于中央草坪东南绿化带 u=9.5, v=-12.0 (Google Photo 3 & lawn_right_bench.jpg)。"
+    },
+    "prop_usc_umbrella_set": {
+      "asset": "Art/Source/street/prop_usc_umbrella_set/asset.json",
+      "instances": [
+        [
+          -49.378,
+          46.358,
+          122.13,
+          1.0,
+          0.0
+        ],
+        [
+          -46.926,
+          50.943,
+          115.13,
+          1.0,
+          0.0
+        ],
+        [
+          -44.474,
+          55.529,
+          123.13,
+          1.0,
+          0.0
+        ],
+        [
+          -42.117,
+          59.939,
+          114.13,
+          1.0,
+          0.0
+        ],
+        [
+          -29.503,
+          50.02,
+          113.13,
+          1.0,
+          0.0
+        ],
+        [
+          -32.615,
+          44.199,
+          121.13,
+          1.0,
+          0.0
+        ],
+        [
+          -35.255,
+          39.261,
+          114.13,
+          1.0,
+          0.0
+        ],
+        [
+          -23.33,
+          46.719,
+          122.13,
+          1.0,
+          0.0
+        ],
+        [
+          -26.442,
+          40.899,
+          115.13,
+          1.0,
+          0.0
+        ],
+        [
+          -29.082,
+          35.96,
+          123.13,
+          1.0,
+          0.0
+        ],
+        [
+          -41.628,
+          32.008,
+          114.13,
+          1.0,
+          0.0
+        ],
+        [
+          -36.677,
+          29.815,
+          123.13,
+          1.0,
+          0.0
+        ],
+        [
+          -45.656,
+          15.565,
+          115.13,
+          1.0,
+          0.0
+        ],
+        [
+          -40.8,
+          13.195,
+          122.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "11 组疏密自然排布的 USC 绯红八角遮阳伞餐桌椅：西北混凝土露台 5 组 + Olin 吧台前 2 组 + 喷泉西北角 2 组 + 喷泉南/西南 2 组 (Google Photos 1/2/5/6)。"
+    },
+    "prop_usc_acorn_lamp": {
+      "asset": "Art/Source/street/prop_usc_acorn_lamp/asset.json",
+      "instances": [
+        [
+          -40.632,
+          61.867,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -15.498,
+          48.429,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -48.723,
+          42.492,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -22.617,
+          30.236,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -37.75,
+          10.203,
+          208.13,
+          1.0,
+          0.0
+        ],
+        [
+          -5.019,
+          16.064,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          7.327,
+          9.463,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          19.498,
+          2.957,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -16.146,
+          -4.748,
+          208.13,
+          1.0,
+          0.0
+        ],
+        [
+          -3.8,
+          -11.349,
+          208.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "10 盏经典 USC 铸铁橡果灯柱，全部紧贴花池端角与草坪步道外沿（严格同步 attributes.json）。"
+    },
+    "prop_usc_acorn_lamp_banner": {
+      "asset": "Art/Source/street/prop_usc_acorn_lamp_banner/asset.json",
+      "instances": [
+        [
+          -31.461,
+          56.963,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -41.491,
+          38.626,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -62.714,
+          16.747,
+          208.13,
+          1.0,
+          0.0
+        ],
+        [
+          -16.925,
+          22.43,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -28.052,
+          1.617,
+          208.13,
+          1.0,
+          0.0
+        ],
+        [
+          8.37,
+          -17.856,
+          208.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "6 盏带 USC Viterbi 绯红金边双面竖幅的节点橡果灯柱，紧贴花池转角与入口边沿。"
+    },
+    "prop_usc_bollard_lamp": {
+      "asset": "Art/Source/street/prop_usc_bollard_lamp/asset.json",
+      "instances": [
+        [
+          -16.168,
+          43.571,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -14.565,
+          46.569,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -21.2,
+          52.611,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -29.137,
+          56.855,
+          118.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "4 盏现代黑色方形玻璃头灯柱，沿 Biegler 西北缘及 Downey Way 入口排布 (equad_dusk_biegler_02.jpg)。"
+    },
+    "prop_usc_bowl_planter": {
+      "asset": "Art/Source/street/prop_usc_bowl_planter/asset.json",
+      "instances": [
+        [
+          -41.329,
+          36.384,
+          118.1,
+          1.0,
+          0.0
+        ],
+        [
+          -39.258,
+          36.865,
+          155.1,
+          1.0,
+          0.0
+        ],
+        [
+          -31.862,
+          32.457,
+          192.1,
+          1.0,
+          0.0
+        ],
+        [
+          -48.016,
+          43.815,
+          229.1,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "5 座浅米白宽口浅碟碗形花盆，仅置于西北拼缝 3 处与西北西缘绿篱 2 处真实照位 (Google Photos 2 & 4)。"
+    },
+    "prop_usc_slat_bench": {
+      "asset": "Art/Source/street/prop_usc_slat_bench/asset.json",
+      "instances": [
+        [
+          34.494,
+          -6.535,
+          208.13,
+          1.0,
+          0.6
+        ],
+        [
+          24.593,
+          -25.055,
+          28.13,
+          1.0,
+          0.6
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "2 张黑色金属板条无靠背长凳，仅置于 Vivian Hall 底层柱廊平台 Z=0.60 (equad_vivian_pilotis_01.jpg)。"
+    },
+    "prop_usc_cs138_bench": {
+      "asset": "Art/Source/street/prop_usc_cs138_bench/asset.json",
+      "instances": [
+        [
+          -8.278,
+          16.332,
+          208.13,
+          1.0,
+          0.0
+        ],
+        [
+          -3.427,
+          13.739,
+          208.13,
+          1.0,
+          0.0
+        ],
+        [
+          8.478,
+          7.374,
+          208.13,
+          1.0,
+          0.0
+        ],
+        [
+          13.77,
+          4.545,
+          208.13,
+          1.0,
+          0.0
+        ],
+        [
+          -17.715,
+          -2.379,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -8.014,
+          -7.566,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -1.841,
+          -10.866,
+          28.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "7 张 USC 标准深墨绿 Tavern-Green 带靠背 CS-138 校园长椅，嵌于中央草坪南北窄步道外缘凹龛并面朝草坪 (lawn_left_bench.jpg / lawn_right_bench.jpg)。"
+    },
+    "prop_usc_dual_bin": {
+      "asset": "Art/Source/street/prop_usc_dual_bin/asset.json",
+      "instances": [
+        [
+          -19.257,
+          19.764,
+          298.13,
+          1.0,
+          0.0
+        ],
+        [
+          26.291,
+          -3.85,
+          208.13,
+          1.0,
+          0.6
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "2 组双联圆筒式 NSDC-36 垃圾/回收站：中央草坪西北角标志双桶 + Vivian 西柱廊平台。"
+    },
+    "prop_usc_single_bin": {
+      "asset": "Art/Source/street/prop_usc_single_bin/asset.json",
+      "instances": [
+        [
+          -54.104,
+          43.668,
+          28.13,
+          1.0,
+          0.0
+        ],
+        [
+          -39.024,
+          35.605,
+          28.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "4 座单筒圆筒式 NSDC-36 校园垃圾桶：Biegler 西南口、西北拼缝黄杨花池两侧 (Google Photo 4) 及 Biegler 西过渡口。"
+    },
+    "prop_usc_cast_bollard": {
+      "asset": "Art/Source/street/prop_usc_cast_bollard/asset.json",
+      "instances": [
+        [
+          -35.225,
+          63.285,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -33.902,
+          62.578,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -32.579,
+          61.87,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -31.256,
+          61.163,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -75.272,
+          -10.559,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -73.861,
+          -11.313,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -72.45,
+          -12.068,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          -71.039,
+          -12.822,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          7.654,
+          -22.803,
+          118.13,
+          1.0,
+          0.0
+        ],
+        [
+          5.768,
+          -26.33,
+          118.13,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "12 根深古铜铸铁凹槽防撞柱，守护 Downey Way 北入口、Bloom Walk 西南口及东南通道。"
+    },
+    "prop_socal_pine_tall": {
+      "asset": "Art/Source/street/prop_socal_pine_tall/asset.json",
+      "instances": [
+        [
+          -14.683,
+          22.592,
+          15.0,
+          0.88,
+          0.0
+        ],
+        [
+          35.145,
+          25.436,
+          140.0,
+          1.02,
+          0.0
+        ],
+        [
+          -23.293,
+          -4.329,
+          210.0,
+          0.98,
+          0.0
+        ],
+        [
+          -10.065,
+          -11.402,
+          320.0,
+          1.05,
+          0.0
+        ],
+        [
+          5.479,
+          -20.506,
+          45.0,
+          0.94,
+          0.0
+        ],
+        [
+          -79.241,
+          -3.561,
+          110.0,
+          1.02,
+          0.0
+        ],
+        [
+          -67.132,
+          -12.303,
+          260.0,
+          1.04,
+          0.0
+        ],
+        [
+          60.55,
+          -10.827,
+          185.0,
+          1.04,
+          0.0
+        ],
+        [
+          42.397,
+          -44.78,
+          30.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "22 株 24.3 m 南加州高松，全部经 Shapely 校核距车行道 >= 3.2 m（零路中树）并围合 Downey Way / Watt Way 外围绿幕。"
+    },
+    "prop_socal_fan_palm": {
+      "asset": "Art/Source/street/prop_socal_fan_palm/asset.json",
+      "instances": [
+        [
+          -81.802,
+          -5.593,
+          40.0,
+          1.0,
+          0.0
+        ],
+        [
+          -81.416,
+          -1.264,
+          165.0,
+          0.92,
+          0.0
+        ],
+        [
+          -44.853,
+          64.577,
+          290.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "basis": "photo",
+      "evidence": "8 株 18.5 m 墨西哥扇叶棕，全部经 Shapely 校核距车行道 >= 4.1 m（零路中树）。"
+    }
+  },
+  "suppress": [],
+  "ground": []
+}

@@ -149,6 +149,7 @@ def import_mesh(asset, fbx):
             f"/Game/USC/Materials/Arch/{asset_id}/MI_Arch_{slot_name}",
             f"/Game/USC/Materials/Arch/{asset_id}/M_Arch_{slot_name}",
             f"/Game/USC/Materials/EQuadDetail/MI_WF_{slot_name}",
+            f"/Game/USC/Materials/Props/MI_Glow_{slot_name}",
         }
         mat_pkg = material.get_outermost().get_name() if material else None
         is_bespoke_arch = bool(mat_pkg and mat_pkg.startswith(f"/Game/USC/Materials/Arch/{asset_id}/"))

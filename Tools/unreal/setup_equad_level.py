@@ -57,9 +57,10 @@ def ground_material():
             GROUND_INSTANCE, GROUND_INSTANCE_FOLDER, unreal.MaterialInstanceConstant,
             unreal.MaterialInstanceConstantFactoryNew())
     MEL.set_material_instance_parent(instance, parent)
-    MEL.set_material_instance_vector_parameter_value(instance, "BaseColor", unreal.LinearColor(0.42, 0.40, 0.37, 1.0))
-    for name, value in (("SurfaceKind", 1.0), ("TileX", 1.0), ("TileY", 0.5), ("DryRoughness", 0.66),
-                        ("DampRoughness", 0.21), ("WetDarken", 0.58), ("Porosity", 0.45), ("WetResponse", 0.92)):
+    # Rich matte California campus park turf for the 20 km outer far-ground backdrop (zero beige concrete desert!)
+    MEL.set_material_instance_vector_parameter_value(instance, "BaseColor", unreal.LinearColor(0.075, 0.105, 0.058, 1.0))
+    for name, value in (("SurfaceKind", 4.0), ("TileX", 1.0), ("TileY", 0.0), ("DryRoughness", 0.92),
+                        ("DampRoughness", 0.76), ("WetDarken", 0.62), ("Porosity", 0.85), ("WetResponse", 0.45)):
         MEL.set_material_instance_scalar_parameter_value(instance, name, value)
     MEL.update_material_instance(instance)
     require(EAL.save_loaded_asset(instance, False), f"Could not save {path}")
@@ -67,10 +68,25 @@ def ground_material():
 
 
 def destroy_tagged(tag):
+    # Ensure unloaded World Partition stand-ins (e.g. Phase 1 temp_ground / temp_cal_axis) are loaded first
+    # so they cannot stay hidden in __ExternalActors__ and stream into PIE causing Z-fighting!
+    if tag == TAG_TEMP:
+        try:
+            descs = unreal.WorldPartitionBlueprintLibrary.get_actor_descs()
+            temp_guids = [
+                d.guid for d in descs
+                if str(d.label).startswith("temp_") or "CalAxis" in str(d.label) or "TempGround" in str(d.label)
+            ]
+            if temp_guids:
+                unreal.WorldPartitionBlueprintLibrary.load_actors(temp_guids)
+        except Exception:
+            pass
     editor = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
     removed = 0
     for actor in list(editor.get_all_level_actors()):
-        if unreal.Name(tag) in actor.get_editor_property("tags"):
+        if unreal.Name(tag) in actor.get_editor_property("tags") or (
+            tag == TAG_TEMP and str(actor.get_actor_label()).startswith("temp_")
+        ):
             editor.destroy_actor(actor)
             removed += 1
     return removed
@@ -116,9 +132,12 @@ def populate_blockout(asset):
             blk.static_mesh_component.set_material(index, unreal.load_asset(mat_path))
             overrides_applied.append(mat_path)
 
-    far_ground = spawn(unreal.StaticMeshActor, to_unreal(0.0, 0.0, -0.25), "blockout_far_ground", TAG_BLOCKOUT)
+    far_ground = spawn(unreal.StaticMeshActor, to_unreal(0.0, 0.0, -0.80), "blockout_far_ground", TAG_BLOCKOUT)
     far_ground.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Plane.Plane"))
     far_ground.static_mesh_component.set_editor_property("mobility", unreal.ComponentMobility.STATIC)
+    far_ground.static_mesh_component.set_editor_property("cast_shadow", False)
+    far_ground.static_mesh_component.set_editor_property("affect_distance_field_lighting", False)
+    far_ground.static_mesh_component.set_editor_property("visible_in_ray_tracing", False)
     far_ground.set_actor_scale3d(unreal.Vector(20000.0, 20000.0, 1.0))
     far_mat = "/Game/USC/Materials/Blockout/MI_BlkSidewalk"
     if EAL.does_asset_exist(far_mat):

@@ -1,0 +1,134 @@
+{
+  "asset_id": "prop_equad_linear_planter",
+  "kind": "street",
+  "title": "Epstein Plaza Low-Curb Architectural Planting Bed with Single-Sided Cantilevered Bench-Ledge",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_equad_linear_planter.blend",
+    "collection": "EXPORT_prop_equad_linear_planter",
+    "generator": "Tools/blender/make_equad_plaza_v2_props.py",
+    "parameters": {
+      "outer_length_m": 5.6,
+      "outer_width_m": 2.15,
+      "curb_height_m": 0.2,
+      "bench_height_m": 0.45,
+      "bench_width_m": 0.48,
+      "bench_slab_thickness_m": 0.12,
+      "toekick_recess_m": 0.14,
+      "mulch_height_m": 0.14,
+      "end_grass_tufts": 6
+    },
+    "mesh_statistics": {
+      "vertices": 1926,
+      "triangles": 3456,
+      "triangles_per_slot": {
+        "PlanterSeatConcrete": 332,
+        "PlanterToeKickStone": 92,
+        "PlanterSteelClip": 264,
+        "PlanterSoil": 472,
+        "PlanterGrassFoliage": 2296
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "step_19_shot_1.png, step_19_shot_2.png, media_1796194926996_56f2c5cf.jpg",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "Compact 5.60 x 2.15 m low-curb architectural rectangular concrete planting bed with crisp 0.20 m curb on 3 sides (-X/+Y/-Y), one-sided cantilevered light-grey concrete bench-ledge (Z_top=0.45 m, 0.48 m wide, 12 cm thick overhanging slab over dark recessed 0.33 m shadow kick) along the +X front seating side ONLY with brushed stainless anti-skate clips, recessed bark-mulch bed at Z=0.14 m, and 6 end-clustered ornamental grass tufts leaving the center open for UE 5.9 PVE foliage."
+    }
+  ],
+  "dimensions_m": {
+    "east": 2.15,
+    "north": 5.6,
+    "up": 0.6299,
+    "basis": "photo",
+    "evidence": "Low 0.20 m concrete curb on 3 sides, single-sided cantilevered concrete bench-ledge (Z_top=0.45 m, 12 cm thick overhanging slab over deep shadow recess), stainless anti-skate clips, and recessed Z=0.14 m mulch bed verified directly from step_19_shot_1.png, step_19_shot_2.png, and Google Photo 4."
+  },
+  "origin": {
+    "rule": "center_ground",
+    "notes": "Origin at 5.60 x 2.15 m rectangular bed center flush at z=0.000 m; Y spans 5.60 m length, X spans 2.15 m width, +X is the front cantilevered bench-ledge seating side."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "PlanterSeatConcrete",
+      "ue_material": "/Game/USC/Assets/street/prop_equad_linear_planter/PlanterSeatConcrete",
+      "rgba": [
+        0.52,
+        0.508,
+        0.48,
+        1.0
+      ],
+      "roughness": 0.72,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "PlanterToeKickStone",
+      "ue_material": "/Game/USC/Assets/street/prop_equad_linear_planter/PlanterToeKickStone",
+      "rgba": [
+        0.165,
+        0.165,
+        0.158,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "PlanterSteelClip",
+      "ue_material": "/Game/USC/Assets/street/prop_equad_linear_planter/PlanterSteelClip",
+      "rgba": [
+        0.58,
+        0.6,
+        0.62,
+        1.0
+      ],
+      "roughness": 0.28,
+      "metallic": 0.88
+    },
+    {
+      "slot": 3,
+      "name": "PlanterSoil",
+      "ue_material": "/Game/USC/Assets/street/prop_equad_linear_planter/PlanterSoil",
+      "rgba": [
+        0.068,
+        0.046,
+        0.032,
+        1.0
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0
+    },
+    {
+      "slot": 4,
+      "name": "PlanterGrassFoliage",
+      "ue_material": "/Game/USC/Assets/street/prop_equad_linear_planter/PlanterGrassFoliage",
+      "rgba": [
+        0.088,
+        0.165,
+        0.046,
+        1.0
+      ],
+      "roughness": 0.48,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_equad_linear_planter/prop_equad_linear_planter.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_equad_linear_planter",
+    "asset_name": "SM_EquadLinearPlanter",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

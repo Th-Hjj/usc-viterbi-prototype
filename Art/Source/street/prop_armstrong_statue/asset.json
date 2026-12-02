@@ -1,0 +1,98 @@
+{
+  "asset_id": "prop_armstrong_statue",
+  "kind": "street",
+  "title": "Neil Armstrong 8-Foot Bronze Statue (Jon Hair, 2013)",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_armstrong_statue.blend",
+    "collection": "EXPORT_prop_armstrong_statue",
+    "generator": "Tools/blender/make_equad_hero_props.py",
+    "parameters": {
+      "asset": "prop_armstrong_statue"
+    },
+    "mesh_statistics": {
+      "vertices": 8450,
+      "triangles": 16502,
+      "triangles_per_slot": {
+        "MonumentConcrete": 44,
+        "MonumentBronze": 660,
+        "StatueBronze": 15798
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "Adam Chung GSV 2016-06 (media_1796194899177_9ea9b4b1.jpg / gsv3) + E:/USCViterbiData/refs/equad/plaza/equad_armstrong_statue_01.jpg + plaza_layout.md §3.3",
+      "license": "USC Viterbi Reference Only",
+      "date": "2026-12-02",
+      "notes": "8-ft (2.44 m) bronze statue by Jon Hair standing directly on a crisp 1.10 x 1.10 x 0.45 m chamfered brushed concrete plinth (~2.89 m overall) with centered 0.46 x 0.30 m raised-border gold-bronze dedication plaque on +X; Apollo A7L pre-launch pressure suit with shoulder mobility seams, chest umbilical valves, ribbed lunar overshoe boots, open-visor Apollo helmet cradled under right arm (-Y), and high-res sculpted bronze portrait head with combed 1960s hair."
+    }
+  ],
+  "dimensions_m": {
+    "east": 1.121,
+    "north": 1.1853,
+    "up": 2.8856,
+    "basis": "photo",
+    "evidence": "1.10 x 1.10 x 0.45 m square concrete pedestal with 0.46 x 0.30 m front plaque plus 2.44 m bronze figure (~2.89 m total) verified from Adam Chung GSV 2016-06 (gsv3)."
+  },
+  "origin": {
+    "rule": "center_ground",
+    "notes": "Origin at concrete pedestal center flush at z=0.00 m; +X is the front dedication plaque and gaze direction of Neil Armstrong."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "MonumentConcrete",
+      "ue_material": "/Game/USC/Assets/street/prop_armstrong_statue/MonumentConcrete",
+      "rgba": [
+        0.56,
+        0.55,
+        0.52,
+        1.0
+      ],
+      "roughness": 0.74,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "MonumentBronze",
+      "ue_material": "/Game/USC/Assets/street/prop_armstrong_statue/MonumentBronze",
+      "rgba": [
+        0.52,
+        0.38,
+        0.17,
+        1.0
+      ],
+      "roughness": 0.28,
+      "metallic": 0.86
+    },
+    {
+      "slot": 2,
+      "name": "StatueBronze",
+      "ue_material": "/Game/USC/Assets/street/prop_armstrong_statue/StatueBronze",
+      "rgba": [
+        0.13,
+        0.098,
+        0.068,
+        1.0
+      ],
+      "roughness": 0.32,
+      "metallic": 0.8
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_armstrong_statue/prop_armstrong_statue.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_armstrong_statue",
+    "asset_name": "SM_ArmstrongStatue",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

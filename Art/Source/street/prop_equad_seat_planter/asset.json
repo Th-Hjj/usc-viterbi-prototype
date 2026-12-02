@@ -1,0 +1,126 @@
+{
+  "asset_id": "prop_equad_seat_planter",
+  "kind": "street",
+  "title": "Epstein Plaza Cantilevered Concrete Seat-Wall Planter",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_equad_seat_planter.blend",
+    "collection": "EXPORT_prop_equad_seat_planter",
+    "generator": "Tools/blender/make_equad_hero_props.py",
+    "parameters": {
+      "asset": "prop_equad_seat_planter"
+    },
+    "mesh_statistics": {
+      "vertices": 3315,
+      "triangles": 5824,
+      "triangles_per_slot": {
+        "PlanterSeatConcrete": 112,
+        "PlanterToeKickStone": 256,
+        "PlanterSteelClip": 528,
+        "PlanterSoil": 336,
+        "PlanterGrassFoliage": 4592
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "E:/USCViterbiData/refs/equad/plaza/equad_overview_02.jpg, equad_overview_03.jpg, equad_axis_east_01.jpg + build_equad_blockout.py",
+      "license": "USC Viterbi Reference Only",
+      "date": "2026-12-01",
+      "notes": "Precast cantilevered concrete seat-wall rim (0.46 m wide, 0.48 m seat height) with 10 cm recessed dark toe-kick shadow base, stainless anti-skate clips, open mounded redwood mulch bed (ready for UE 5.9 PVE Nanite shrubs & hibiscus), and 12 corner-clustered radiating spiky ornamental flax/grass clumps."
+    }
+  ],
+  "dimensions_m": {
+    "east": 6.0,
+    "north": 5.5,
+    "up": 1.0869,
+    "basis": "photo",
+    "evidence": "6.00 x 5.50 m outer plan matching the brick-plaza planter islands in build_equad_blockout.py; 0.48 m seat height and 10 cm cantilever verified from equad_overview_02.jpg & equad_overview_03.jpg."
+  },
+  "origin": {
+    "rule": "center_ground",
+    "notes": "Origin at 6.00 x 5.50 m planter footprint center flush at z=0.00 m; +X along 6.00 m ESE dimension (118.13 deg); +Y along 5.50 m NNE dimension."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "PlanterSeatConcrete",
+      "ue_material": "/Game/USC/Assets/street/prop_equad_seat_planter/PlanterSeatConcrete",
+      "rgba": [
+        0.57,
+        0.56,
+        0.53,
+        1.0
+      ],
+      "roughness": 0.72,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "PlanterToeKickStone",
+      "ue_material": "/Game/USC/Assets/street/prop_equad_seat_planter/PlanterToeKickStone",
+      "rgba": [
+        0.18,
+        0.18,
+        0.17,
+        1.0
+      ],
+      "roughness": 0.8,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "PlanterSteelClip",
+      "ue_material": "/Game/USC/Assets/street/prop_equad_seat_planter/PlanterSteelClip",
+      "rgba": [
+        0.56,
+        0.58,
+        0.6,
+        1.0
+      ],
+      "roughness": 0.28,
+      "metallic": 0.88
+    },
+    {
+      "slot": 3,
+      "name": "PlanterSoil",
+      "ue_material": "/Game/USC/Assets/street/prop_equad_seat_planter/PlanterSoil",
+      "rgba": [
+        0.068,
+        0.046,
+        0.032,
+        1.0
+      ],
+      "roughness": 0.92,
+      "metallic": 0.0
+    },
+    {
+      "slot": 4,
+      "name": "PlanterGrassFoliage",
+      "ue_material": "/Game/USC/Assets/street/prop_equad_seat_planter/PlanterGrassFoliage",
+      "rgba": [
+        0.095,
+        0.175,
+        0.052,
+        1.0
+      ],
+      "roughness": 0.48,
+      "metallic": 0.0
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_equad_seat_planter/prop_equad_seat_planter.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_equad_seat_planter",
+    "asset_name": "SM_EquadSeatPlanter",
+    "nanite": true,
+    "split_translucency": []
+  }
+}

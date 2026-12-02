@@ -1,0 +1,123 @@
+{
+  "asset_id": "prop_usc_lounge_sofa",
+  "kind": "street",
+  "title": "USC Epstein Plaza 3-Seat Woven Outdoor Lounge Sofa & Rectangular Coffee Table",
+  "status": "wip",
+  "source": {
+    "blend_file": "prop_usc_lounge_sofa.blend",
+    "collection": "EXPORT_prop_usc_lounge_sofa",
+    "generator": "Tools/blender/make_equad_plaza_v2_props.py",
+    "parameters": {
+      "sofa_size_m": [
+        0.88,
+        2.18,
+        0.78
+      ],
+      "seat_count": 3,
+      "table_gap_m": 0.48,
+      "coffee_table_size_m": [
+        0.54,
+        1.05,
+        0.42
+      ]
+    },
+    "mesh_statistics": {
+      "vertices": 3388,
+      "triangles": 6340,
+      "triangles_per_slot": {
+        "LoungeWovenFrame": 1004,
+        "LoungeCushionCaramel": 3696,
+        "TableWarmWood": 396,
+        "FurnitureDarkMetal": 1244
+      }
+    }
+  },
+  "provenance": [
+    {
+      "type": "photo",
+      "source": "E:/USCViterbiData/refs/equad/buildings/olin_hall/ohe_12_viterbi_2022_east_fountain.jpg, E:/USCViterbiData/refs/equad/plaza/equad_overview_01.jpg",
+      "license": "USC Viterbi Public Press / Verified Plaza Photo Reference",
+      "date": "2026-12-02",
+      "notes": "3-seat outdoor woven lounge sofa (2.18 x 0.88 x 0.78 m) in matching Epstein Plaza dark-espresso wide-arm woven frame with 3 plush beveled caramel-tan seat cushions, 3 plush angled back cushions, and a matching 1.05 x 0.54 x 0.42 m low wood-slat coffee table 0.48 m in front."
+    }
+  ],
+  "dimensions_m": {
+    "east": 1.904,
+    "north": 2.188,
+    "up": 0.7889,
+    "basis": "photo",
+    "evidence": "3-seat sofa width (2.18 m), depth (0.88 m), height (0.78 m) and cushion proportions match the verified Epstein Plaza woven outdoor lounge suite in ohe_12_viterbi_2022_east_fountain.jpg and equad_overview_01.jpg."
+  },
+  "origin": {
+    "rule": "bottom_center_ground",
+    "notes": "Origin centered in XY across the 3-seat sofa + front coffee table assembly flush at z=0.000 m; +X is forward facing direction (coffee table sits 0.48 m in front of sofa)."
+  },
+  "front_axis": "+X",
+  "material_slots": [
+    {
+      "slot": 0,
+      "name": "LoungeWovenFrame",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_lounge_sofa/LoungeWovenFrame",
+      "rgba": [
+        0.034,
+        0.021,
+        0.015,
+        1.0
+      ],
+      "roughness": 0.76,
+      "metallic": 0.0
+    },
+    {
+      "slot": 1,
+      "name": "LoungeCushionCaramel",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_lounge_sofa/LoungeCushionCaramel",
+      "rgba": [
+        0.225,
+        0.07,
+        0.018,
+        1.0
+      ],
+      "roughness": 0.86,
+      "metallic": 0.0
+    },
+    {
+      "slot": 2,
+      "name": "TableWarmWood",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_lounge_sofa/TableWarmWood",
+      "rgba": [
+        0.215,
+        0.118,
+        0.055,
+        1.0
+      ],
+      "roughness": 0.62,
+      "metallic": 0.0
+    },
+    {
+      "slot": 3,
+      "name": "FurnitureDarkMetal",
+      "ue_material": "/Game/USC/Assets/street/prop_usc_lounge_sofa/FurnitureDarkMetal",
+      "rgba": [
+        0.045,
+        0.048,
+        0.052,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.62
+    }
+  ],
+  "export": {
+    "format": "FBX",
+    "preset": "static_mesh_meters",
+    "file": "Art/Exports/street/prop_usc_lounge_sofa/prop_usc_lounge_sofa.fbx",
+    "lod": "LOD0",
+    "collision": "none"
+  },
+  "ue": {
+    "content_path": "/Game/USC/Assets/street/prop_usc_lounge_sofa",
+    "asset_name": "SM_USCLoungeSofa",
+    "nanite": true,
+    "split_translucency": []
+  }
+}
