@@ -2,3 +2,15 @@ logged_at,who,kind,minutes,phase,note
 2026-11-30T22:13-08:00,claude,ai,17,setup,建仓库；迁移并改名 C++、工具、Skill；编译；校准件导出导入；eQuad 地图数据和原点；文档。按时间戳 21:57–22:14 PST 计，开头两步没有时间戳
 2026-11-30T22:43-08:00,claude,ai,12,setup,阶段1 空关卡跑通：L_EQuad、洛杉矶四档光照、天气和建筑母材、自由飞行与太阳方位验证（22:31 开始）
 2026-12-01T00:15-08:00,gemini,ai,65,blockout,5线程并行完成eQuad广场/5栋围合楼/LA天气调研(71张核验图+7报告)；落地USC 5档LA天气(含rain_night冬雨夜与2个LightFunction)；新建eQuad步行广场白模生成器并导入L_EQuad(52栋楼+22盏灯)。按22:59-00:16 PST实测77分钟扣约12分钟服务重启等待
+2026-12-01T14:58-08:00,gemini,ai,53,building,阶段4样板楼 Biegler Hall (+SW校徽塔) 建模/贴图/UE5.9 LookDev实机验证与 USC 专属 batch_landmarks 工作流深度适配
+2026-12-01T15:26-08:00,gemini,ai,22,lighting,修复 Biegler 西墙夜景光照断层/金属字暗斑及全场景黑影闪烁（VSM 24°源角、HWRT Nanite/NormalBias、far_ground/玻璃/天空球 RT 剔除、白模共面）
+2026-12-01T15:55-08:00,gemini,ai,22,lighting,根治 PIE 地面大面积黑影闪烁（清除未加载 World Partition 残留的 Z=0 temp_ground/temp_cal_axis 共面 Z-fighting + 开启 Lumen LightingMode=2），消除 Biegler 西墙平视 U/Vi 背后湿砖镜面反光亮斑
+2026-12-01T17:09-08:00,gemini,ai,37,building,"阶段6第一波 lm_vivian_hall (VHE) 离线建模(90,532 tris/17槽) + 扩充3套USC共享PBR贴图库(DarkBrick/BuffSandstone/PrecastConcrete) + UE5.9三天气24视角LookDev实机验收(23盏无影灯/48/48步行净空/0 dirty)"
+2026-12-01T17:41-08:00,gemini,ai,30,building,"完成 lm_olin_hall (OHE) 离线建模+UE5.9三天气24视角LookDev验收(83,146 tris/17灯/MaxDepthOffsetCm=0防裁切/48/48净空/0 dirty)，并行收齐剩余6栋楼(lm_neely_hedco+5栋P2背景楼)及阶段5全部15件广场主景/家具/南加州树种离线建模"
+2026-12-01T18:04-08:00,gemini,ai,20,building,"完成 lm_neely_hedco (HED+PCE) UE5.9三天气24视角LookDev验收(59,784 tris/23灯/48/48净空/0 dirty)，同步导入并摆放全部10/10栋楼，同时编写并0违例预演阶段5广场95件布局生成器"
+2026-12-01T18:45-08:00,gemini,ai,39,building,"完成阶段6收官：lm_tutor_hall (P1, 6视角x2天气) 与 5栋P2背景楼 (Rapp/SGM/HNB/SSC/SSL, 各4视角x2天气) UE5.9实机LookDev、6套独立回放脚本、全部landmark_evidence 0错验收与48/48步行净空验证，全队列10/10建筑收官"
+2026-12-01T19:19-08:00,gemini,ai,28,plaza,完成阶段5全面实机部署与验证：15类95件数据驱动广场主景/家具/雕塑/高松棕榈+196株UE5.9 PVE Nanite动态风植被(广玉兰/悬铃木/花池灌木/加州黄扶桑与红海棠)+22盏橡果/方柱灯对位+6同机位4天气(24视角)实机对比拼图+48/48步行净空全过+114局部灯0投影+0 dirty
+2026-12-01T22:45-08:00,gemini,ai,65,plaza,Commercial V2 专项整改：12/12窗玻璃PDO归零与Vivian/Biegler/HEDCO远景免烘焙分诊、Olin Hall v2开放庭院/雕塑天桥/下沉花园/SW架空胡桃木门厅重建、4套新道具(编藤沙发/吧台高脚椅/条形悬挑花池)、清空42栋占位灰盒与炭灰分带铺装、喷泉实时流水/涌泉WPO+UE5.9 Niagara喷雾部署
+2026-12-01T22:45-08:00,gemini,ai,80,qa,"3名独立红队子代理(空间实景/几何摆放/五档光影VFX)全面找茬与P0/P1清零闭环：移出Biegler挡字灯柱、抬升Vivian穿廊双凳至Z=60cm、清空Olin坡道口、外移4棵穿墙松树、满植Vivian 8只空花盆与外围绿地/Watt Way树篱遮挡、修复rain_night草坪镜面积水与喷泉雪球水滴/水下灯过曝、校准五档LA天气与夜景窗亮/Biegler金字洗墙、Olin远景闪烁降至0.88%并完成免烘焙登记、以及C++ USCWeatherDirector 1→5切雨夜Lumen RadianceCache.ForceFullUpdate瞬时收敛(+0.23亮度差,10项CVar全还原)"
+2026-12-02T00:49-08:00,gemini,ai,105,plaza,V3+V4 卫星图/OSM顶层分区重构与全6项问题整改：贯通Zone 1B南北主步行道一分为二NW露台及Olin-HEDCO主路、28.13°校园网格铺装对齐+8分加州多色相草坪+22cm道路立缘石/红砖斑马线、修复Vivian/HEDCO/Biegler门厅Z-fight、按2026-10-20照片更新Olin USC Stevens香槟金字、重构Neely PCE开洞折返室外楼梯、重修修长NSDC-36双桶与CS-138长椅、重做喷泉日照白沫18涌泉与细水丝跌水幕并修清阶台三角破面，48/48步行净空通过且0 dirty
+2026-12-02T01:39-08:00,antigravity,ai,15,5,"V5 cleanup: resize Olin USC Stevens sign, delete 6 outer buildings, unify plaza exterior, write GPT Astra 6.2 handoff brief"
